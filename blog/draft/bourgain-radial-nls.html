@@ -19,14 +19,23 @@ H(u(t))=\frac12\int_{\mathbb R^3}|\nabla u(t)|^2\,dx
 +\frac16\int_{\mathbb R^3}|u(t)|^6\,dx=H(\phi).
 \label{eq:energy}
 $$
-为什么单凭这个等式还不能延拓局部解？对每个 $\lambda>0$，$u_\lambda(x,t)=\lambda^{-1/2}u(x/\lambda,t/\lambda^2)$ 也满足同一方程. 变换保持能量，却把时间区间 $I$ 的长度变为 $\lambda^2|I|$. 局部理论要求自由演化在所取时间区间上的 $L^{10}_{x,t}$ 范数足够小. 这个范数也满足
+对每个 $\lambda>0$，$u_\lambda(x,t)=\lambda^{-1/2}u(x/\lambda,t/\lambda^2)$ 也满足 $\eqref{eq:nls}$ 中的演化方程，且
 $$
+H(u_\lambda(0))=H(\phi),\qquad
 \|u_\lambda\|_{L^{10}_{x,t}[\lambda^2 I]}=\|u\|_{L^{10}_{x,t}[I]}.
 \notag
 $$
-给定能量上界，单靠缩短区间不能一致地得到上述小量.</p>
+局部存在定理要求自由解在所取区间上的 $L^{10}_{x,t}$ 范数足够小. 自由解也满足上述缩放等式. 令 $\lambda\to0$，区间长度趋于零，范数保持不变. 因此局部理论所需的时间长度不能仅由能量上界确定.</p>
 
-<p>Cazenave 与 Weissler 在 1990 年给出了临界 Sobolev 空间中的局部理论以及小初值的整体理论. 对大初值，Bourgain 在引言中比较了三维五次波动方程的结果. Struwe 处理了径向情形，Grillakis 以及 Shatah 与 Struwe 研究了一般情形. 波动方程的论证把有限时刻的奇性归结为局部能量集中，再用 Morawetz 估计排除这种集中. 对 Schrödinger 方程，Lin 与 Strauss 的估计控制 $\iint |u|^6/|x|\,dx\,dt$. 若一个半径为 $\delta$ 的原点球上有固定量的 $L^6$ 积分，持续时间为 $\delta^2$，它给这个估计提供的下界只有 $c\delta$. 当各次集中的半径可求和时，这些下界与有限的时空积分相容.</p>
+<p>Cazenave 与 Weissler 在 1990 年证明了临界 Sobolev 空间中的局部适定性和小初值的整体适定性 [2]. 对三维五次波动方程，Struwe 研究了径向初值，Grillakis 以及 Shatah 与 Struwe 研究了一般初值 [4–6]. Bourgain 在引言中指出，波动方程的证明先从有限时刻的奇性推出局部能量集中，再用 Morawetz 估计排除集中.</p>
+
+<p>对 Schrödinger 方程，Lin 与 Strauss 的估计给出 $\iint |u|^6/|x|\,dx\,dt$ 的上界 [3]. 若 $|I|=\delta^2$，且对每个 $t\in I$ 都有 $\int_{|x|\lt\delta}|u(x,t)|^6\,dx\ge c$，则
+$$
+\int_I\int_{|x|\lt\delta}\frac{|u|^6}{|x|}\,dx\,dt
+\ge \frac{c|I|}{\delta}=c\delta .
+\notag
+$$
+若各次集中的半径之和有限，这些下界之和也有限. Bourgain 使用引理2中依赖区间长度的估计来选择集中区间.</p>
 
 <p><b>定理1</b> (Bourgain，1999，原文第 6 节)<b>.</b> 设 $s\ge1$，$\phi\in H^s(\mathbb R^3)$ 为径向函数. 方程 $\eqref{eq:nls}$ 整体适定，解 $u\in C(\mathbb R;H^s)$ 满足
 $$
@@ -34,9 +43,9 @@ $$
 \sup_{t\in\mathbb R}\|u(t)\|_{H^s}\le C(\|\phi\|_{H^1},\|\phi\|_{H^s}).
 \label{eq:result}
 $$
-当 $t\to+\infty$ 或 $t\to-\infty$ 时，$e^{-it\Delta}u(t)$ 在 $H^s$ 中分别有极限. 也就是说，解在两个时间方向都散射.</p>
+解在两个时间方向都散射，即 $\lim_{t\to\pm\infty}e^{-it\Delta}u(t)$ 在 $H^s$ 中分别存在.</p>
 
-<p>本文依照原文第 2 至 6 节的证明，按 $\eqref{eq:nls}$ 的符号写 Duhamel 公式. 下文补写频率求和、卷积核尾部的估计和区间迭代，并用同一动量恒等式推导局部 Morawetz 估计与拟共形恒等式. $D_x^s$ 表示符号为 $|\xi|^s$ 的 Fourier 乘子，$L^p_{x,t}[I]$ 的积分区域为 $\mathbb R^3\times I$. 以下先取光滑径向初值，固定能量上界. 除非另作说明，估计中的常数可以依赖这个上界；$C(\eta)$ 还可以依赖 $\eta$. 一切涉及缩放的导数估计都用 $\|\nabla u\|_2$，不把质量项计入能量.</p>
+<p>证明依照原文第 2 至 6 节. 本文补写频率求和、卷积核尾部估计和区间迭代，并用动量恒等式推导两处乘子估计. 记 $D_x^s$ 为符号 $|\xi|^s$ 的 Fourier 乘子，$L^p_{x,t}[I]=L^p(\mathbb R^3\times I)$. 先取光滑径向初值并固定能量上界. 下文的 $C,c$ 可依赖此上界，$C(\eta),c(\eta)$ 还可依赖 $\eta$.</p>
 
 <h2>局部解与临界时空范数</h2>
 
@@ -54,15 +63,27 @@ $$
 \|D_x^{3/5}u\|_{L^{10}_t L^{10/3}_x[I]}.
 \notag
 $$
-从 $L^1_x\to L^\infty_x$ 的色散估计与 $L^2_x$ 等距性插值得到 $L^{10/7}_x\to L^{10/3}_x$ 的算子范数至多为 $C|t|^{-3/5}$. 时间上，核 $|t|^{-3/5}$ 的分数积分将 $L^2_t$ 映到 $L^{10}_t$. 因而 Duhamel 项取 $3/5$ 阶导数后的 $L^{10}_t L^{10/3}_x$ 范数至多为
+由色散估计与 $L^2_x$ 等距性插值，有 $\|e^{it\Delta}\psi\|_{10/3}\lesssim |t|^{-3/5}\|\psi\|_{10/7}$. 在时间变量上，核 $|t|^{-3/5}$ 的分数积分将 $L^2_t$ 映到 $L^{10}_t$. 对 $\eqref{eq:duhamel}$ 的积分项应用这两条估计，再用分数阶乘积估计，得
 $$
-C\|D_x^{3/5}(u|u|^4)\|_{L^2_t L^{10/7}_x[I]}
-\le C\|D_x^{3/5}u\|_{L^{10}_t L^{10/3}_x[I]}\|u\|_{L^{10}_{x,t}[I]}^4.
+\begin{aligned}
+\|D_x^{3/5}(u-e^{i(t-a)\Delta}u(a))\|_{L^{10}_t L^{10/3}_x[I]}
+&\lesssim\|D_x^{3/5}(u|u|^4)\|_{L^2_t L^{10/7}_x[I]}
+\\&\lesssim\|D_x^{3/5}u\|_{L^{10}_t L^{10/3}_x[I]}\|u\|_{L^{10}_{x,t}[I]}^4.
+\end{aligned}
 \label{eq:frac}
 $$
-最后一步是分数阶乘积估计和 Hölder 不等式. 对一阶导数用非齐次 Strichartz 估计，右边相应为 $C\|\nabla u\|_{L^{10/3}_{x,t}[I]}\|u\|_{L^{10}_{x,t}[I]}^4$，同时控制 Duhamel 项梯度的 $L^{10/3}_{x,t}$ 与 $L^\infty_tL^2_x$ 范数.</p>
+对一阶导数，非齐次 Strichartz 估计给出
+$$
+\begin{aligned}
+&\|\nabla(u-e^{i(t-a)\Delta}u(a))\|_{L^{10/3}_{x,t}[I]}
++\sup_{t\in I}\|\nabla(u(t)-e^{i(t-a)\Delta}u(a))\|_2\\
+&\qquad\lesssim\|\nabla(u|u|^4)\|_{L^{10/7}_{x,t}[I]}
+\lesssim\|\nabla u\|_{L^{10/3}_{x,t}[I]}\|u\|_{L^{10}_{x,t}[I]}^4 .
+\end{aligned}
+\notag
+$$</p>
 
-<p>当 $\|u\|_{L^{10}_{x,t}[I]}=\eta$ 且 $\eta$ 足够小时，将含 $C\eta^4$ 的导数项移至左边，得到
+<p>若 $\|u\|_{L^{10}_{x,t}[I]}=\eta$，取 $C\eta^4\le1/2$，将两式右端含导数的项移至左端，得到
 $$
 \begin{aligned}
 \|D_x^{3/5}u\|_{L^{10}_t L^{10/3}_x[I]}+\|\nabla u\|_{L^{10/3}_{x,t}[I]}&\le C,\\
@@ -71,7 +92,12 @@ $$
 \end{aligned}
 \label{eq:local}
 $$
-反过来，自由解的 $L^{10}_{x,t}[I]$ 范数充分小，同一组估计与连续性论证给出非线性解的存在和小范数. 如果解在有限极大存在区间上有有限的 $L^{10}_{x,t}$ 范数，将区间分成有限段使每段的范数至多为 $\eta$. 在最后一段上，对偶 Strichartz 估计控制 $\eqref{eq:duhamel}$ 中积分的尾部，故 $e^{-it\Delta}u(t)$ 在有限端点有 $H^1$ 极限，局部理论可从端点继续. 零阶项用同样的估计，将 $\nabla u$ 换为 $u$，初值由质量守恒控制. 因此只须在每个已存在的区间 $J$ 上证明与 $J$ 无关的 $L^{10}_{x,t}$ 上界.</p>
+反过来，若 $\|e^{i(t-a)\Delta}u(a)\|_{L^{10}_{x,t}[I]}\le\eta$，局部理论给出 $I$ 上的解，且 $\|u\|_{L^{10}_{x,t}[I]}\le2\eta$. 若解在有限极大存在区间上有有限的 $L^{10}_{x,t}$ 范数，可将该区间分成有限段，使每段的范数至多为 $\eta$. 在最后一段，由 $\eqref{eq:local}$ 和对偶 Strichartz 估计，$e^{-it\Delta}u(t)$ 在端点有 $H^1$ 极限. 其中零阶项的估计将 $\nabla u$ 换为 $u$，并用质量守恒控制初值. 从端点再用局部理论即可延拓. 因此只须证明
+$$
+\|u\|_{L^{10}_{x,t}[J]}\le C(H(\phi))
+\qquad\text{对每个有限存在区间 }J .
+\notag
+$$</p>
 
 <h2>从一个频带得到球上的集中</h2>
 
@@ -97,16 +123,39 @@ $$
 \frac{N_3N_4N_5}{N_1^2N_2}.
 \notag
 $$
-依次对 $N_5,N_4,N_3\le N_2$ 求和，分子的和至多为 $C N_2^3$；再对 $N_2\le N_1$ 求和有 $\sum(N_2/N_1)^2\lesssim1$. 余下的平方和由能量控制. 因此有 $N,t_0,x_0$ 使
+对二进尺度依次求和，有
+$$
+\sum_{N_2\ge N_3\ge N_4\ge N_5}N_3N_4N_5\lesssim N_2^3,\qquad
+\sum_{N_2\le N_1}(N_2/N_1)^2\lesssim1 .
+\notag
+$$
+剩下的和满足 $\sum_{N_1}\|\nabla\Delta_{N_1}u(a)\|_2^2\lesssim H(\phi)$，故 $\sup_{N\gtrsim N_0}\sigma_N\gtrsim\eta^{10\cdot3/20}=\eta^{3/2}$. 按 $\sigma_N$ 的定义，可取 $N,t_0,x_0$ 使
 $$
 |\Delta_N e^{i(t_0-a)\Delta}u(a)(x_0)|\gtrsim\eta^{3/2}N^{1/2}.
 \label{eq:point}
 $$
-对这一频带求时间导数，乘子多出 $|\xi|^2$，故其 $L^\infty_x$ 范数至多为 $CN^{5/2}$. 在 $|t-t_0|\lt c(\eta)N^{-2}$ 内，点值下界仍成立，常数至多减半.</p>
+时间导数的乘子在该频带上为 $O(N^2)$. 由 Bernstein 不等式，
+$$
+\|\partial_t\Delta_N e^{i(t-a)\Delta}u(a)\|_\infty
+\lesssim N^{3/2}N^2\|\Delta_N u(a)\|_2\lesssim N^{5/2}.
+\notag
+$$
+取 $c(\eta)$ 使 $C N^{5/2}c(\eta)N^{-2}\le\frac12 c\eta^{3/2}N^{1/2}$. 则 $|t-t_0|\lt c(\eta)N^{-2}$ 时，$x_0$ 处仍有 $\eqref{eq:point}$ 的一半下界.</p>
 
-<p>说明点值如何给出未截频函数的局部范数. 以原文的 $\psi$ 表示此时的自由解. 光滑环带乘子的卷积核为尺度 $N^{-1}$ 的 Schwartz 核；其 $L^{6/5}$ 范数为 $O(N^{1/2})$. 在 $|x-x_0|>C(\eta)/N$ 上取这个核的 $L^{6/5}$ 范数，再乘 $\|\psi\|_6$，选大 $C(\eta)$ 可使所得小于 $\eqref{eq:point}$ 右端的一半. 球内用 Hölder 不等式即得 $\|\psi\|_{L^6(|x-x_0|\lt C(\eta)/N)}\gtrsim\eta^{3/2}$. 对梯度，将环带乘子写成作用在 $\nabla\psi$ 上的乘子，在符号中乘以 $-i\xi/|\xi|^2$ 再与梯度点乘. 新核的 $L^2$ 范数也是 $O(N^{1/2})$，同样截去核尾即得球内梯度下界. 直接对频带用 Bernstein 不等式还得到 $N\|\Delta_N\psi\|_2\gtrsim\eta^{3/2}$.</p>
+<p>记 $\psi=e^{i(t-a)\Delta}u(a)$. 光滑环带投影的卷积核是尺度 $N^{-1}$ 的 Schwartz 核，其 $L^{6/5}$ 范数至多为 $CN^{1/2}$. 由核的衰减及 $\|\psi\|_6\le C$，可取 $C(\eta)$ 使 $|x-x_0|>C(\eta)/N$ 的部分至多贡献点值下界的一半. 对球内部分用 Hölder 不等式，得
+$$
+\eta^{3/2}N^{1/2}\lesssim N^{1/2}
+\|\psi\|_{L^6(|x-x_0|\lt C(\eta)/N)} .
+\notag
+$$
+将环带符号乘以 $-i\xi/|\xi|^2$，再作用于 $\nabla\psi$ 并取点积，仍得到 $\Delta_N\psi$. 此时卷积核的 $L^2$ 范数为 $O(N^{1/2})$. 对球外用核的衰减，对球内用 Cauchy–Schwarz，得 $\|\nabla\psi\|_{L^2(|x-x_0|\lt C(\eta)/N)}\gtrsim\eta^{3/2}$. 对频带本身用 Bernstein 不等式，还有 $N\|\Delta_N\psi\|_2\gtrsim\eta^{3/2}$.</p>
 
-<p>径向性用在这里. 绕原点旋转这个球，梯度平方积分保持不变. 若 $|x_0|N/C(\eta)$ 很大，可沿半径为 $|x_0|$ 的圆周排下 $\gtrsim |x_0|N/C(\eta)$ 个不交的等大球. 每个球占有至少 $c\eta^3$ 的梯度平方积分，故 $|x_0|\le C'(\eta)/N$. 放大原点球即可包含原球. 最后，$\eqref{eq:local}$ 与 Sobolev 不等式给梯度和 $L^6$ 范数带来的误差均至多为 $C\eta^4$，频带上的 $N\|\Delta_N(\cdot)\|_2$ 也有同一误差界. 取小 $\eta$ 即得结论.</p>
+<p>由径向性，将球绕原点旋转不改变其中的梯度平方积分. 若 $|x_0|>2C(\eta)/N$，沿半径为 $|x_0|$ 的圆周可取至少 $c|x_0|N/C(\eta)$ 个不交的等大球. 对球内积分求和，得
+$$
+\frac{|x_0|N}{C(\eta)}\,c\eta^3\le\|\nabla\psi\|_2^2\le2H(\phi).
+\notag
+$$
+故 $|x_0|\le C'(\eta)/N$，放大后的原点球包含初始球. 由 $\eqref{eq:local}$、Sobolev 不等式及频带局部化，将 $\psi$ 换为 $u(t)$ 在 $\eqref{eq:conc}$ 的三个范数中均只产生 $C\eta^4$ 的误差. 取 $C\eta^4\le c\eta^{3/2}/2$ 即得结论.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -139,12 +188,20 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p>现在固定一个小参数 $\kappa>0$. 我们要从 $\|u\|_{L^{10}_{x,t}[J]}>M$ 推出，在 $J$ 中有一个引理1的区间 $I$ 满足
+<p>固定充分小的 $\kappa>0$. 若 $\|u\|_{L^{10}_{x,t}[J]}>M$，其中 $M$ 依赖于 $\eta,\kappa$ 和能量上界，则要证明存在引理1中的 $I\subset J$ 和 $N$ 满足
 $$
 N^{-2}\lt\kappa^{1/3}|I|.
 \label{eq:long}
 $$
-这里需要 $M$ 在给定 $\kappa$ 后取得足够大. 先将 $J$ 三等分其 $L^{10}$ 范数的十次幂，记为 $J_-,J_0,J_+$，三段的范数各大于 $M/3$. 在中段依次截取范数为 $\eta$ 的完整区间 $[a_j,a_{j+1}]$，舍去最后不足 $\eta$ 的部分. 以下沿用原文第 4 节的记号 $J_0$ 表示这些完整区间的并，$t_j,N_j$ 为引理1给出的时刻和频率.</p>
+按时间顺序分 $J$ 为 $J_-,J_0,J_+$，使
+$$
+\|u\|_{L^{10}_{x,t}[J_-]}^{10}
+=\|u\|_{L^{10}_{x,t}[J_0]}^{10}
+=\|u\|_{L^{10}_{x,t}[J_+]}^{10}
+=\tfrac13\|u\|_{L^{10}_{x,t}[J]}^{10}.
+\notag
+$$
+在中段依次取 $[a_j,a_{j+1}]$，使每段范数等于 $\eta$，舍去末尾范数小于 $\eta$ 的部分. 以下仍以 $J_0$ 表示完整区间的并，$t_j,N_j$ 表示引理1在第 $j$ 段给出的时刻和频率.</p>
 
 <p>若每个 $N_j^{-2}\lt\kappa |J_0|$，则取小 $\kappa$，集中球都包含在 $|x|\lt |J_0|^{1/2}$ 内. 由 $N_j^{-2}\lesssim_\eta a_{j+1}-a_j$，集中持续的时间与第 $j$ 个区间的交集长度至少为 $c(\eta)N_j^{-2}$，即使 $t_j$ 是端点也成立. 在此交集上有 $1/|x|\ge N_j/C(\eta)$ 和 $\int_{|x|\lt C(\eta)/N_j}|u|^6\gtrsim\eta^9$. 由 $\eqref{eq:mor}$，
 $$
@@ -160,7 +217,7 @@ $$
 |J_s|\le(1-c(\eta)\kappa)|J_{s-1}|,\qquad t_{j_s}\in J_{s-1}.
 \label{eq:nest}
 $$
-预先给定 $r$，只要 $M$ 足够大，完整区间的个数就足以作 $r$ 次选择. 要排除的是任意长的这样的序列. 引理1给出的梯度下界分属不同的时刻，不能直接相加.</p>
+中段至少含 $\lfloor M^{10}/(3\eta^{10})\rfloor$ 个完整区间. 每次删去一段后，保留的区间数至少为余数的一半. 因而取 $M^{10}\ge3\eta^{10}2^r$ 就有足够的区间作 $r$ 次选择. 以下将各个 $t_{j_s}$ 处的高频质量下界转移到 $t_{j_r}$，以能量守恒给出 $r$ 的上界.</p>
 
 <h2>把高频质量移到同一时刻</h2>
 
@@ -187,14 +244,26 @@ $$
 \|\nabla\Delta_{L_1}\psi\|_2\|\nabla\Delta_{L_2}\psi\|_2.
 \notag
 $$
-一对频带被多少个 $M_\alpha$ 隔开？至多 $1+\log_2(L_1/L_2)$ 个. 对每个固定的 $L_1/L_2$ 用 Cauchy–Schwarz 对频带求和，再用 $\sum_{\ell\ge0}(1+\ell)2^{-\ell/2}\lt\infty$，即得 $\eqref{eq:avg}$.</p>
+固定 $L_1,L_2$，分隔这两个环带的截断尺度数满足
+$$
+\#\{\alpha:L_2\le M_\alpha\lt L_1\}\le 1+\log_2(L_1/L_2).
+\notag
+$$
+固定 $L_1/L_2=2^\ell$，对频带用 Cauchy–Schwarz 求和，再对 $\ell$ 用 $\sum_{\ell\ge0}(1+\ell)2^{-\ell/2}\lt\infty$，即得 $\eqref{eq:avg}$.</p>
 
 <p>取 $\beta$ 为 $\kappa^{-2}$ 的整数部分，略去最初固定数目的尺度，使 $M_\alpha$ 低于集中频带. 将 $\eqref{eq:avg}$ 在 $t_{j_s}$ 与 $t_{j_r}$ 之间积分并取平均，存在 $N_s=M_\alpha$ 使 $\eqref{eq:flux}$ 的积分至多为
 $$
 C\kappa^2|t_{j_s}-t_{j_r}|\le C\kappa^2|J_{s-1}|\le C\kappa N_{j_s}^{-2}.
 \notag
 $$
-取小 $\kappa$，高频质量平方至少保留原下界的一半. 由 $N_s\ge 2^{-\beta}N_{j_s}$，
+由引理1及上式，
+$$
+\|P^{N_s}u(t_{j_r})\|_2^2
+\ge (c\eta^3-C\kappa)N_{j_s}^{-2}
+\ge\tfrac12 c\eta^3 N_{j_s}^{-2},
+\notag
+$$
+其中 $C\kappa\le c\eta^3/2$. 再用 $N_s\ge2^{-\beta}N_{j_s}$ 得
 $$
 N_s^2\|P^{N_s}u(t_{j_r})\|_2^2\ge c(\eta)4^{-\beta}.
 \label{eq:same}
@@ -213,38 +282,69 @@ r c(\eta)4^{-\beta}
 \le C(\eta)\kappa^{-2}4^\beta\|\nabla u(t_{j_r})\|_2^2 .
 \notag
 $$
-能量限制了右端，故 $r$ 有仅依赖 $\eta,\kappa$ 和能量上界的上界. 这证明了 $\eqref{eq:long}$.</p>
+由 $\|\nabla u(t_{j_r})\|_2^2\le2H(\phi)$，有 $r\le C(\eta)\kappa^{-2}4^{2\beta}H(\phi)$. 预取大于此上界的整数 $r$，再按上一节的条件取 $M$，则某一步必有 $N_j^{-2}\lt\kappa|J_{s-1}|$ 对每个剩余的 $j$ 成立. 在 $J_{s-1}$ 上应用引理2，即得 $\eqref{eq:long}$.</p>
 
 <h2>截去集中球内的初值</h2>
 
 <p>在固定的能量上界内选定 $\eta$，使以上估计都成立. 按能量归纳，小能量时自由解在整条时间轴上的 $L^{10}_{x,t}$ 范数由 $C\|\nabla\phi\|_2$ 控制，局部论证可直接在整轴上使用. 归纳步中，假设所有能量至多为 $H(\phi)-\eta^4$ 的径向初值都已有统一时空上界 $M_1$. 下面将在这个假设下排除 $\|u\|_{L^{10}_{x,t}[J]}>M$. 先由 $M_1,\eta$ 决定 $\kappa$，再由 $\kappa,\eta,M_1$ 决定 $M$.</p>
 
-<p>在中段内选取满足 $\eqref{eq:long}$ 的 $I=[a,b]$ 及其集中时刻 $t_0$. 设 $b-t_0\ge |I|/2$，否则作时间反演并取复共轭，向左端作相同的论证. 现在有
+<p>在中段取满足 $\eqref{eq:long}$ 的 $I=[a,b]$ 和集中时刻 $t_0$. 由时间反演 $u(x,t)\mapsto\overline{u(x,-t)}$，可设 $b-t_0\ge |I|/2$. 由引理1，
 $$
 N^{-2}\lt 2\kappa^{1/3}(b-t_0),\qquad
 \|u\|_{L^{10}_{x,t}[t_0,b]}\le\eta,\qquad
 \|\nabla u(t_0)\|_{L^2(|x|\lt C(\eta)/N)}\gtrsim\eta^{3/2}.
 \label{eq:split}
 $$
-要把球内、球外的初值分开，还须控制截断函数的导数. 取同一径向光滑截断的伸缩 $\zeta_s$，在半径 $2^s C(\eta)/N$ 的球上等于 $1$，在两倍半径外为零，且 $0\le\zeta_s\le1$. 导数至多为半径倒数的常数倍. 在相应的环带上用 Hölder 不等式，体积的三分之一次方抵消这个倒数，故 $\|u(t_0)\nabla\zeta_s\|_2^6$ 至多为该环带上 $C\int |u(t_0)|^6$. 环带内部互不相交，对 $s$ 的和有界. 在仅依赖能量与 $\eta$ 的有限多个环带中，可选出一个 $\zeta=\zeta_s$ 使 $\|u(t_0)\nabla\zeta\|_2\lt\eta^4$. 因而
+取同一光滑径向截断的伸缩 $\zeta_s$，使 $0\le\zeta_s\le1$，且
+$$
+\zeta_s(x)=
+\begin{cases}
+1,& |x|\le 2^s C(\eta)/N,\\
+0,& |x|\ge 2^{s+1} C(\eta)/N .
+\end{cases}
+\qquad
+\|\nabla\zeta_s\|_\infty\lesssim \frac{N}{2^s C(\eta)} .
+\notag
+$$
+导数支集所在环带的体积至多为 $C(2^s C(\eta)/N)^3$，故 $\|\nabla\zeta_s\|_3\le C$. Hölder 不等式与环带内部的不交性给出
+$$
+\sum_{s=1}^r\|u(t_0)\nabla\zeta_s\|_2^6
+\le C\sum_{s=1}^r\int_{2^s C(\eta)/N\lt |x|\lt 2^{s+1} C(\eta)/N}|u(t_0)|^6\,dx
+\le C\|u(t_0)\|_6^6 .
+\notag
+$$
+取 $r>C\|u(t_0)\|_6^6\eta^{-24}$ 的最小整数，即有某个 $\zeta=\zeta_s$ 满足 $\|u(t_0)\nabla\zeta\|_2\lt\eta^4$. 将 $\nabla((1-\zeta)u(t_0))$ 展开，由 $\eqref{eq:split}$ 得
 $$
 \|\nabla((1-\zeta)u(t_0))\|_2^2
 \le \|\nabla u(t_0)\|_2^2-c\eta^3+C\eta^4,
 \qquad \operatorname{supp}\zeta\subset\{|x|\le C'(\eta)/N\}.
 \label{eq:cut}
 $$
-这里 $c\eta^3$ 是原点球上的梯度平方积分，$C\eta^4$ 包括乘积求导产生的交叉项.</p>
+其中 $c\eta^3$ 来自内球上的梯度平方积分. 交叉项至多为 $2\|\nabla u(t_0)\|_2\|u(t_0)\nabla\zeta\|_2\le C\eta^4$.</p>
 
-<p>令 $v$ 解同一方程，$v(t_0)=\zeta u(t_0)$，并令 $w=u-v$. 先证明 $v$ 能到达 $b$. 由 $\eqref{eq:local}$ 在 $[t_0,b]$ 上的估计，$e^{i(t-t_0)\Delta}u(t_0)$ 的 $L^{10}_{x,t}$ 范数至多为 $2\eta$. 乘以 $\zeta$ 等于在 Fourier 空间与 $\widehat\zeta$ 卷积，而 $\|\widehat\zeta\|_1$ 在伸缩下不变. 对每一个频移 $\xi_1$，自由演化在取模后只将原自由解的空间变量平移 $2(t-t_0)\xi_1$（符号取决于频移方向）. 对每个 $t$ 作空间平移，再用 Minkowski 不等式，得
+<p>令 $v$ 解同一演化方程，取 $v(t_0)=\zeta u(t_0)$，并令 $w=u-v$. 由 $\eqref{eq:local}$，$e^{i(t-t_0)\Delta}u(t_0)$ 在 $[t_0,b]$ 上的 $L^{10}_{x,t}$ 范数至多为 $2\eta$. 将 $\zeta$ 作 Fourier 反演，对每个频移 $\xi_1$ 有
+$$
+\left|e^{i(t-t_0)\Delta}\big(e^{ix\cdot\xi_1}u(t_0)\big)(x)\right|
+=\left|\big(e^{i(t-t_0)\Delta}u(t_0)\big)(x-2(t-t_0)\xi_1)\right|.
+\notag
+$$
+空间平移保持 $L_x^{10}$ 范数，伸缩保持 $\|\widehat\zeta\|_1$. 对 $\xi_1$ 用 Minkowski 不等式，得
 $$
 \|e^{i(t-t_0)\Delta}v(t_0)\|_{L^{10}_{x,t}[t_0,b]}
 \le \|\widehat\zeta\|_1\|e^{i(t-t_0)\Delta}u(t_0)\|_{L^{10}_{x,t}[t_0,b]}
 \lesssim\eta .
 \notag
 $$
-初值的梯度有界，故小区间估计给出 $v$ 在 $[t_0,b]$ 上存在，且其 $L^{10}_{x,t}$ 范数为 $O(\eta)$，梯度的 $L^{10/3}_{x,t}$ 范数为 $O(1)$. 对 $w$ 也有这两条估计.</p>
+由局部理论，$v$ 在 $[t_0,b]$ 上存在. 对 $u,v$ 用 $\eqref{eq:local}$，再用 $w=u-v$，得
+$$
+\begin{aligned}
+\|v\|_{L^{10}_{x,t}[t_0,b]}+\|w\|_{L^{10}_{x,t}[t_0,b]}&\lesssim\eta,\\
+\|\nabla v\|_{L^{10/3}_{x,t}[t_0,b]}+\|\nabla w\|_{L^{10/3}_{x,t}[t_0,b]}&\lesssim1 .
+\end{aligned}
+\notag
+$$</p>
 
-<p>在 $b$ 以后要使 $v$ 的时空范数能随 $\kappa$ 任意小. 原文 (5.27) 使用拟共形恒等式. 将时间原点移到 $t_0$，在 $v$ 的向前存在区间内有
+<p>对 $t\ge t_0$，原文 (5.27) 的拟共形恒等式给出
 $$
 \begin{aligned}
 &\|(x+2i(t-t_0)\nabla)v(t)\|_2^2
@@ -255,7 +355,13 @@ $$
 \end{aligned}
 \label{eq:pseudo}
 $$
-为核对 $\eqref{eq:pseudo}$，取权 $|x|^2$. 由方程，$\frac d{dt}\|xv(t)\|_2^2=4\operatorname{Im}\int\bar v x\cdot\nabla v\,dx$. 再求一次导数，由引理2证明中的动量恒等式得到 $8\|\nabla v(t)\|_2^2+8\|v(t)\|_6^6$. 展开 $\eqref{eq:pseudo}$ 左边，正好是
+在引理2的动量计算中取权 $|x|^2$，得到
+$$
+\frac{d}{dt}\|xv(t)\|_2^2=4\operatorname{Im}\int\bar v\,x\cdot\nabla v\,dx,\qquad
+\frac{d^2}{dt^2}\|xv(t)\|_2^2=8\|\nabla v(t)\|_2^2+8\|v(t)\|_6^6 .
+\notag
+$$
+展开 $\eqref{eq:pseudo}$ 左端，得
 $$
 \|xv(t)\|_2^2-(t-t_0)\frac d{dt}\|xv(t)\|_2^2+8(t-t_0)^2H(v).
 \notag
@@ -267,21 +373,27 @@ $$
 \|v(t)\|_6^6\le C(\eta)((t-t_0)N^2)^{-2}\le C(\eta)\kappa^{2/3}.
 \notag
 $$
-若从 $b$ 起 $v$ 的时空范数达到 $\kappa^{1/15}$，在首次达到的区间上把引理1中的 $\eta$ 换为 $\kappa^{1/15}$，某时刻必有 $\|v(t)\|_6\gtrsim\kappa^{1/10}$. 取六次幂得到 $c\kappa^{3/5}$，与上界 $C(\eta)\kappa^{2/3}$ 矛盾. 这里要用到引理1的下界常数与小范数无关；球的半径常数可以变，因为此处只用全空间 $L^6$ 范数. 由延拓准则，
+若某个 $b_1>b$ 满足 $\|v\|_{L^{10}_{x,t}[b,b_1]}=\kappa^{1/15}$，由引理1可取 $t\in[b,b_1]$ 使
+$$
+c\kappa^{3/5}=c(\kappa^{1/15})^9\le\|v(t)\|_6^6\le C(\eta)\kappa^{2/3}.
+\notag
+$$
+左端常数与 $\kappa$ 无关，因为引理1的局部 $L^6$ 下界也适用于全空间范数. 取 $C(\eta)\kappa^{1/15}\lt c$，即得矛盾. 因而 $v$ 在 $b$ 以后的时空范数至多为 $\kappa^{1/15}$. 由延拓准则及 $\eqref{eq:local}$，
 $$
 \|v\|_{L^{10}_{x,t}[b,\infty)}\le\kappa^{1/15},\qquad
 \|\nabla v\|_{L^{10/3}_{x,t}[b,\infty)}\le C .
 \label{eq:v}
 $$</p>
 
-<p>还须将 $\eqref{eq:cut}$ 中的能量下降保留到 $b$. $w$ 的非线性项是 $u|u|^4-v|v|^4$. 在 $[t_0,b]$ 上分别对这两项用一阶导数估计，得到
+<p>在 $[t_0,b]$ 上，$w$ 满足 $iw_t+\Delta w=u|u|^4-v|v|^4$. 对右端两项分别用一阶导数估计，得
 $$
 \|\nabla(w(b)-e^{i(b-t_0)\Delta}w(t_0))\|_2\le C\eta^4 .
 \notag
 $$
-势能不能由自由传播的不变性处理. 直接对 $\int |w|^6$ 求时间导数，将 $\Delta w$ 分部积分一次；在 $[t_0,b]$ 上，变化的绝对值至多为
+对 $\int|w|^6$ 求时间导数，并对 $\Delta w$ 分部积分一次，得
 $$
-C\int_{t_0}^b\int\big(|\nabla w|^2|w|^4+|w|^5(|u|^5+|v|^5)\big)\,dx\,dt
+\left|\|w(b)\|_6^6-\|w(t_0)\|_6^6\right|
+\le C\int_{t_0}^b\int\big(|\nabla w|^2|w|^4+|w|^5(|u|^5+|v|^5)\big)\,dx\,dt
 \le C(\eta^4+\eta^{10}).
 \notag
 $$
@@ -290,16 +402,16 @@ $$
 H(w(b))\le H(\phi)-c\eta^3+C\eta^4\lt H(\phi)-\eta^4 .
 \label{eq:drop}
 $$
-这说明为何在 $b$ 处使用归纳假设：此时 $w(b)$ 仍满足能量下降，而被分出的解 $v$ 已在整个后续区间满足 $\eqref{eq:v}$.</p>
+故 $w(b)$ 可用能量归纳假设，而 $v$ 在同一时刻以后满足 $\eqref{eq:v}$.</p>
 
 <h2>从较低能量的解返回原解</h2>
 
-<p>令 $W$ 解 $\eqref{eq:nls}$ 中的演化方程，取 $W(b)=w(b)$. 由 $\eqref{eq:drop}$ 及归纳假设，$W$ 整体存在，在 $K=J\cap[b,\infty)$ 上的 $L^{10}_{x,t}$ 范数至多为 $M_1$. 写 $u=v+W+\Gamma$，则 $\Gamma(b)=0$，其方程的右端为
+<p>令 $W$ 解同一演化方程，取 $W(b)=w(b)$. 由 $\eqref{eq:drop}$ 及归纳假设，$W$ 整体存在，且 $\|W\|_{L^{10}_{x,t}[K]}\le M_1$，其中 $K=J\cap[b,\infty)$. 令 $\Gamma=u-v-W$，则 $\Gamma(b)=0$，且
 $$
-(v+W+\Gamma)|v+W+\Gamma|^4-v|v|^4-W|W|^4 .
+i\Gamma_t+\Delta\Gamma=(v+W+\Gamma)|v+W+\Gamma|^4-v|v|^4-W|W|^4 .
 \label{eq:error}
 $$
-即使 $\Gamma=0$，仍有 $v,W$ 的混合乘积. 对这些乘积作 $3/5$ 阶导数估计，导数可能落到 $v$ 上，故还须使 $D_x^{3/5}v$ 小. 由 Sobolev 不等式 $\|D_x^{11/20}v\|_{20/7}\lesssim\|\nabla v\|_2$，再插值得
+$\eqref{eq:error}$ 右端含有 $v,W$ 的混合乘积. 导数作用于 $v$ 的因子时，需要估计 $\|D_x^{3/5}v\|_{L^{10}_tL^{10/3}_x[K]}$. 由 $\|D_x^{11/20}v\|_{20/7}\lesssim\|\nabla v\|_2$、插值及 $\eqref{eq:v}$，
 $$
 \begin{aligned}
 \|D_x^{7/10}v\|_{L^{10}_tL^3_x[K]}
@@ -316,14 +428,39 @@ $$
 
 <p>把 $K$ 先按 $\|W\|_{L^{10}_{x,t}}\le\eta$ 分段，所需段数至多为 $1+(M_1/\eta)^{10}$. 在每段上，由 $\eqref{eq:local}$ 的第一行，$\|D_x^{3/5}W\|_{L^{10}_tL^{10/3}_x}\le C$. 再按这个范数的十次幂细分，可得 $I_s=[b_s,b_{s+1}]$，每段该范数至多为 $\eta$. 总段数至多为 $C(\eta)(1+M_1^{10})$，与 $\kappa$ 无关.</p>
 
-<p>说明误差如何传至下一段. 在 $I_s$ 上，令 $\varepsilon_s$ 为 $D_x^{3/5}e^{i(t-b_s)\Delta}\Gamma(b_s)$ 在整个后续区间上的 $L^{10}_tL^{10/3}_x$ 范数. 初始有 $\varepsilon_1=0$. 在 $\eqref{eq:error}$ 中，不含 $\Gamma$ 的每项至少含一个 $v$. 若导数落在这个因子上，用 $\eqref{eq:inter}$；落在 $W$ 上，则有一个未微分的 $v$ 可用 $\eqref{eq:v}$. 因而这些项经 $D_x^{3/5}$ 作用后的 $L^2_tL^{10/7}_x$ 范数至多为 $C\kappa^{1/120}\eta^4$. 含 $\Gamma$ 的项，若其 $3/5$ 阶导数范数暂不超过 $\eta$，由空间 Sobolev 嵌入及与 $\eqref{eq:frac}$ 相同的乘积估计，得到
+<p>在每段的左端定义
+$$
+\varepsilon_s=
+\|D_x^{3/5}e^{i(t-b_s)\Delta}\Gamma(b_s)\|_{L^{10}_tL^{10/3}_x[K\cap[b_s,\infty)]},
+\qquad \varepsilon_1=0 .
+\notag
+$$
+在 $\eqref{eq:error}$ 右端不含 $\Gamma$ 的项中，导数若作用于 $v$，用 $\eqref{eq:inter}$；若作用于 $W$，对未微分的 $v$ 用 $\eqref{eq:v}$. 其余因子用 $I_s$ 上的范数界. 由此得到
+$$
+\|D_x^{3/5}((v+W)|v+W|^4-v|v|^4-W|W|^4)\|_{L^2_tL^{10/7}_x[I_s]}
+\le C\kappa^{1/120}\eta^4 .
+\notag
+$$
+设 $\|D_x^{3/5}\Gamma\|_{L^{10}_tL^{10/3}_x[I_s]}\le\eta$. 对含 $\Gamma$ 的项用空间 Sobolev 嵌入和 $\eqref{eq:frac}$ 中的乘积估计，得
 $$
 \|D_x^{3/5}\Gamma\|_{L^{10}_tL^{10/3}_x[I_s]}
 \le\varepsilon_s+C\kappa^{1/120}\eta^4+
 C\eta^4\|D_x^{3/5}\Gamma\|_{L^{10}_tL^{10/3}_x[I_s]}.
 \notag
 $$
-取小 $\eta$，吸收末项；只要 $2\varepsilon_s+\kappa^{1/120}\lt\eta$，就在从 $b_s$ 起的每个子区间上由连续性得到该上界. 对下一段的自由项，上一段的非线性只在 $I_s$ 上积分，而自由传播继续到 $b_{s+1}$ 以后. 时间分数积分的估计对这样截断的源项仍成立. 加上原有的自由项，得到 $\varepsilon_{s+1}\le 3\varepsilon_s+2\kappa^{1/120}$. 因此各段导数范数至多为 $C7^s\kappa^{1/120}$. 段数已由 $M_1,\eta$ 固定，可以把 $\kappa$ 取得使这些上界之和小于 $\eta$，同时由空间 Sobolev 嵌入使 $\|\Gamma\|_{L^{10}_{x,t}[K]}\lt1$.</p>
+取 $C\eta^4\le1/2$ 并吸收末项. 若 $2\varepsilon_s+\kappa^{1/120}\lt\eta$，在从 $b_s$ 起的子区间上由连续性得
+$$
+\|D_x^{3/5}\Gamma\|_{L^{10}_tL^{10/3}_x[I_s]}
+\le 2\varepsilon_s+\kappa^{1/120}.
+\notag
+$$
+将 $I_s$ 上的 Duhamel 项自由传播到 $b_{s+1}$ 以后，相当于只在 $I_s$ 上对源项积分. 时间分数积分估计仍适用. 加上 $b_s$ 处传来的自由项并对 $s$ 归纳，得
+$$
+\varepsilon_{s+1}\le3\varepsilon_s+2\kappa^{1/120},\qquad
+\|D_x^{3/5}\Gamma\|_{L^{10}_tL^{10/3}_x[I_s]}\le C7^s\kappa^{1/120}.
+\notag
+$$
+段数至多为 $C(\eta)(1+M_1^{10})$. 因此可取 $\kappa$ 使各段上界之和小于 $\eta$，并由 Sobolev 嵌入得到 $\|\Gamma\|_{L^{10}_{x,t}[K]}\lt1$.</p>
 
 <p>右段 $J_+\subset K$ 的选取要求 $\|u\|_{L^{10}_{x,t}[J_+]}>M/3$，但分解给出
 $$
@@ -332,7 +469,7 @@ M/3\lt\|u\|_{L^{10}_{x,t}[J_+]}
 \le\kappa^{1/15}+M_1+1.
 \notag
 $$
-在选好 $\kappa$ 后取大 $M$，即得矛盾. 向左论证时使用 $J_-$. 对任一预先给定的有限能量上界，$\eta$ 可从一开始按该上界一致选取；从小能量阈值起，每步将适用的能量范围扩大 $\eta^4$，有限步即可覆盖给定上界. 由此得到任一存在区间上的统一估计. 原文先在单位时间区间表述归纳，利用能量与 $L^{10}_{x,t}$ 的缩放不变性可把任意有限区间化为单位区间；上面直接在有限区间 $J$ 上作了这一步论证.</p>
+取 $M>3(\kappa^{1/15}+M_1+1)$，并满足选取集中区间所需的下界，即得矛盾. 若向负时间延拓，则用 $J_-$ 得到同一矛盾. 对预先给定的能量上界，$\eta$ 一致选取. 每步归纳把能量阈值提高 $\eta^4$，故有限步即可得到 $\|u\|_{L^{10}_{x,t}[J]}\le C(H(\phi))$. 原文先对单位区间归纳；取 $\lambda=|J|^{-1/2}$，由缩放等式即得任意有限区间的估计.</p>
 
 <h2>延拓与散射</h2>
 
@@ -344,7 +481,13 @@ $$
 \le C_s\|D_x^s u\|_{L^{10/3}_{x,t}[I]}\|u\|_{L^{10}_{x,t}[I]}^4.
 \notag
 $$
-在 $\eqref{eq:duhamel}$ 中用 Strichartz 估计并吸收 $C_s\eta^4$ 项，可将该段上 $D_x^s u$ 的 $L^{10/3}_{x,t}$ 与 $L^\infty_t L^2_x$ 范数控制为 $C_s\|u(a)\|_{H^s}$；向过去迭代时取右端点为初始时刻. 逐段迭代，并在零阶使用质量守恒及同一估计，就得到 $\sup_t\|u(t)\|_{H^s}\lt\infty$ 和 $u,D_x^su\in L^{10/3}_{x,t}$.</p>
+取 $C_s\eta^4\le1/2$. 由 $\eqref{eq:duhamel}$ 及 Strichartz 估计，在每段 $I=[a,b]$ 上有
+$$
+\|D_x^su\|_{L^{10/3}_{x,t}[I]}
++\sup_{t\in I}\|u(t)\|_{H^s}\le C_s\|u(a)\|_{H^s}.
+\notag
+$$
+从 $0$ 向两个时间方向迭代，负时间取右端点为初始时刻. 段数有限，零阶项满足同样的估计，故 $\sup_t\|u(t)\|_{H^s}\lt\infty$ 且 $u,D_x^su\in L^{10/3}_{x,t}$.</p>
 
 <p>最后，对 $t\lt b$ 用对偶 Strichartz 估计，
 $$
@@ -354,7 +497,7 @@ $$
 \|u\|_{L^{10}_{x,t}[t,b]}^4 .
 \notag
 $$
-当 $b>t\to+\infty$ 时右端一致趋于零. 因此下面括号内的积分在 $H^s$ 中收敛，并且
+当 $t\to+\infty$ 时，右端对所有 $b>t$ 一致趋于零. 由 $H^s$ 的完备性及 $\eqref{eq:duhamel}$，
 $$
 \left\|u(t)-e^{it\Delta}
 \left(\phi-i\int_0^\infty e^{-i\tau\Delta}(u|u|^4)(\tau)\,d\tau\right)\right\|_{H^s}
