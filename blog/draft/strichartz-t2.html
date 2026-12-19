@@ -32,11 +32,11 @@ $$
 (\ln N)^{1/4}\lesssim K_N
 \lesssim\exp\!\left(c\frac{\ln N}{\ln\ln N}\right)
 \qquad(N\ge3).
-\notag
+\label{period-bounds}
 $$
-下界来自 $\widehat\phi_N=\mathbf1_{S_N}$ 这个例子 [1, 式 (1.1)]，文末给出证明. 2015 年，Bourgain 和 Demeter [3] 用 $\ell^2$ 解耦定理得到了适用于有理和无理环面的 Strichartz 估计. 在二维 $L^4$ 端点，这个方法对任意 $\varepsilon&gt;0$ 给出 $K_N\lesssim_\varepsilon N^\varepsilon$，仍未确定 $K_N$ 的精确增长阶.</p>
+下界见 [1, 式 (1.1)]，其中取 $\widehat\phi=\mathbf1_{S_N}$. 2015 年，Bourgain 和 Demeter [3] 用 $\ell^2$ 解耦定理得到了适用于有理和无理环面的 Strichartz 估计. 在二维 $L^4$ 端点，这个方法对任意 $\varepsilon&gt;0$ 给出 $K_N\lesssim_\varepsilon N^\varepsilon$，仍未确定 $K_N$ 的精确增长阶.</p>
 
-<p>把一个周期分成 $L$ 段，假设在每一段上都能把估计中的 $K_N$ 换成同一个常数 $A$. 将各段上的四次方积分相加，得到 $K_N^4\le LA^4$. 所以，若 $A$ 与 $N$ 无关，就必须有 $L\gtrsim_A\ln N$. 那么把一个周期等分成 $O(\ln N)$ 段是否就够了？2023 年，Herr 和 Kwak 给出了肯定的回答. 下面是他们在 2024 年发表的定理.</p>
+<p>把一个周期等分成 $L$ 段. 若每段上的 $L^4$ 估计都能取同一个与 $N$ 无关的常数 $A$，将各段的四次方积分相加，就有 $K_N^4\le LA^4$. 由 $\eqref{period-bounds}$ 的下界，必有 $L\gtrsim_A\ln N$. 那么把一个周期等分成 $O(\ln N)$ 段是否就够了？2023 年，Herr 和 Kwak 给出了肯定的回答. 下面是他们在 2024 年发表的定理.</p>
 
 <p class="thm"><b>定理1</b> (Herr–Kwak [1, 定理1.2])<b>.</b> 存在绝对常数 $C_0&gt;0$，使得对任意非空有限集 $S\subset\mathbb Z^2$ 及任意 $\phi\in L^2(\mathbb T^2)$，都有
 $$
@@ -107,16 +107,6 @@ Q=(\xi,\eta,\eta-v,\xi-v)
 \label{rect}
 $$
 是一个有序矩形. 当 $\xi=\eta$ 时，它退化成一条线段. 反过来，只要矩形的第一、四个顶点不同，它就唯一确定了 $v,k,\xi,\eta$. 这说明 $\eqref{one-period}$ 中的两项对应同一批矩形，区别在于后一项多了边上的权重 $1/d(v)$.</p>
-
-<p>当 $I=[0,2\pi]$ 时，对每个 $v\ne0$，区间 $I$ 都恰好包含 $2d(v)$ 个周期，故 $\int_I|F_v(t)|^2\,dt=2\pi\sum_k|c_{v,k}(a)|^2$. 记 $\mathcal Q_0$ 为所有满足
-$\xi_1+\xi_3=\xi_2+\xi_4$ 和 $(\xi_1-\xi_2)\cdot(\xi_1-\xi_4)=0$ 的有序四元组. 计入 $v=0$ 的情形，得到
-$$
-\|Ea\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
-=2\pi\sum_{Q\in\mathcal Q_0}
-a(\xi_1)\overline{a(\xi_2)}a(\xi_3)\overline{a(\xi_4)}.
-\label{period-count}
-$$
-当 $a=\mathbf1_S$ 时，右端除以 $2\pi$ 就是 $S$ 中有序矩形的个数. 文末用这个恒等式证明时间长度的最优性.</p>
 
 <h2>按 Fourier 系数的大小分组</h2>
 
@@ -386,61 +376,26 @@ $$
 
 <h2>时间长度的最优性</h2>
 
-<p>回到开头的方形频率集 $S_N$ 和 $\widehat\phi_N=\mathbf1_{S_N}$. 由 $\eqref{period-count}$，
+<p>回到开头的问题. 设对每个 $N\ge3$，存在 $T_N&gt;0$，使得对一切 $\phi\in L^2(\mathbb T^2)$ 都有
 $$
-\|e^{it\Delta}\phi_N\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
-=2\pi\#(\mathcal Q_0\cap S_N^4).
+\|e^{it\Delta}P_{S_N}\phi\|_{L^4([0,T_N]\times\mathbb T^2)}
+\le A\|\phi\|_2,
 \notag
 $$
-我们按一条边的本原方向来数矩形. 取 $p\in[-N/2,N/2]^2\cap\mathbb Z^2$，再取本原向量 $v=(r,s)$，记 $v^\perp=(-s,r)$. 这里 $r,s$ 都是正整数，$q=\|v\|_\infty\le N/8$. 对任意满足
-$1\le k,l\le\lfloor N/(4q)\rfloor$ 的整数 $k,l$，四点
+其中 $A$ 与 $N,\phi$ 无关. 把 $\phi$ 换成 $e^{is\Delta}\phi$，左边的解变为 $e^{i(t+s)\Delta}P_{S_N}\phi$，右边不变. 两边取四次方，对 $s\in[0,2\pi]$ 求平均. 交换积分次序后，对每个固定的 $t$，关于 $s$ 的积分恰好覆盖一个周期，故
 $$
-p,\quad p+kv,\quad p+kv+lv^\perp,\quad p+lv^\perp
+\frac{T_N}{2\pi}
+\|e^{it\Delta}P_{S_N}\phi\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
+\le A^4\|\phi\|_2^4.
 \notag
 $$
-构成一个矩形. 两条边向量的每个坐标的绝对值都不超过 $N/4$，所以四个顶点都在 $S_N$ 内. 给定这个有序矩形，第一条边向量的两个坐标的最大公因数就是 $k$. 因此可以依次恢复 $p,k,v,l$，上述选法不会重复计数.</p>
-
-<p>固定 $v$，有 $\gtrsim N^2(N/q)^2$ 种选法. 要把这些下界加起来，只需估计本原向量的 $\|v\|_\infty^{-2}$ 之和. 令 $L=\lfloor N/8\rfloor$，将 $\{1,\ldots,L\}^2$ 中的每个向量唯一地写成 $dv$，其中 $d\ge1$，$v$ 本原. 于是
+对 $\|\phi\|_2=1$ 取上确界，利用 $\eqref{period-bounds}$ 的下界，得到 [1, 注1.3]
 $$
-\begin{aligned}
-\sum_{q=1}^L\frac{2q-1}{q^2}
-&amp;=\sum_{\substack{v\in\{1,\ldots,L\}^2\\ d(v)=1}}
-\frac1{\|v\|_\infty^2}
-\sum_{1\le d\le L/\|v\|_\infty}\frac1{d^2}\\
-&amp;\le 2\sum_{\substack{v\in\{1,\ldots,L\}^2\\ d(v)=1}}
-\frac1{\|v\|_\infty^2}.
-\end{aligned}
+T_N\le\frac{2\pi A^4}{K_N^4}\lesssim_A\frac1{\ln N}.
 \notag
-$$
-左边的 $2q-1$ 是最大坐标为 $q$ 的正整数向量个数. 当 $N$ 充分大时，左边与 $\ln N$ 同阶. 故矩形数至少为常数倍的 $N^4\ln N$. 由 $\|\phi_N\|_2^4=(\#S_N)^2\asymp N^4$，得到
-$$
-\|e^{it\Delta}\phi_N\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
-\gtrsim(\ln N)\|\phi_N\|_2^4.
-\label{lower}
 $$</p>
 
-<p>对有界的 $N\ge3$，只计入退化矩形就有 $\eqref{lower}$.</p>
-
-<p>假设对每个 $N$ 都有 $0\lt T_N\le2\pi$，使得对任意满足 $\operatorname{supp}\widehat\psi\subset S_N$ 的 $\psi\in L^2(\mathbb T^2)$，都有
-$$
-\|e^{it\Delta}\psi\|_{L^4([0,T_N]\times\mathbb T^2)}
-\le A\|\psi\|_2,
-\notag
-$$
-其中 $A$ 与 $N,\psi$ 无关. 将这个估计用于 $\psi=e^{is\Delta}\phi_N$，再对 $s\in[0,2\pi]$ 取平均. 由周期性与 Fubini 定理，
-$$
-\begin{aligned}
-A^4\|\phi_N\|_2^4
-&amp;\ge \frac1{2\pi}\int_0^{2\pi}\int_0^{T_N}
-\|e^{i(t+s)\Delta}\phi_N\|_{L_x^4}^4\,dt\,ds\\
-&amp;=\frac{T_N}{2\pi}
-\|e^{it\Delta}\phi_N\|_{L^4([0,2\pi]\times\mathbb T^2)}^4.
-\end{aligned}
-\notag
-$$
-结合 $\eqref{lower}$，即有 $T_N\lesssim_A1/\ln N$.</p>
-
-<p>回到开头的问题. 给定充分大的 $n$，取最大的整数 $N$ 使 $(2N+1)^2\le n$. 频率都在 $S_N$ 中的初值至多有 $n$ 个非零 Fourier 系数，而 $\ln N\asymp\log n$. 因此，若要求估计对所有这样的三角多项式一致成立，时间长度至多为 $C_A/\log n$. 定理1达到了这个量级.</p>
+<p>给定充分大的 $n$，取满足 $(2N+1)^2\le n$ 的最大整数 $N$. 此时 $\ln N\asymp\log n$，而 $P_{S_N}\phi$ 至多有 $n$ 个非零 Fourier 系数. 因此，若估计对所有至多有 $n$ 个非零 Fourier 系数的三角多项式一致成立，时间长度就至多为 $C_A/\log n$. 定理1达到了这个量级.</p>
 
 <h2>参考文献</h2>
 
