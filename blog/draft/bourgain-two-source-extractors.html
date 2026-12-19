@@ -7,371 +7,406 @@
 <!--正文区块-->
 <div id="container" class="container">
 
-<p><i>按：Jean Bourgain(1954-2018)绝对属于当代最富创造力的一批数学家，在诸多领域留下不胜数的成果和洞见. 也许每个分析学工作者都会在生命的某个阶段接触Bourgain的工作或思想. 这是一个(不定期)连载系列，记录Bourgain的数学魔法.</i></p>
+<p><i>按：Jean Bourgain(1954-2018) 绝对属于当代最富创造力的一批数学家，在诸多领域留下不胜数的成果和洞见. 也许每个分析学工作者都会在生命的某个阶段接触 Bourgain 的工作或思想. 这是一个 (不定期) 连载系列，记录 Bourgain 的数学魔法.</i></p>
 
-<h2>问题与定理</h2>
+<h2>从两个独立的源中提取一个比特</h2>
 
-<p>这次介绍 Bourgain 在2005年的论文 [1] 中构造 two-source extractors 的工作. 给定两个独立随机变量，我们希望通过一个预先给定的函数，得到接近均匀分布的随机比特. Bourgain 的结果允许两个源的熵率都略低于 $1/2$. 我们将围绕 [1, §3] 中的多项式 $xy+x^2y^2$，详细说明这一结论的证明. 部分推导参考 Rao 的讲义 [2].</p>
+<p>设有两个相互独立的随机源，各输出一个 $n$ 位的二进制串. 对每个源，都有 $k$ 个固定位置上的比特相互独立，且各以 $1/2$ 的概率取 $0,1$. 其余各位可以是这 $k$ 位的任意函数. 这里 $1\le k\le n$，两个源中这 $k$ 个位置可以不同. 如果知道这些位置，读出其中一位就得到了一个公平比特. 现在既不知道这些位置，也不知道其余各位是怎样生成的. 从两个源各取一次样，能否用一个预先给定的函数，得到一个接近公平的比特？</p>
 
-<p>对有限集上的随机变量 $X$，定义其 min-entropy 为
+<p>在这个例子里，固定那 $k$ 位的值就确定了整个串，而不同的取值给出不同的串. 因此每个源等概率地取 $2^k$ 个值. 我们把条件放宽，只要求每个值出现的概率至多为 $2^{-k}$，允许同一个串内部的各位有任意的相关性. 对取值于有限集 $\Omega$ 的随机变量 $X$，记 $N=|\Omega|\ge2$，定义其最小熵 (min-entropy) 和熵率分别为
 $$
-H_\infty(X)=-\log_2\max_x\mathbb P(X=x).
-\notag
-$$
-若 $X$ 在 $A$ 上均匀分布，则 $H_\infty(X)=\log_2|A|$. 对 $\mathbb F_p$ 上的随机变量，熵率指 $H_\infty(X)/\log_2p$. 本文中 $p$ 始终是充分大的奇素数，并记
-$$
-e_p(t)=\exp\left(\frac{2\pi i t}{p}\right),
-\qquad t\in\mathbb F_p.
-\notag
-$$
-指数中的 $t$ 可取任一整数代表.</p>
-
-<p class="thm"><b>定理1</b> (Bourgain [1, 命题3.5、3.6])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$，使得对每个充分大的素数 $p$，函数
-$$
-f(x,y)=\operatorname{sign}\sin\left(
-\frac{2\pi}{p}(xy+x^2y^2)\right),
-\qquad x,y\in\mathbb F_p,
-\label{eq:function}
-$$
-满足如下性质. 约定 $\operatorname{sign}0=1$. 若 $X,Y$ 独立，且
-$$
-H_\infty(X),H_\infty(Y)
-\ge\left(\frac12-\varepsilon\right)\log_2p,
-\notag
-$$
-则
-$$
-\left|\mathbb E f(X,Y)\right|\le p^{-c}.
-\label{eq:extractor}
-$$</p>
-
-<p>把 $f=1,-1$ 分别编码为 $0,1$，所得分布与均匀比特的总变差距离为 $|\mathbb E f(X,Y)|/2$. 因此 $f$ 给出一个 two-source extractor，且
-$$
-p^{-c}=2^{-c\log_2p}.
-\notag
-$$
-给定 $p$，函数的求值只需模 $p$ 的加法、乘法，以及将 $xy+x^2y^2$ 的最小非负整数代表与 $(p-1)/2$ 比较，运行时间关于 $\log p$ 为多项式.</p>
-
-<p>先证明下列指数和估计. 对适当的绝对常数 $\varepsilon&gt;0$、$b&gt;0$，若 $X,Y$ 满足定理1的熵条件，则
-$$
-\max_{a\in\mathbb F_p\setminus\{0\}}
-\left|\mathbb E e_p\bigl(a(XY+X^2Y^2)\bigr)\right|
-\le p^{-b}.
-\label{eq:characters}
-$$
-最后再用 $\mathbb F_p$ 上的 Fourier 展开，由此得到 $\eqref{eq:extractor}$. 注意
-$$
-xy+x^2y^2=(x,x^2)\cdot(y,y^2).
-\notag
-$$
-所以需要估计两个取值于抛物线上的随机变量的内积.</p>
-
-<h2>平方、卷积与指数和</h2>
-
-<p>以下在 $G=\mathbb F_p^2$ 上工作，$u\cdot v=u_1v_1+u_2v_2$. 对 $G$ 上的概率质量函数 $\mu,\nu$，使用计数测度定义
-$$
-\|\mu\|_2^2=\sum_{u\in G}|\mu(u)|^2,
+H_\infty(X)=-\log_2\max_{x\in\Omega}\mathbb P(X=x),
 \qquad
-(\mu*\nu)(u)=\sum_{v\in G}\mu(v)\nu(u-v),
-\qquad
-\widetilde\mu(u)=\mu(-u).
+\rho(X)=\frac{H_\infty(X)}{\log_2 N}.
 \notag
 $$
-若 $U,U'$ 是独立同分布、概率质量函数为 $\mu$ 的随机变量，则 $U-U'$ 的概率质量函数为 $\mu*\widetilde\mu$.</p>
+若 $X$ 在 $A\subseteq\Omega$ 上均匀分布，则 $H_\infty(X)=\log_2|A|$.</p>
 
-<p class="thm"><b>引理2</b> (Cauchy–Schwarz 差分，见 [1, §3]、[2, 引理3.3])<b>.</b> 对任意 $a\ne0$ 及 $G$ 上的概率质量函数 $\mu,\nu$，有
-$$
-\begin{aligned}
-&amp;\left|\sum_{u,v\in G}\mu(u)\nu(v)e_p(a u\cdot v)\right|^{16}\\
-&amp;\quad\le p\,
-\|\mu*\widetilde\mu*\mu*\widetilde\mu\|_2
-\|\nu*\widetilde\nu*\nu*\widetilde\nu\|_2.
-\end{aligned}
-\label{eq:differencebound}
-$$</p>
+<p>只有一个源时，即使有 $n-1$ 比特的最小熵也不够. 给定任意函数 $g:\{0,1\}^n\to\{1,-1\}$，总有一个符号 $\sigma$ 满足 $|g^{-1}(\sigma)|\ge 2^{n-1}$. 让 $X$ 在其中的 $2^{n-1}$ 个点上均匀取值，$g(X)$ 就是常数.</p>
 
-<p><i>证明.</i> 因 $\nu$ 的总质量为 $1$，Cauchy–Schwarz 不等式给出
+<p>用 $1,-1$ 表示一个比特. 给定 $0\le k\le\log_2N$ 和 $0\lt\eta\lt1/2$，若函数 $f:\Omega\times\Omega\to\{1,-1\}$ 对任意两个相互独立、最小熵都至少为 $k$ 的源 $X,Y$，都有
 $$
-\begin{aligned}
-&amp;\left|\sum_{u,v}\mu(u)\nu(v)e_p(a u\cdot v)\right|^2\\
-&amp;\quad\le\sum_v\nu(v)
-\left|\sum_u\mu(u)e_p(a u\cdot v)\right|^2\\
-&amp;\quad=\sum_{u,u',v}\mu(u)\mu(u')\nu(v)
-e_p\bigl(a(u-u')\cdot v\bigr)\\
-&amp;\quad=\sum_{w,v}(\mu*\widetilde\mu)(w)\nu(v)
-e_p(a w\cdot v).
-\end{aligned}
-\label{eq:onesquaring}
+\left|\mathbb P(f(X,Y)=1)-\frac12\right|
+=\frac12|\mathbb E f(X,Y)|\le\eta,
+\label{eq:definition}
 $$
-最后一个数为非负实数. 因而平方一次，就把 $\mu$ 换成 $\mu*\widetilde\mu$. 再对这个概率分布应用同一估计，因 $\mu*\widetilde\mu$ 关于原点对称，所得分布为 $\mu*\widetilde\mu*\mu*\widetilde\mu$. 对 $\mu$、$\nu$ 各作两次这样的操作，得到
-$$
-\begin{aligned}
-&amp;\left|\sum_{u,v}\mu(u)\nu(v)e_p(a u\cdot v)\right|^{16}\\
-&amp;\quad\le
-\left|\sum_{u,v}
-(\mu*\widetilde\mu*\mu*\widetilde\mu)(u)
-(\nu*\widetilde\nu*\nu*\widetilde\nu)(v)
-e_p(a u\cdot v)\right|.
-\end{aligned}
-\notag
-$$</p>
+就称 $f$ 为误差至多为 $\eta$ 的双源提取器 (two-source extractor). 左端正是输出分布与均匀分布的总变差距离.</p>
 
-<p>另一方面，对 $G$ 上任意函数 $\alpha,\beta$，由 Cauchy–Schwarz 不等式及加性特征的正交性，
-$$
-\begin{aligned}
-\left|\sum_{u,v}\alpha(u)\beta(v)e_p(a u\cdot v)\right|
-&amp;\le\|\alpha\|_2
-\left(\sum_u\left|\sum_v\beta(v)e_p(a u\cdot v)\right|^2\right)^{1/2}\\
-&amp;=p\|\alpha\|_2\|\beta\|_2.
-\end{aligned}
-\label{eq:parseval}
-$$
-这里使用 $a\ne0$，从而 $\sum_{u\in G}e_p(a u\cdot(v-v'))$ 在 $v=v'$ 时等于 $p^2$，其余情形等于 $0$. 合并以上两式即得 $\eqref{eq:differencebound}$.</p>
+<p>固定输入长度和误差，$k$ 越小，同一个函数能处理的源就越多. 例如，开头的两个源若各有 $n/10$ 个独立的公平比特，随着 $n$ 增大，可用的随机比特越来越多，熵率却始终只有 $1/10$. 要仅凭最小熵和独立性来保证提取成功，就得把熵率要求降到 $1/10$ 或更低.</p>
 
-<p class="proof-box">$\Box$</p>
+<p>2005 年，Bourgain [1] 首次显式构造了一个双源提取器，将两个源的熵率要求同时降到 $1/2$ 以下. 这个 $1/2$ 是从哪里来的？</p>
 
-<p>现在令 $A\subseteq\mathbb F_p$，记 $\mu_A$ 为 $(x,x^2)$ 在 $x\in A$ 上均匀取值时的分布，即
-$$
-\mu_A(u)=\frac1{|A|}
-|\{x\in A:(x,x^2)=u\}|.
-\notag
-$$
-定义四重和的表示数
-$$
-r_A(s,t)=\left|\left\{
-(x_1,x_2,x_3,x_4)\in A^4:
-\begin{aligned}
-x_1+x_2+x_3+x_4&amp;=s,\\
-x_1^2+x_2^2+x_3^2+x_4^2&amp;=t
-\end{aligned}
-\right\}\right|.
-\label{eq:representations}
-$$
-于是
-$$
-\|\mu_A*\widetilde\mu_A*\mu_A*\widetilde\mu_A\|_2^2
-=\frac1{|A|^8}\sum_{s,t\in\mathbb F_p}r_A(s,t)^2.
-\label{eq:collision}
-$$
-事实上，左端乘以 $|A|^8$，计数的是两组交错和
-$$
-(x_1,x_1^2)-(x_2,x_2^2)+(x_3,x_3^2)-(x_4,x_4^2)
-\notag
-$$
-相等的八元组. 把负号对应的变量移至另一侧，每侧都有四个正号，恰好得到 $\eqref{eq:collision}$ 右端的计数.</p>
+<h2>熵率与子矩阵的大小</h2>
 
-<p>下面用点线关联估计控制 $\sum_{s,t}r_A(s,t)^2$.</p>
+<p>把 $f$ 写成一个 $N\times N$ 的符号矩阵. 取整数 $1\le K\le N$，令 $k=\log_2K$. 当 $X,Y$ 分别在 $K$ 元集 $A,B$ 上独立均匀取值时，$\eqref{eq:definition}$ 等价于
+$$
+\left|\frac1{K^2}\sum_{x\in A,\,y\in B} f(x,y)\right|\le 2\eta.
+\label{eq:rectangle}
+$$
+也就是说，任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例都属于区间 $[1/2-\eta,1/2+\eta]$.</p>
 
-<h2>抛物线上的四重和</h2>
-
-<p>我们引用如下有限域点线关联定理. 这是本证明使用的 sum-product 理论的结果.</p>
-
-<p class="thm"><b>定理3</b> (Bourgain–Katz–Tao [3]，采用 [1, 定理2.2] 的形式)<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$、$C&gt;0$，使得对 $\mathbb F_p^2$ 中的点集 $P$、直线集 $\mathcal L$，若
+<p>对所有这样的 $A,B$ 验证 $\eqref{eq:rectangle}$，就足以处理一般的源 [4, §2.3]. 事实上，满足 $H_\infty(X)\ge\log_2 K$ 的概率分布构成多面体
 $$
-|P|,|\mathcal L|\le N,
-\qquad p\le N\le p^{3/2},
-\notag
-$$
-则
-$$
-|\{(z,l)\in P\times\mathcal L:z\in l\}|
-\le C N^{3/2-\beta}.
-\label{eq:incidences}
-$$</p>
-
-<p class="thm"><b>引理4</b> (Bourgain [1, 命题3.6的证明])<b>.</b> 存在绝对常数 $\theta&gt;0$、$C&gt;0$，使对任意 $A\subseteq\mathbb F_p$，$1\le|A|\le\sqrt p$，都有
-$$
-\sum_{s,t\in\mathbb F_p}r_A(s,t)^2
-\le C p^{3-\theta}.
-\label{eq:energy}
-$$
-其中可取 $\theta=\beta/4$，$\beta$ 如定理3.</p>
-
-<p><i>证明.</i> 先记录两个平凡估计. 显然
-$$
-\sum_{s,t}r_A(s,t)=|A|^4\le p^2.
-\label{eq:totalmass}
-$$
-固定 $x_1,x_2$ 以后，条件 $\eqref{eq:representations}$ 给定了 $x_3+x_4$ 及 $x_3^2+x_4^2$. 因 $p$ 为奇数，$x_3x_4$ 也被确定，故有至多两个有序对 $(x_3,x_4)$. 因而
-$$
-\max_{s,t}r_A(s,t)\le2|A|^2\le2p.
-\label{eq:maxrepresentation}
-$$
-令
-$$
-\theta=\frac\beta4,
-\qquad
-H=\{(s,t)\in\mathbb F_p^2:r_A(s,t)&gt;p^{1-\theta}\}.
-\notag
-$$
-由 $\eqref{eq:totalmass}$，
-$$
-|H|\le p^{1+\theta}.
-\label{eq:heavycardinality}
-$$</p>
-
-<p>为估计 $H$ 上的表示数，作双射
-$$
-(s,t)\longmapsto\left(s,\frac{s^2-t}{2}\right),
-\notag
-$$
-并记 $H$ 的像为 $P$. 若 $(x_1,x_2,x_3,x_4)$ 被 $r_A(s,t)$ 计数，令 $v=(s^2-t)/2$，则
-$$
-v=\sum_{1\le i\lt j\le4}x_ix_j.
-\notag
-$$
-消去 $x_4=s-x_1-x_2-x_3$，得到
-$$
-\begin{aligned}
-v={}&amp;(x_1+x_2+x_3)s-(x_1+x_2+x_3)^2\\
-&amp;+x_1x_2+x_2x_3+x_3x_1.
-\end{aligned}
-\label{eq:line}
-$$
-固定 $x_3\in A$ 时，每个 $(x_1,x_2)\in A^2$ 在 $(s,v)$ 平面上给出一条直线.</p>
-
-<p>这些直线的重数至多为 $2$. 事实上，斜率确定 $x_1+x_2$，再由截距确定 $x_1x_2$，所以无序对 $\{x_1,x_2\}$ 被确定. 记这些互异直线的集合为 $\mathcal L_{x_3}$，则
-$$
-|\mathcal L_{x_3}|\le|A|^2\le p.
-\notag
-$$
-对每个固定的 $(s,t),x_1,x_2,x_3$，$x_4$ 至多有一个取值. 因此，放宽 $x_4\in A$ 的限制并用定理3，得到
-$$
-\begin{aligned}
-\sum_{(s,t)\in H}r_A(s,t)
-&amp;\le2\sum_{x_3\in A}
-|\{(z,l)\in P\times\mathcal L_{x_3}:z\in l\}|\\
-&amp;\le C|A|p^{(1+\theta)(3/2-\beta)}.
-\end{aligned}
-\label{eq:heavymass}
-$$
-这里取 $N=\lceil p^{1+\theta}\rceil$. 由于 $\theta\le1/16$，当 $p$ 充分大时 $N\le p^{3/2}$，故定理3确实适用.</p>
-
-<p>在 $H$ 以外使用定义中的阈值，在 $H$ 上使用 $\eqref{eq:maxrepresentation}$ 及 $\eqref{eq:heavymass}$，可得
-$$
-\begin{aligned}
-\sum_{s,t}r_A(s,t)^2
-&amp;\le p^{1-\theta}\sum_{(s,t)\notin H}r_A(s,t)
-+2p\sum_{(s,t)\in H}r_A(s,t)\\
-&amp;\le p^{3-\theta}
-+C p^{3/2+(1+\theta)(3/2-\beta)}\\
-&amp;=p^{3-\theta}
-+C p^{3-\beta+(3/2-\beta)\theta}.
-\end{aligned}
-\notag
-$$
-因 $\theta=\beta/4$，有
-$$
--\beta+(3/2-\beta)\theta
-\le-\frac{5\beta}{8}\le-\theta.
-\notag
-$$
-所以 $\eqref{eq:energy}$ 成立.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>从指数和到随机比特</h2>
-
-<p><i>证明.</i> 先设 $X,Y$ 分别在 $A,B\subseteq\mathbb F_p$ 上均匀分布，且
-$$
-|A|=|B|=K,
-\qquad
-K=\left\lfloor p^{1/2-\varepsilon}\right\rfloor,
-\qquad
-\varepsilon=\frac\theta{32}.
-\label{eq:entropychoice}
-$$
-由 $\eqref{eq:differencebound}$、$\eqref{eq:collision}$ 及引理4，对任意 $a\ne0$，
-$$
-\begin{aligned}
-&amp;\left|\mathbb E_{x\in A,y\in B}
-e_p\bigl(a(xy+x^2y^2)\bigr)\right|^{16}\\
-&amp;\quad\le\frac{p}{|A|^4|B|^4}
-\left(\sum_{s,t}r_A(s,t)^2\right)^{1/2}
-\left(\sum_{s,t}r_B(s,t)^2\right)^{1/2}\\
-&amp;\quad\le\frac{C p^{4-\theta}}{K^8}
-\le C p^{-\theta+8\varepsilon}
-=C p^{-3\theta/4}.
-\end{aligned}
-\label{eq:charactersflat}
-$$
-其中 $K\ge p^{1/2-\varepsilon}/2$ 对充分大的 $p$ 成立. 因而
-$$
-\max_{a\ne0}
-\left|\mathbb E_{x\in A,y\in B}
-e_p\bigl(a(xy+x^2y^2)\bigr)\right|
-\le C p^{-3\theta/64}.
-\label{eq:characterestimate}
-$$</p>
-
-<p>现在去掉均匀分布的假设. 任意满足 $\max_x\mathbb P(X=x)\le1/K$ 的概率分布，都是 $K$ 元子集上均匀分布的凸组合. 为说明这一点，考虑多面体
-$$
-\left\{(w_x)_{x\in\mathbb F_p}:
+\left\{(w_x)_{x\in\Omega}:
 0\le w_x\le\frac1K,\quad \sum_xw_x=1\right\}.
 \notag
 $$
-其极点的每个坐标都为 $0$ 或 $1/K$. 事实上，若仅有一个坐标严格位于端点之间，由总质量为 $1$ 可知它也是 $1/K$ 的整数倍，矛盾. 若至少有两个这样的坐标，对它们作大小相同、符号相反的微小扰动，就能把该点写成两个不同点的平均. 因而每个极点恰有 $K$ 个非零坐标，结论成立.</p>
+若有两个坐标严格介于 $0$ 和 $1/K$ 之间，把一个增加、另一个减少同一个小量，或反过来，就能把原分布写成两个不同分布的平均. 又由总和为 $1$，不可能恰有一个坐标严格介于两端之间. 所以每个极点都是某个 $K$ 元集上的均匀分布. 将两个源的分布分别写成极点的凸组合，由独立性，联合分布就是各个 $A\times B$ 上均匀分布的凸组合. 对这些矩形上的平均值应用三角不等式和 $\eqref{eq:rectangle}$，即得 $\eqref{eq:definition}$.</p>
 
-<p>若 $X,Y$ 满足定理1的熵条件，则
+<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
+
+<p>这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
+
+<p>用概率方法可以把 $K$ 取得很小 [4, §2.4]. 让各项独立地以相同概率取 $1,-1$. 对固定的 $A,B$，由 Hoeffding 不等式，$\eqref{eq:rectangle}$ 不成立的概率至多为 $2\exp(-2\eta^2K^2)$. 这样的 $A,B$ 共有 $\binom{N}{K}^2$ 对，因此至少有一个子矩阵不满足要求的概率至多为
 $$
-\max_x\mathbb P(X=x),\ \max_y\mathbb P(Y=y)
-\le p^{-1/2+\varepsilon}\le\frac1K.
+2\binom{N}{K}^2\exp(-2\eta^2K^2)
+\le 2\exp(2K\log N-2\eta^2K^2).
 \notag
 $$
-将两个分布分别写成上述凸组合. 因 $X,Y$ 独立，联合分布是这些均匀乘积分布的凸组合. 对 $\eqref{eq:characterestimate}$ 取加权平均，便得到
-$$
-\max_{a\ne0}
-\left|\mathbb E e_p\bigl(a(XY+X^2Y^2)\bigr)\right|
-\le C p^{-3\theta/64}.
-\label{eq:charactergeneral}
-$$
-这证明了 $\eqref{eq:characters}$，例如可取 $b=\theta/32$，并增大 $p$ 的下界.</p>
+当 $K\ge 2\eta^{-2}\log N$ 时，右端小于 $1$. 这里及下文 $\log$ 表示自然对数. 取 $N=2^n$，$K=\lceil2\eta^{-2}\log N\rceil$. 对固定的 $\eta$ 和充分大的 $n$，这就证明了当 $k=\log_2 n+O_\eta(1)$ 时双源提取器的存在性.</p>
 
-<p>最后处理 $\eqref{eq:function}$ 中的符号函数. 令
+<p>随机选出的矩阵有 $2^{2n}$ 项. 我们要找的是显式构造，即给定 $x,y$，能用同一个确定性算法在 $\operatorname{poly}(n)$ 时间内算出 $f(x,y)$.</p>
+
+<h2>内积构造中的临界熵率</h2>
+
+<p>在 $\mathbb F_2^n$ 上，经典的构造是 $f(x,y)=(-1)^{x\cdot y}$，其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H=(f(x,y))_{x,y}$，$N=2^n$. 由字符正交性，
 $$
-h(t)=\operatorname{sign}\sin\frac{2\pi t}{p},
-\qquad h(0)=1.
+\sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}},
+\qquad HH^{\mathsf T}=NI.
 \notag
 $$
-在最小非负整数代表中，$h(t)=1$ 对应 $0\le t\le(p-1)/2$，其余取值为 $-1$. 作归一化 Fourier 展开
+设 $X,Y$ 独立，分布分别为 $\mu,\nu$，最小熵分别为 $k_1,k_2$. 以下 $\ell^2$ 范数均用计数测度. 由
 $$
-h(t)=\sum_{j=0}^{p-1}\widehat h(j)e_p(jt),
+\|\mu\|_2^2=\sum_x\mu(x)^2\le\|\mu\|_\infty=2^{-k_1},
 \qquad
-\widehat h(j)=\frac1p\sum_{t=0}^{p-1}h(t)e_p(-jt).
+\|\nu\|_2^2\le 2^{-k_2},
+\notag
+$$
+得到
+$$
+|\mathbb E(-1)^{X\cdot Y}|
+=|\mu^{\mathsf T}H\nu|
+\le\sqrt N\,\|\mu\|_2\|\nu\|_2
+\le 2^{(n-k_1-k_2)/2}.
+\label{eq:hadamard}
+$$
+因此这个估计取决于 $k_1+k_2$ 超过 $n$ 多少. 若 $k_1,k_2\ge n/2+t$，$t&gt;0$，则误差至多为 $2^{-t-1}$. 特别地，$t=\delta n$ 且 $\delta&gt;0$ 固定时，误差随 $n$ 指数衰减.</p>
+
+<p>在 $k_1=k_2=n/2$ 时，$\eqref{eq:hadamard}$ 的右端等于 $1$，而且可以取到等号. 设 $n$ 为偶数，$U,V$ 独立且均匀分布在 $\mathbb F_2^{n/2}$ 上. 取
+$$
+X=(U,0),\qquad Y=(0,V).
+\notag
+$$
+两个源的熵率都是 $1/2$，但 $X\cdot Y$ 恒为 $0$. 一般地，若 $X,Y$ 分别在子空间 $W$ 及其正交补 $W^\perp$ 上独立均匀取值，则 $k_1+k_2=\dim W+\dim W^\perp=n$，内积仍恒为零. 独立性只要求联合分布是两个边缘分布的乘积，允许两个支集处处正交.</p>
+
+<p>即使换一个符号矩阵 $M$，只用它的 $\ell^2$ 算子范数也有同样的限制. 每一列的长度都是 $\sqrt N$，所以 $\|M\|_{2\to2}\ge\sqrt N$. 对两个 $K$ 元集上的均匀分布，用 $\eqref{eq:hadamard}$ 中的范数估计得到的上界是 $\|M\|_{2\to2}/K$. 当 $K\le\sqrt N$ 时，这个上界至少为 $1$. 所以 $1/2$ 既是内积构造本身的限制，也是这种范数估计的限制. 前面的概率论证表明，提取器的存在性允许更低的熵率.</p>
+
+<h2>Bourgain 的构造</h2>
+
+<p>我们来看 Bourgain [1, §3] 在素数域 $\mathbb F_p$ 上的构造. 以下 $p$ 为充分大的奇素数，熵率相对于 $\log_2p$ 计算. 用 $0,\ldots,p-1$ 代表域中的元素，令
+$$
+h(t)=\operatorname{sign}\sin\frac{2\pi t}{p}
+=\begin{cases}
+1,&amp;0\le t\le(p-1)/2,\\
+-1,&amp;(p+1)/2\le t\le p-1,
+\end{cases}
+\notag
+$$
+其中约定 $\operatorname{sign}0=1$.</p>
+
+<p>先考虑 $h(xy)$. 取 $A=B=\{1,\ldots,\lfloor\sqrt p/2\rfloor\}$，则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
+
+<p class="thm"><b>定理1</b> (Bourgain [1, 命题3.5、3.6及其证明])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
+$$
+f(x,y)=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
+\label{eq:function}
+$$
+若 $X,Y$ 是相互独立的 $\mathbb F_p$ 值随机变量，且
+$$
+\min\{H_\infty(X),H_\infty(Y)\}
+\ge\left(\frac12-\varepsilon\right)\log_2p,
+\notag
+$$
+就有
+$$
+|\mathbb E f(X,Y)|\le p^{-c}.
+\label{eq:extractor}
+$$</p>
+
+<p>给定 $p$，算出 $xy+x^2y^2$ 的最小非负剩余，再与 $(p-1)/2$ 比较即可. 求值时间是 $\log p$ 的多项式，误差至多为 $p^{-c}/2=2^{-c\log_2p-1}$.</p>
+
+<p>为什么加上 $x^2y^2$？令
+$$
+\phi(x)=(x,x^2),\qquad
+Q(x,y)=xy+x^2y^2=\phi(x)\cdot\phi(y).
+\label{eq:lift}
+$$
+映射 $\phi$ 是单射，$H_\infty(\phi(X))=H_\infty(X)$. 二次项改变了两点之和的分布. 若 $U,U'$ 独立且都在同一子空间上均匀分布，则 $U+U'$ 仍在这个子空间上均匀分布. 对抛物线上的点，
+$$
+\phi(x_1)+\phi(x_2)=(s,t)
+\quad\Longrightarrow\quad
+x_1+x_2=s,\qquad x_1x_2=\frac{s^2-t}{2}.
+\label{eq:pair}
+$$
+因而 $x_1,x_2$ 是一个确定的二次方程的两根，每个和至多有两种有序表示. 若 $X,X'$ 独立且均匀分布在同一个 $K$ 元集上，则 $\phi(X)+\phi(X')$ 取任一给定值的概率至多为 $2/K^2$. 下面会看到，只用这个事实，熵率的限制仍是 $1/2$. Bourgain 进一步用点线关联定理估计四个点的和.</p>
+
+<h2>从输出偏差到四重和的表示数</h2>
+
+<p>记 $e_p(t)=\exp(2\pi i t/p)$，其中 $t\in\mathbb F_p$ 可取任一整数代表. 对非空集合 $A,B\subseteq\mathbb F_p$ 和 $a\in\mathbb F_p^\times$，令
+$$
+S_a(A,B)=\frac1{|A||B|}
+\sum_{x\in A,\,y\in B}e_p\bigl(aQ(x,y)\bigr).
+\notag
+$$
+把 $h$ 作 Fourier 展开，
+$$
+h(t)=\sum_{a=0}^{p-1}\widehat h(a)e_p(at),
+\qquad
+\widehat h(a)=\frac1p\sum_{t=0}^{p-1}h(t)e_p(-at).
+\notag
+$$
+由于 $h$ 取 $1$ 的次数比取 $-1$ 多一次，$\widehat h(0)=1/p$. 将展开式代入 $\eqref{eq:function}$，得到
+$$
+\frac1{|A||B|}\sum_{x\in A,\,y\in B}f(x,y)
+=\frac1p+\sum_{a=1}^{p-1}\widehat h(a)S_a(A,B).
 \label{eq:fourier}
 $$
-由于正、负值的个数分别为 $(p+1)/2$、$(p-1)/2$，有 $\widehat h(0)=1/p$. 对 $1\le j\le p-1$，几何级数求和给出
+定理1的证明中将算出 $\sum_{a\ne0}|\widehat h(a)|\le C\log p$. 因此，取 $K=\lfloor p^{1/2-\varepsilon}\rfloor$，只需对所有 $|A|=|B|=K$ 和 $a\ne0$ 一致地证明 $|S_a(A,B)|\le Cp^{-b}$，其中 $\varepsilon,b&gt;0$ 为适当的绝对常数. 下文的 $C$ 表示可随处改变的绝对常数.</p>
+
+<p>怎样用抛物线上的加法性质来估计 $S_a(A,B)$？固定 $x,x'$ 时，两个相位之差仍然是内积，
 $$
-\widehat h(j)=\frac2p\sum_{t=0}^{(p-1)/2}e_p(-jt),
-\qquad
-|\widehat h(j)|
-\le\frac{2}{p|\sin(\pi j/p)|}
-\le\frac1{\min\{j,p-j\}}.
+Q(x,y)-Q(x',y)=(\phi(x)-\phi(x'))\cdot\phi(y).
 \notag
 $$
-因而
-$$
-\sum_{j=1}^{p-1}|\widehat h(j)|
-\le2\sum_{j=1}^{(p-1)/2}\frac1j
-\le C\log p.
-\label{eq:fourierlone}
-$$
-将 $\eqref{eq:charactergeneral}$ 代入 $\eqref{eq:fourier}$，并用 $\eqref{eq:fourierlone}$，得到
+因此可以用 Cauchy–Schwarz 不等式将指数和平方，使抛物线上两点的差出现在相位中. 再做一次差分就会出现四个点. 对 $z\in\mathbb F_p^2$，定义四重和的表示数及四重加性能量
 $$
 \begin{aligned}
-|\mathbb E f(X,Y)|
-&amp;\le\frac1p+
-\sum_{j=1}^{p-1}|\widehat h(j)|
-\left|\mathbb E e_p\bigl(j(XY+X^2Y^2)\bigr)\right|\\
-&amp;\le\frac1p+C(\log p)p^{-3\theta/64}.
+r_A(z)&amp;=\#\{(x_1,x_2,x_3,x_4)\in A^4:
+\textstyle\sum_{i=1}^4\phi(x_i)=z\},\\
+E_4(A)&amp;=\sum_{z\in\mathbb F_p^2}r_A(z)^2.
+\end{aligned}
+\label{eq:representations}
+$$
+从 $A^4$ 中独立均匀地取两个四元组. 由 $\eqref{eq:representations}$，两组抛物线上的点具有相同向量和的概率为 $E_4(A)/|A|^8$.</p>
+
+<p class="thm"><b>引理2</b> (Cauchy–Schwarz 差分，参见 [1, §3] 和 [2, 引理3.3])<b>.</b> 对任意非空集合 $A,B\subseteq\mathbb F_p$ 及 $a\in\mathbb F_p^\times$，有
+$$
+|S_a(A,B)|^{16}
+\le p\,\frac{\sqrt{E_4(A)E_4(B)}}{|A|^4|B|^4}.
+\label{eq:differencebound}
+$$</p>
+
+<p><i>证明.</i> 固定 $a\ne0$，记 $G=\mathbb F_p^2$. 对 $G$ 上的概率质量函数 $\mu,\nu$，令
+$$
+\begin{aligned}
+T(\mu,\nu)&amp;=\sum_{u,v\in G}\mu(u)\nu(v)e_p(a u\cdot v),\\
+(D\mu)(w)&amp;=\sum_{u\in G}\mu(u)\mu(u-w),\qquad w\in G.
 \end{aligned}
 \notag
 $$
-对充分大的 $p$，右端至多为 $p^{-\theta/64}$. 所以取 $c=\theta/64$ 就得到 $\eqref{eq:extractor}$，定理1得证.</p>
+若 $U,U'$ 独立且分布都为 $\mu$，则 $D\mu$ 是 $U-U'$ 的分布，即 $\mu*\widetilde\mu$，其中 $\widetilde\mu(u)=\mu(-u)$.</p>
+
+<p>先对 $v$ 按概率分布 $\nu$ 用 Cauchy–Schwarz 不等式，再展开平方，得到
+$$
+\begin{aligned}
+|T(\mu,\nu)|^2
+&amp;\le\sum_v\nu(v)\left|\sum_u\mu(u)e_p(a u\cdot v)\right|^2\\
+&amp;=\sum_{u,u',v}\mu(u)\mu(u')\nu(v)e_p\bigl(a(u-u')\cdot v\bigr)\\
+&amp;=T(D\mu,\nu).
+\end{aligned}
+\label{eq:onesquaring}
+$$
+在 $\eqref{eq:onesquaring}$ 中交换两个变量可得 $|T(\mu,\nu)|^2\le T(\mu,D\nu)$. 记 $D^2\mu=D(D\mu)$. 对第一个变量连续用两次差分估计得 $|T(\mu,\nu)|^4\le |T(D^2\mu,\nu)|$. 再对第二个变量连续用两次，得到
+$$
+|T(\mu,\nu)|^{16}\le |T(D^2\mu,\nu)|^4\le |T(D^2\mu,D^2\nu)|.
+\notag
+$$
+对差分后的分布应用与 $\eqref{eq:hadamard}$ 相同的估计. 对 $G$ 上的概率质量函数 $\alpha,\gamma$，
+$$
+\begin{aligned}
+|T(\alpha,\gamma)|
+&amp;\le\|\alpha\|_2
+\left(\sum_u\left|\sum_v\gamma(v)e_p(a u\cdot v)\right|^2\right)^{1/2}\\
+&amp;=p\|\alpha\|_2\|\gamma\|_2,
+\end{aligned}
+\notag
+$$
+因为 $\sum_u e_p(a u\cdot(v-v'))=p^2\mathbf 1_{\{v=v'\}}$.</p>
+
+<p>取 $X$ 在 $A$ 上均匀分布，记 $\phi(X)$ 的分布为 $\mu_A$，类似地定义 $\mu_B$. 由 $\eqref{eq:lift}$，$S_a(A,B)=T(\mu_A,\mu_B)$. 若 $U_1,\ldots,U_8$ 是 $\phi(X)$ 的独立副本，则 $D^2\mu_A$ 是 $U_1-U_2-U_3+U_4$ 的分布. 因而
+$$
+\begin{aligned}
+\|D^2\mu_A\|_2^2
+&amp;=\mathbb P(U_1-U_2-U_3+U_4=U_5-U_6-U_7+U_8)\\
+&amp;=\mathbb P(U_1+U_4+U_6+U_7=U_2+U_3+U_5+U_8)\\
+&amp;=\frac{E_4(A)}{|A|^8}.
+\end{aligned}
+\notag
+$$
+对 $B$ 作同样的计算，代入上面的范数估计便得 $\eqref{eq:differencebound}$.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>关于证明的说明.</b> 函数 $\eqref{eq:function}$、四重和的表示数以及直线 $\eqref{eq:line}$ 均来自 [1, §3]. 差分与卷积的表述参考 [2, §3.2.1]. 本文在差分中采用足以证明结论的 $16$ 次幂估计，并把原文对表示数的分层计数合并为阈值 $p^{1-\theta}$ 两侧的估计. 所用点线关联定理作为外部结果引用. 定理以原文的素数域 $\mathbb F_p$ 为输入空间，熵率相对于 $\log_2p$ 计算.</p>
+<p>这里引入独立副本是为了展开平均值的平方. 计算 $\eqref{eq:function}$ 时，每个源仍只取样一次.</p>
+
+<p>每个四元组只贡献给一个 $r_A(z)$. 固定 $z,x_1,x_2$ 后，$\phi(x_3)+\phi(x_4)$ 已确定，由 $\eqref{eq:pair}$ 至多有两个有序对 $(x_3,x_4)$. 于是
+$$
+\sum_z r_A(z)=|A|^4,\qquad
+\max_z r_A(z)\le2|A|^2,\qquad
+E_4(A)\le2|A|^6.
+\label{eq:elementary}
+$$
+最后一式用了 $\sum_z r_A(z)^2\le(\max_z r_A(z))\sum_z r_A(z)$. 若 $|A|=|B|=K$，把这个上界代入引理2，只能得到
+$$
+|S_a(A,B)|^{16}\le\frac{2p}{K^2}.
+\notag
+$$
+当 $K\le\sqrt p$ 时，右端至少为 $2$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:elementary}$ 给出 $E_4(A)\le 2p^3$. 若能对所有这样的 $A$ 将上界改进为 $Cp^{3-\theta}$，其中 $\theta&gt;0$ 固定，引理2就给出 $|S_a(A,B)|^{16}\le Cp^{-\theta}$. 下面证明这个改进，并在定理1的证明中算出 $K$ 还可以缩小多少.</p>
+
+<h2>用点线关联估计四重和</h2>
+
+<p>记平面上点集 $P$ 与直线集 $\mathcal L$ 的关联数为
+$$
+I(P,\mathcal L)=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
+\notag
+$$
+两个不同的点至多确定一条直线. 因此，若 $|P|,|\mathcal L|\le N$，记 $m_\ell=|P\cap\ell|$，就有
+$$
+\sum_{\ell\in\mathcal L}m_\ell(m_\ell-1)\le N^2,
+\qquad
+I(P,\mathcal L)^2\le N\bigl(N^2+I(P,\mathcal L)\bigr).
+\notag
+$$
+第二式由 Cauchy–Schwarz 不等式得到，给出 $I(P,\mathcal L)\le 2N^{3/2}$. Bourgain、Katz 和 Tao 利用素数域上的 sum-product 定理，在下述范围内将指数 $3/2$ 降低了一个固定的正数.</p>
+
+<p class="thm"><b>定理3</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$、$\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，若
+$$
+|P|,|\mathcal L|\le N,\qquad p\le N\le p^{3/2},
+\notag
+$$
+则
+$$
+I(P,\mathcal L)\le CN^{3/2-\beta}.
+\label{eq:incidences}
+$$</p>
+
+<p class="thm"><b>引理4</b> (Bourgain [1, 命题3.6的证明])<b>.</b> 取定理3中的 $\beta$，令 $\theta=\beta/4$. 对任意非空集合 $A\subseteq\mathbb F_p$，若 $|A|\le\sqrt p$，则
+$$
+E_4(A)\le Cp^{3-\theta}.
+\label{eq:energy}
+$$</p>
+
+<p><i>证明.</i> 由 $\eqref{eq:elementary}$，$\sum_z r_A(z)\le p^2$. 因此凡是 $r_A(z)\le p^{1-\theta}$ 的点，对 $E_4(A)$ 的总贡献至多为 $p^{3-\theta}$. 对其余的点，令
+$$
+H=\{z\in\mathbb F_p^2:r_A(z)&gt;p^{1-\theta}\},
+\qquad |H|\le\frac{p^2}{p^{1-\theta}}=p^{1+\theta}.
+\notag
+$$
+又因 $r_A(z)\le2p$，有
+$$
+E_4(A)\le p^{3-\theta}+2p\sum_{z\in H}r_A(z).
+\label{eq:split}
+$$
+下面只需证明 $\sum_{z\in H}r_A(z)\le Cp^{2-\theta}$.</p>
+
+<p>固定 $x_1,x_2,x_3$，记 $m=x_1+x_2+x_3$，$q=x_1^2+x_2^2+x_3^2$. 若 $\sum_{i=1}^4\phi(x_i)=(s,t)$，则
+$$
+x_4=s-m,\qquad t=q+(s-m)^2.
+\notag
+$$
+当 $x_4$ 变化时，$(s,t)$ 落在一条抛物线上. 这些抛物线的二次项都是 $s^2$，所以作同一个坐标变换
+$$
+(s,t)\longmapsto(s,v),\qquad v=\frac{s^2-t}{2},
+\notag
+$$
+就把它们都变成了直线
+$$
+v=ms-\frac{m^2+q}{2}.
+\label{eq:line}
+$$
+因 $p$ 为奇数，上述坐标变换的逆为 $(s,v)\mapsto(s,s^2-2v)$. 记 $H$ 的像为 $P$，则 $|P|=|H|\le p^{1+\theta}$.</p>
+
+<p>现在只固定 $x_3$，让 $(x_1,x_2)$ 取遍 $A^2$，将 $\eqref{eq:line}$ 给出的互异直线组成集合 $\mathcal L_{x_3}$. 同一条直线至多出现两次. 事实上，斜率和截距依次确定 $m,q$，进而确定
+$$
+\phi(x_1)+\phi(x_2)=(m-x_3,q-x_3^2).
+\notag
+$$
+由 $\eqref{eq:pair}$，这样的有序对至多有两个. 给定关联点 $(s,v)$ 和其中一个有序对后，$x_4=s-m$ 也唯一确定. 略去 $x_4\in A$ 的限制，便有
+$$
+\sum_{z\in H}r_A(z)\le 2\sum_{x_3\in A}I(P,\mathcal L_{x_3}).
+\label{eq:heavymass}
+$$</p>
+
+<p>取 $N=\lceil p^{1+\theta}\rceil$，则 $|P|\le N$，$|\mathcal L_{x_3}|\le|A|^2\le p$. 若只用 $I(P,\mathcal L_{x_3})\le 2N^{3/2}$，就只能把 $\eqref{eq:heavymass}$ 的右端估计为 $C\sqrt p\,N^{3/2}\le Cp^{2+3\theta/2}$，还达不到所需的 $Cp^{2-\theta}$.</p>
+
+<p>由于 $\theta\le1/16$，对充分大的 $p$ 有 $p\le N\le p^{3/2}$，可以应用定理3. 将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:heavymass}$，得到
+$$
+\begin{aligned}
+\sum_{z\in H}r_A(z)
+&amp;\le C|A|p^{(1+\theta)(3/2-\beta)}\\
+&amp;\le Cp^{2-\beta+(3/2-\beta)\theta}
+\le Cp^{2-\theta}.
+\end{aligned}
+\notag
+$$
+最后一步用了 $(5/2-\beta)\theta\le\beta$. 代回 $\eqref{eq:split}$ 即得 $\eqref{eq:energy}$.</p>
+
+<p class="proof-box">$\Box$</p>
+
+<h2>定理1的证明</h2>
+
+<p><i>证明.</i> 设 $0\lt\varepsilon\lt1/2$，取
+$$
+K=\lfloor p^{1/2-\varepsilon}\rfloor.
+\notag
+$$
+设 $X,Y$ 满足定理1的假设，则两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$. 根据前面的凸组合论证，只需考虑 $X,Y$ 分别在 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上独立均匀取值的情形.</p>
+
+<p>因为 $p^{1/2-\varepsilon}/2\le K\le\sqrt p$，由引理2和引理4，对每个 $a\ne0$ 都有
+$$
+|S_a(A,B)|^{16}
+\le\frac{p\sqrt{E_4(A)E_4(B)}}{K^8}
+\le\frac{Cp^{4-\theta}}{K^8}
+\le Cp^{-\theta+8\varepsilon}.
+\label{eq:charactersflat}
+$$
+在 $\eqref{eq:charactersflat}$ 中，指数 $-\theta$ 来自点线关联估计，$8\varepsilon$ 来自分母中的 $K^8$. 因此任取 $0\lt\varepsilon\lt\theta/8$ 都能得到幂次衰减. 例如取 $\varepsilon=\theta/32$，就有
+$$
+\max_{a\in\mathbb F_p^\times}|S_a(A,B)|\le Cp^{-3\theta/64}.
+\label{eq:characterestimate}
+$$</p>
+
+<p>还需估计 $\eqref{eq:fourier}$ 中非零频率对应的 Fourier 系数. 对 $1\le a\le p-1$，有 $\sum_{t=0}^{p-1}e_p(-at)=0$，故由几何级数求和公式，
+$$
+\begin{aligned}
+\widehat h(a)&amp;=\frac2p\sum_{t=0}^{(p-1)/2}e_p(-at)
+=\frac2p\,\frac{1-e_p(-a(p+1)/2)}{1-e_p(-a)},\\
+|\widehat h(a)|&amp;\le\frac{2}{p|\sin(\pi a/p)|}
+\le\frac1{\min\{a,p-a\}}.
+\end{aligned}
+\notag
+$$
+最后一步用了 $\sin x\ge 2x/\pi$ ($0\le x\le\pi/2$). 于是 $\sum_{a=1}^{p-1}|\widehat h(a)|\le 2\sum_{j=1}^{(p-1)/2}j^{-1}\le C\log p$. 由 $\eqref{eq:fourier}$ 和 $\eqref{eq:characterestimate}$，
+$$
+\begin{aligned}
+|\mathbb E f(X,Y)|
+&amp;=\left|\frac1p+\sum_{a=1}^{p-1}\widehat h(a)S_a(A,B)\right|\\
+&amp;\le\frac1p+C(\log p)p^{-3\theta/64}
+\le p^{-\theta/64}
+\end{aligned}
+\notag
+$$
+对充分大的 $p$ 成立. 取 $c=\theta/64$ 即得 $\eqref{eq:extractor}$.</p>
+
+<p class="proof-box">$\Box$</p>
+
+<p><b>关于证明的说明.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$. 本文沿用其证明中的四重和计数和坐标变换，在 $\eqref{eq:charactersflat}$ 中保留 $K$，写出熵率可以降低多少. 引理2按 [2, §3.2.1] 的差分方法给出 $16$ 次幂估计，引理4用一个阈值代替原文的分层计数. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
+
+<h2>后续结果</h2>
+
+<p>降低最小熵要求和减小输出误差是两个不同的问题. Chattopadhyay 和 Zuckerman [5] 构造了一个显式的双源提取器. 对充分大的 $n$ 和两个独立的 $n$ 比特源，只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 为绝对常数. 此时所需熵率随 $n$ 趋于零.</p>
+
+<p>沿用 Bourgain 的 Fourier 分析方法，Lewko [6, 定理3] 把 $\eqref{eq:lift}$ 中的抛物线改成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对每个固定的 $4/9\lt\rho\le1$ 及充分大的素数 $p$，当两个独立源的最小熵都至少为 $\rho\log_2(p^3)$ 时，所得一比特提取器的误差至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里的误差仍随输入长度指数衰减.</p>
 
 <h2>参考文献</h2>
 
@@ -380,6 +415,12 @@ $$
 <p>[2] A. Rao, <i>An Exposition of Bourgain’s 2-Source Extractor</i>. 2007. <a href="https://homes.cs.washington.edu/~anuprao/pubs/bourgain.pdf" target="_blank">讲义链接</a>.</p>
 
 <p>[3] J. Bourgain, N. Katz, T. Tao, <i>A sum-product estimate in finite fields, and applications</i>. Geometric and Functional Analysis <b>14</b> (2004), 27–57. <a href="https://arxiv.org/abs/math/0301343" target="_blank">论文链接</a>.</p>
+
+<p>[4] B. Chor, O. Goldreich, <i>Unbiased Bits from Sources of Weak Randomness and Probabilistic Communication Complexity</i>. SIAM Journal on Computing <b>17</b> (1988), 230–261. <a href="https://www.wisdom.weizmann.ac.il/~oded/X/sources.pdf" target="_blank">论文链接</a>.</p>
+
+<p>[5] E. Chattopadhyay, D. Zuckerman, <i>Explicit two-source extractors and resilient functions</i>. Annals of Mathematics <b>189</b> (2019), 653–705. <a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">论文链接</a>.</p>
+
+<p>[6] M. Lewko, <i>An explicit two-source extractor with min-entropy rate near $4/9$</i>. Mathematika <b>65</b> (2019), 950–957. <a href="https://arxiv.org/abs/1804.05451" target="_blank">论文链接</a>.</p>
 
 </div>
 
