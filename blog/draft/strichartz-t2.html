@@ -54,11 +54,9 @@ $$
 $$
 特别地，$\#S_N=(2N+1)^2$，所以 $K_N\asymp(\ln N)^{1/4}$ 对 $N\ge3$ 成立.</p>
 
-<p>研究这个时间尺度的另一个动机来自二维三次非线性 Schrödinger 方程 $i\partial_tu+\Delta u=\pm|u|^2u$. 它的非线性项满足 $\||u|^2u\|_{L^{4/3}_{t,x}}=\|u\|_{L^4_{t,x}}^3$. Herr 和 Kwak 在 [1, §4] 中用 $\eqref{main}$ 证明，当 $s&gt;0$ 且初值的 $L^2$ 范数充分小时，方程在 $H^s(\mathbb T^2)$ 中整体适定. 他们在第 $j$ 步把频率尺度增至 $N_j=K^jN_0$，其中 $K&gt;1$ 固定，解相应延拓的时间与 $1/\log N_j$ 同阶. 由于 $\ln N_j=\ln N_0+j\ln K$，这些时间的总和发散. 若每一步只能延拓 $(\log N_j)^{-\gamma}$ 这么长的时间，$\gamma&gt;1$，总和就有限了.</p>
+<p>以下证明定理1. 十字的分类及矩形计数来自 Herr 和 Kwak [1, §§2–3]，两种选点次序可参看 Yung [5, §6]. 这里先对解的模平方作空间 Fourier 展开. 各项的模平方有各自的周期，分别对时间积分就得到带权矩形和. 对每组中的富直线，直接估计它们与该组的关联数. 在其余矩形的计数中，先比较两种选点次序，再对四个起点取几何平均.</p>
 
-<p>以下证明定理1，主要依据 [1, §§2–3]. 我们把原文的两次时间积分改写成带三角形权函数的积分，补出矩形计数中的插值和求和细节. 文末另用格点矩形的计数说明时间尺度的最优性.</p>
-
-<h2>全周期积分与矩形计数</h2>
+<h2>空间 Fourier 系数模平方的周期</h2>
 
 <p>对有限支集序列 $a:\mathbb Z^2\to\mathbb C$，记
 $$
@@ -67,585 +65,322 @@ Ea(t,x)=\sum_{\xi\in\mathbb Z^2}a(\xi)e^{ix\cdot\xi-it|\xi|^2}.
 $$
 取 $a=\mathbf1_S\widehat\phi$，就有 $Ea=e^{it\Delta}P_S\phi$ 及 $\|a\|_{\ell^2}=\|P_S\phi\|_2\le\|\phi\|_2$. 下文对序列简记 $\|\cdot\|_2=\|\cdot\|_{\ell^2}$.</p>
 
-<p>展开 $|Ea|^4=Ea\,\overline{Ea}\,Ea\,\overline{Ea}$ 并对 $x$ 积分. 由指数函数的正交性，只有满足 $\xi_1+\xi_3=\xi_2+\xi_4$ 的项才有贡献. 这样的有序四元组 $Q=(\xi_1,\xi_2,\xi_3,\xi_4)$ 构成平行四边形，允许顶点重合. 记全体这样的 $Q$ 为 $\mathcal Q$. 令
+<p>设 $I$ 是长度为 $T&gt;0$ 的区间. 记 $F_v(t)$ 为 $|Ea(t,\cdot)|^2$ 在 $v\in\mathbb Z^2$ 处的 Fourier 系数. 由 Parseval 等式，
 $$
 \begin{aligned}
-\Omega(Q)&amp;=|\xi_1|^2-|\xi_2|^2+|\xi_3|^2-|\xi_4|^2\\
-&amp;=2(\xi_1-\xi_2)\cdot(\xi_1-\xi_4),\\
-a_Q&amp;=a(\xi_1)\overline{a(\xi_2)}a(\xi_3)\overline{a(\xi_4)}.
+\|Ea\|_{L^4(I\times\mathbb T^2)}^4
+&amp;=\sum_{v\in\mathbb Z^2}\int_I |F_v(t)|^2\,dt,\\
+F_v(t)&amp;=e^{it|v|^2}
+\sum_{\xi\in\mathbb Z^2}a(\xi)\overline{a(\xi-v)}e^{-2it\xi\cdot v}.
 \end{aligned}
-\label{modulation}
-$$
-第二个等号用到了 $\xi_3=\xi_2+\xi_4-\xi_1$. 于是
-$$
-\int_{\mathbb T^2}|Ea(t,x)|^4\,d\mu(x)
-=\sum_{Q\in\mathcal Q}a_Qe^{-it\Omega(Q)}.
 \label{space}
+$$
+这里用了 $|\xi|^2-|\xi-v|^2=2\xi\cdot v-|v|^2$. 当 $v=0$ 时，$F_0(t)=\|a\|_2^2$.</p>
+
+<p>对 $v=(v_1,v_2)\ne0$，记
+$$
+d(v)=\gcd(|v_1|,|v_2|),\qquad P_v=\frac{\pi}{d(v)}.
+\notag
+$$
+由于 $\xi\cdot v$ 总是 $d(v)$ 的整数倍，令
+$$
+c_{v,k}(a)=\sum_{\xi\cdot v=kd(v)}a(\xi)\overline{a(\xi-v)}
+\qquad(k\in\mathbb Z),
+\notag
+$$
+就有
+$$
+|F_v(t)|^2=\left|\sum_k c_{v,k}(a)e^{-2ikd(v)t}\right|^2.
+\notag
+$$
+因此 $|F_v|^2$ 以 $P_v$ 为周期. 在一个周期上积分，由正交性得到 $P_v\sum_k|c_{v,k}(a)|^2$. 从 $I$ 的左端点起，用 $\lceil T/P_v\rceil$ 个周期覆盖 $I$，便有
+$$
+\int_I |F_v(t)|^2\,dt
+\le \left(T+\frac{\pi}{d(v)}\right)
+\sum_k |c_{v,k}(a)|^2.
+\label{one-period}
 $$</p>
 
-<p>称 $\tau(Q)=|\Omega(Q)|$ 为调制，记 $\mathcal Q_\tau=\{Q\in\mathcal Q:\tau(Q)=\tau\}$. 对一个周期积分，所有 $\Omega(Q)\ne0$ 的项都消失了. 由 $\eqref{modulation}$，余下的平行四边形有两条邻边互相垂直，或至少有一条边长为零. 因此
+<p>展开 $|c_{v,k}(a)|^2$. 两个求和点 $\xi,\eta$ 满足 $(\xi-\eta)\cdot v=0$，所以
+$$
+Q=(\xi,\eta,\eta-v,\xi-v)
+\label{rect}
+$$
+是一个有序矩形. 当 $\xi=\eta$ 时，它退化成一条线段. 反过来，只要矩形的第一、四个顶点不同，它就唯一确定了 $v,k,\xi,\eta$. 这说明 $\eqref{one-period}$ 中的两项对应同一批矩形，区别在于后一项多了边上的权重 $1/d(v)$.</p>
+
+<p>当 $I=[0,2\pi]$ 时，对每个 $v\ne0$，区间 $I$ 都恰好包含 $2d(v)$ 个周期，故 $\int_I|F_v(t)|^2\,dt=2\pi\sum_k|c_{v,k}(a)|^2$. 记 $\mathcal Q_0$ 为所有满足
+$\xi_1+\xi_3=\xi_2+\xi_4$ 和 $(\xi_1-\xi_2)\cdot(\xi_1-\xi_4)=0$ 的有序四元组. 计入 $v=0$ 的情形，得到
 $$
 \|Ea\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
-=2\pi\sum_{Q\in\mathcal Q_0}a_Q,
+=2\pi\sum_{Q\in\mathcal Q_0}
+a(\xi_1)\overline{a(\xi_2)}a(\xi_3)\overline{a(\xi_4)}.
 \label{period-count}
 $$
-其中 $\mathcal Q_0$ 是所有矩形的集合，包括退化矩形.</p>
-
-<p>当 $a=\mathbf1_S$ 时，右端的和正是 $S$ 中有序矩形的个数. 令 $n=\#S$. 由 Pach 和 Sharir [4] 在 1992 年证明的重复角定理，平面上 $n$ 个点中，满足 $\angle ABC=\pi/2$ 的有序三元组 $(A,B,C)$ 共有 $O(n^2\log n)$ 个. 每个这样的三元组至多确定一个以 $A,B,C$ 为连续三个顶点的矩形. 再计入至多 $2n^2$ 个退化矩形，便有
-$$
-\|E\mathbf1_S\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
-\lesssim n^2\log n=\|\mathbf1_S\|_2^4\log n.
-\notag
-$$
-这就证明了 $\widehat\phi=\mathbf1_S$ 时的 $\eqref{full-period}$. Bourgain 和 Demeter [3, §2.4] 也讨论过这个特例.</p>
-
-<p>要证明定理1，还有两个问题. 一般的 Fourier 系数大小不同，需要估计带权的矩形和. 而且在长度为 $T$ 的短区间上，即使 $\Omega(Q)\ne0$，只要 $T|\Omega(Q)|$ 很小，$e^{-it\Omega(Q)}$ 在这段时间里就几乎不变. 这时还要估计 $\mathcal Q_\tau$ 中的平行四边形对积分的贡献.</p>
-
-<h2>共振项与非零调制的平均</h2>
-
-<p>取 $0\lt T\le1$. 为了控制 $[0,T]$ 上的积分，取
-$$
-w_T(t)=\left(1-\frac{|t|}{2T}\right)_+
-=\frac1{2T}\big(\mathbf1_{[-T,T]}*\mathbf1_{[-T,T]}\big)(t).
-\notag
-$$
-这里 $r_+=\max\{r,0\}$. 一方面，在 $[0,T]$ 上有 $w_T\ge1/2$. 另一方面，由卷积公式，
-$$
-\begin{aligned}
-K_T(\omega)&amp;=\int_{\mathbb R}w_T(t)e^{-it\omega}\,dt
-=\frac1{2T}\left|\int_{-T}^T e^{-it\omega}\,dt\right|^2\\
-&amp;=\begin{cases}
-\dfrac{1-\cos(2T\omega)}{T\omega^2},&amp;\omega\ne0,\\[4pt]
-2T,&amp;\omega=0.
-\end{cases}
-\end{aligned}
-\label{kernel}
-$$
-特别地，$K_T$ 非负，且 $K_T(\omega)\lesssim\min\{T,(T\omega^2)^{-1}\}$ 对 $\omega\ne0$ 成立.</p>
-
-<p>记
-$$
-\|a\|_{X_T}=\left(\int_{\mathbb R}w_T(t)
-\int_{\mathbb T^2}|Ea(t,x)|^4\,d\mu(x)\,dt\right)^{1/4}.
-\notag
-$$
-由 $\eqref{space}$ 及 $K_T\ge0$，
-$$
-\begin{aligned}
-\|a\|_{X_T}^4
-&amp;=\sum_{Q\in\mathcal Q}a_QK_T(\Omega(Q))\\
-&amp;\le\sum_{Q\in\mathcal Q}|a_Q|K_T(\Omega(Q))
-=\big\||a|\big\|_{X_T}^4.
-\end{aligned}
-\label{positive}
-$$
-同样，若 $0\le h\le g$，则 $\|h\|_{X_T}\le\|g\|_{X_T}$. 后面将用分段常数序列 $g$ 逐点控制 $h$. 这样做的依据是每个 $K_T(\Omega(Q))$ 都非负，单从 $0\le h\le g$ 一般推不出 $|Eh|\le|Eg|$.</p>
-
-<p>对非负的有限支集序列 $f$，记 $f(Q)=\prod_{k=1}^4f(\xi_k)$. 将调制为零的项称为共振项，把它们单独列出，再把正整数 $\tau$ 按 $M\le\tau\lt2M$ 分组，其中 $M\in\mathcal D=\{1,2,4,\ldots\}$. 令
-$$
-R(f)=\sum_{Q\in\mathcal Q_0}f(Q),\qquad
-B_M(f)=\frac1M\sum_{M\le\tau\lt2M}\sum_{Q\in\mathcal Q_\tau}f(Q).
-\notag
-$$
-由 $\eqref{kernel}$，在 $M\le\tau\lt2M$ 这一组中，$K_T(\Omega(Q))\lesssim\min\{T,1/(TM^2)\}$. 这一组的平行四边形的总权重为 $M B_M(f)$，故
-$$
-\|f\|_{X_T}^4
-\lesssim TR(f)+\sum_{M\in\mathcal D}\min\{TM,(TM)^{-1}\}B_M(f).
-\label{kernel-count}
-$$
-在 $M\le T^{-1}$ 和 $M&gt;T^{-1}$ 两段分别求几何级数，得到
-$$
-\sum_{M\in\mathcal D}\min\{TM,(TM)^{-1}\}\lesssim1.
-\label{time-sum}
-$$</p>
-
-<p>对于 $n=\#S$，取 $m=1+\lfloor\log_2 n\rfloor$，$T=1/m$. 从 $\eqref{kernel-count}$ 看，估计共振项 $R(f)$ 时可以多出一个因子 $m$，因为前面有 $T$. 可是当 $M\asymp m$ 时，$B_M(f)$ 前面的系数与 $1$ 同阶. 因而我们要对每一组的平均值 $B_M(f)$ 给出与 $m$ 无关的上界.</p>
+当 $a=\mathbf1_S$ 时，右端除以 $2\pi$ 就是 $S$ 中有序矩形的个数. 文末用这个恒等式证明时间长度的最优性.</p>
 
 <h2>按 Fourier 系数的大小分组</h2>
 
-<p>先考虑在若干个互不相交的集合上分别取常值的序列. 如果一组恰有 $2^j$ 个点，在这组上取常值 $\lambda_j2^{-j/2}$，那么这一组对 $\|f\|_2^2$ 的贡献就是 $\lambda_j^2$. 这解释了下面命题中系数的取法.</p>
-
-<p class="thm"><b>命题2</b> ([1, 命题3.1])<b>.</b> 固定整数 $C\ge1$，令 $H_j=2^{j/2+C}$. 设 $m\ge1$ 是整数，$S_0,\ldots,S_m\subset\mathbb Z^2$ 两两不交，且 $\#S_j\le2^j$. 假设对每个 $0\le j\le m$ 及每个 $\xi\in S_j$，至多有一条过 $\xi$ 的直线 $\ell$ 满足 $\#(\ell\cap S_j)\ge H_j$. 对任意非负实数 $\lambda_0,\ldots,\lambda_m$，令
+<p>设 $S=\{\eta_1,\ldots,\eta_n\}$ 包含 $a$ 的支集，$n\ge1$. 将这些点排序，使得
+$u_r=|a(\eta_r)|$ 满足 $u_1\ge\cdots\ge u_n$. 取 $m=\lfloor\log_2 n\rfloor$，令
 $$
-f=\sum_{j=0}^m\lambda_j2^{-j/2}\mathbf1_{S_j},
-\qquad \|\lambda\|_2^2=\sum_{j=0}^m\lambda_j^2.
+A_j=\{\eta_r:2^j\le r\lt 2^{j+1},\ r\le n\},\qquad
+\lambda_j=2^{j/2}u_{2^j}\qquad(0\le j\le m).
 \notag
 $$
-则
+在 $A_j$ 上用这一组的最大值控制 $|a|$，即令
 $$
-R(f)\lesssim_C m\|\lambda\|_2^4,\qquad
-\sup_{M\in\mathcal D} B_M(f)\lesssim_C\|\lambda\|_2^4.
-\label{count-prop}
+f=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}.
+\notag
 $$
-这里的常数只依赖于 $C$.</p>
+由于 $\#A_j\le2^j$，且 $2^ju_{2^j}^2\le 2\sum_{2^{j-1}\lt r\le 2^j}u_r^2$ 对 $j\ge1$ 成立，
+$$
+\|f\|_2^2\le\|\lambda\|_2^2
+:=\sum_{j=0}^m\lambda_j^2\le2\|a\|_2^2.
+\label{rank-l2}
+$$</p>
 
-<p>由 $\eqref{kernel-count}$ 和 $\eqref{time-sum}$，命题2中的 $f$ 满足
+<p>由于 $|a|\le f$，每条直线上的和都满足 $|c_{v,k}(a)|\le c_{v,k}(f)$. 代入 $\eqref{space}$ 和 $\eqref{one-period}$，得
 $$
-\|f\|_{X_{1/m}}^4\lesssim
-\frac1m R(f)+\sup_{M\in\mathcal D} B_M(f)
-\lesssim_C\|\lambda\|_2^4.
-\label{step-bound}
+\begin{aligned}
+\|Ea\|_{L^4(I\times\mathbb T^2)}^4
+&amp;\le T\|a\|_2^4+\pi B_T(f),\\
+B_T(f)&amp;:=\sum_{v\ne0}\left(T+\frac1{d(v)}\right)\sum_k c_{v,k}(f)^2.
+\end{aligned}
+\label{positive}
 $$
-先假设命题2成立，来证明定理1. 为了满足命题2的几何条件，我们会从每组中删去一些点. 要估计删去了多少点，需要下面的点线关联定理.</p>
+这样就可以用 $f$ 来数矩形. 注意一般并没有 $|Ea(t,x)|\le |Ef(t,x)|$.</p>
 
-<p class="thm"><b>定理3</b> (Szemerédi–Trotter 点线关联定理 [5])<b>.</b> 设 $P\subset\mathbb R^2$ 是由 $n$ 个点组成的集合，$\mathcal L$ 是由 $L$ 条不同直线组成的集合. 则存在绝对常数 $A$，使得
+<p class="thm"><b>命题2</b> (带权矩形计数)<b>.</b> 设 $m\ge0$ 是整数，$A_0,\ldots,A_m\subset\mathbb Z^2$ 两两不交，$\#A_j\le2^j$. 令 $f=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}$，其中 $\lambda_j\ge0$. 则对任意 $0\lt T\le1$，有
+$$
+B_T(f)\lesssim (1+mT)\|\lambda\|_2^4.
+\label{prop}
+$$</p>
+
+<p>先用命题2证明定理1. 对上面按系数大小分出的各组，取 $T=1/\log n$，则 $T\le1$ 且 $mT\le1/\ln 2$. 由 $\eqref{rank-l2}$ 和 $\eqref{positive}$ 得 $\|Ea\|_{L^4(I\times\mathbb T^2)}\lesssim\|a\|_2$. 令 $a=\mathbf1_S\widehat\phi$ 即得定理1.</p>
+
+<h2>命题2的证明</h2>
+
+<p><i>证明.</i> 记 $S=\bigcup_{j=0}^m A_j$. 称过 $\xi\in A_j$ 的两条互相垂直的直线 $\ell,\ell'$ 连同 $\xi$ 为一个十字. 记
+$$
+r(\xi;\ell,\ell')=\max\{\#(\ell\cap A_j),\#(\ell'\cap A_j)\},
+\qquad H_j=2^{1+j/2}.
+\notag
+$$
+按 [1, §3] 将十字分为三类
+$$
+\begin{cases}
+\text{第 1 型},&amp; r\ge H_j,\\
+\text{第 2 型},&amp; 2\le r\lt H_j,\\
+\text{第 3 型},&amp; r=1.
+\end{cases}
+\notag
+$$
+在非退化矩形的每个顶点处，取两条邻边所在的直线，就定义了该顶点的类型. 这里只数与顶点同属 $A_j$ 的点. 例如，第 3 型顶点的两个相邻顶点都不在 $A_j$ 中.</p>
+
+<p>固定 $v\ne0$ 和 $k$. 对 $c_{v,k}(f)$ 中每一条权重非零的线段 $(\xi,\xi-v)$，在两端各作平行于 $v$ 和垂直于 $v$ 的两条直线. 两端十字的类型只由这条线段和分组决定，无须知道矩形的另外两个顶点. 按两端的类型 $(\alpha,\beta)$ 把和分成九组，分别记为 $c_{v,k}^{\alpha,\beta}(f)$. 由 Cauchy–Schwarz 不等式，
+$$
+c_{v,k}(f)^2
+=\left(\sum_{\alpha,\beta=1}^3 c_{v,k}^{\alpha,\beta}(f)\right)^2
+\le9\sum_{\alpha,\beta=1}^3\big(c_{v,k}^{\alpha,\beta}(f)\big)^2.
+\notag
+$$
+展开右边的平方. 若两条线段不同，$\eqref{rect}$ 给出的矩形四个顶点的类型依次是 $\alpha,\alpha,\beta,\beta$. 记 $S$ 中所有这类有序非退化矩形构成的集合为 $\mathcal R^{\alpha,\beta}$. 两条线段重合时，每条有序线段 $(\xi,z)$ 唯一确定 $v=\xi-z$ 和 $k$. 因此，先不计外面的常数 $9$，所有重合项在 $B_T(f)$ 中的总权重至多为
+$(T+1)\sum_{\xi,z}f(\xi)^2f(z)^2\le2\|\lambda\|_2^4$.</p>
+
+<p>于是，令
+$$
+f(Q)=\prod_{i=1}^4 f(\xi_i),\qquad
+w_T(Q)=T+\frac1{d(\xi_1-\xi_4)},
+\notag
+$$
+就有
+$$
+B_T(f)\lesssim\|\lambda\|_2^4
++\sum_{\alpha,\beta=1}^3\sum_{Q\in\mathcal R^{\alpha,\beta}} w_T(Q)f(Q).
+\label{typed}
+$$
+把 $(\xi_1,\xi_2,\xi_3,\xi_4)$ 改记为 $(\xi_3,\xi_4,\xi_1,\xi_2)$ 可交换 $\alpha,\beta$. 由于对边的向量只差一个符号，权重不变. 以下只考虑 $\alpha\le\beta$.</p>
+
+<h2>富直线与第 1 型顶点</h2>
+
+<p>为估计第 1 型和第 2 型十字的个数，我们用下面的点线关联定理.</p>
+
+<p class="thm"><b>定理3</b> (Szemerédi–Trotter 点线关联定理 [4])<b>.</b> 设 $P\subset\mathbb R^2$ 是由 $n$ 个点组成的集合，$\mathcal L$ 是由 $L$ 条不同直线组成的集合. 则存在绝对常数 $A$，使得
 $$
 I(P,\mathcal L):=\#\{(p,\ell)\in P\times\mathcal L:p\in\ell\}
 \le A(n^{2/3}L^{2/3}+n+L).
 \label{st}
 $$</p>
 
-<p>我们用到的是定理3的如下推论 [1, 命题2.1]. 对任意实数 $k\ge2$，有
+<p>记 $\mathcal L_j(K)$ 为经过 $A_j$ 中至少 $K$ 个点的直线集，$K\ge2$. 由定理3，
 $$
-\#\{\ell:\#(\ell\cap P)\ge k\}\lesssim\frac{n^2}{k^3}+\frac nk.
-\label{rich}
+I(A_j,\mathcal L_j(K))\lesssim 2^j+\frac{2^{2j}}{K^2}.
+\label{incidence}
 $$
-事实上，取 $\mathcal L$ 为上式左边的直线集. 每条直线都经过 $P$ 中至少两个点，故 $L\le\binom n2$. 当 $2\le k\lt2A$ 时，这已足够. 当 $k\ge2A$ 时，由 $kL\le I(P,\mathcal L)$ 和 $\eqref{st}$ 得
+事实上，记左端为 $M$. 当 $2\le K\lt 2A$ 时，每条直线至少含两个点，且两个不同点唯一确定一条直线，故
 $$
-\frac{kL}{2}\le A(n^{2/3}L^{2/3}+n).
+M\le\sum_{\ell\in\mathcal L_j(K)} \#(\ell\cap A_j)\big(\#(\ell\cap A_j)-1\big)\le 2^{2j}.
 \notag
 $$
-右边两项至少有一项不小于 $kL/4$，分别给出 $L\lesssim n^2/k^3$ 和 $L\lesssim n/k$.</p>
-
-<h2>从命题2推出定理1</h2>
-
-<p><i>证明.</i> 固定 $S$，令 $n=\#S$，$m=1+\lfloor\log_2 n\rfloor$，$T=1/m$. 由 $\eqref{positive}$，只须对支集包含在 $S$ 中的非负序列 $f$ 证明 $\|f\|_{X_T}\lesssim\|f\|_2$. 我们先将 $f$ 分成两部分 $h$ 和 $b$，使
+这已足够. 当 $K\ge2A$ 时，由 $\#\mathcal L_j(K)\le M/K$ 和 $\eqref{st}$，
 $$
-\|h\|_{X_T}\lesssim_C\|f\|_2,\qquad
-\|b\|_2\le\tfrac12\|f\|_2.
-\label{split}
-$$
-这里 $b$ 只取 $f$ 在少数例外点上的值. 对 $b$ 重复同样的分解即可.</p>
-
-<p>将 $S$ 中的点排列为 $\eta_1,\ldots,\eta_n$，使得 $u_r=f(\eta_r)$ 随 $r$ 单调不增. 对 $r&gt;n$ 令 $u_r=0$. 按照这个次序，每组依次取 $1,2,4,\ldots$ 个点，最后一组取剩下的点. 记
-$$
-A_j=\{\eta_r:2^j\le r\lt2^{j+1},\ r\le n\},\qquad
-\lambda_j=2^{j/2}u_{2^j}\quad(0\le j\le m).
+\frac M2\le A\left(2^{2j/3}(M/K)^{2/3}+2^j\right).
 \notag
 $$
-于是 $\#A_j\le2^j$. 只要 $A_j\ne\varnothing$，就有 $\max_{\xi\in A_j}f(\xi)=\lambda_j2^{-j/2}$. 用每组的最大值代替组内所有的值，平方和会增大多少？对 $j\ge1$，利用前一组中每一项都不小于 $u_{2^j}$，有
-$$
-2^ju_{2^j}^2\le2\sum_{r=2^{j-1}}^{2^j-1}u_r^2.
-\notag
-$$
-右端的求和区间两两不交. 另计 $j=0$ 的一项，得
-$$
-\sum_{j=0}^m\lambda_j^2\le u_1^2+2\sum_{r=1}^n u_r^2
-\le3\|f\|_2^2.
-\label{rank-l2}
-$$</p>
+右边两项至少有一项不小于 $M/4$，分别给出 $M\lesssim 2^{2j}/K^2$ 和 $M\lesssim 2^j$. 指定一条这样的直线和它上面的一个点，就唯一确定了过该点的垂线. 因而 $\eqref{incidence}$ 也给出了中心在 $A_j$ 中且 $r\ge K$ 的十字个数的上界.</p>
 
-<p>现在处理每一组中的例外点. 令 $\mathcal L_j=\{\ell:\#(\ell\cap A_j)\ge H_j\}$. 在 $\eqref{rich}$ 中取 $P=A_j$，$k=H_j$，得到
-$$
-\#\mathcal L_j\lesssim
-\frac{2^{2j}}{H_j^3}+\frac{2^j}{H_j}
-=2^{j/2-3C}+2^{j/2-C}.
-\notag
-$$
-若 $A_j$ 中的一点同时在 $\mathcal L_j$ 的两条不同直线上，就称它为例外点. 记这些点的集合为 $E_j$. 两条不同直线至多有一个交点，故
-$$
-\#E_j\le\binom{\#\mathcal L_j}{2}\lesssim2^{j-2C}.
-\label{exception}
-$$
-令 $S_j=A_j\setminus E_j$. 若一条直线经过 $S_j$ 中至少 $H_j$ 个点，它也属于 $\mathcal L_j$. 因此过 $S_j$ 中任一点，至多有一条这样的直线.</p>
-
-<p>取
-$$
-b=f\mathbf1_{\bigcup_j E_j},\qquad h=f-b,\qquad
-g=\sum_{j=0}^m\lambda_j2^{-j/2}\mathbf1_{S_j}.
-\notag
-$$
-由 $\eqref{exception}$ 和 $\eqref{rank-l2}$，
-$$
-\|b\|_2^2\le\sum_j\lambda_j^2 2^{-j}\#E_j
-\lesssim2^{-2C}\sum_j\lambda_j^2
-\lesssim2^{-2C}\|f\|_2^2.
-\notag
-$$
-到这里，估计 $\|b\|_2$ 所用的常数都与 $C$ 无关. 现在固定一个足够大的 $C$，使 $\|b\|_2\le\frac12\|f\|_2$. 另一方面，$0\le h\le g$，且 $g$ 满足命题2的假设. 由正核给出的单调性、$\eqref{step-bound}$ 和 $\eqref{rank-l2}$，
-$$
-\|h\|_{X_T}\le\|g\|_{X_T}\lesssim_C\|\lambda\|_2
-\lesssim_C\|f\|_2.
-\notag
-$$
-这就证明了 $\eqref{split}$.</p>
-
-<p>从 $f_0=f$ 出发，对每个余项 $f_\nu$ 重新排序并作上述分解，得到
-$$
-f_\nu=h_\nu+f_{\nu+1},\quad
-\|f_{\nu+1}\|_2\le\tfrac12\|f_\nu\|_2,\quad
-\|h_\nu\|_{X_T}\lesssim\|f_\nu\|_2\le2^{-\nu}\|f\|_2.
-\notag
-$$
-每一步都在同一个 $S$ 上排序，故 $m,T$ 始终不变. 由 $|Ef_\nu|\le\|f_\nu\|_1\le\sqrt n\,\|f_\nu\|_2$ 和 $\int w_T=2T$，
-$$
-\|f_\nu\|_{X_T}\le(2T)^{1/4}\sqrt n\,2^{-\nu}\|f\|_2\longrightarrow0.
-\notag
-$$
-因而 $f=\sum_{\nu\ge0}h_\nu$ 在 $X_T$ 中收敛. 用三角不等式得
-$$
-\|f\|_{X_T}\le\sum_{\nu\ge0}\|h_\nu\|_{X_T}
-\lesssim\sum_{\nu\ge0}2^{-\nu}\|f\|_2\lesssim\|f\|_2.
-\label{general-f}
-$$</p>
-
-<p>最后取 $a=\mathbf1_S\widehat\phi$. 由于在 $[0,T]$ 上 $w_T\ge1/2$，结合 $\eqref{positive}$ 和 $\eqref{general-f}$，得到
-$$
-\|Ea\|_{L^4([0,T]\times\mathbb T^2)}
-\le2^{1/4}\|a\|_{X_T}
-\le2^{1/4}\big\||a|\big\|_{X_T}
-\lesssim\|\phi\|_2.
-\notag
-$$
-由于 $m\asymp\log n$，将 $I_S$ 分成 $\lceil m/\log n\rceil=O(1)$ 个等长区间后，每段长度都不超过 $T$. 用时间平移把上式应用于每一段，再把四次方相加，即得 $\eqref{main}$.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>从平行四边形到矩形</h2>
-
-<p>下面证明命题2. 设 $f,S_j,\lambda_j$ 如该命题所述，记 $U=\bigcup_j S_j$. 对 $v=(v_1,v_2)\in\mathbb Z^2\setminus\{0\}$，记
-$$
-d(v)=\gcd(|v_1|,|v_2|),\qquad v^\perp=(-v_2,v_1).
-\notag
-$$
-固定一条非零边向量 $v=\xi_1-\xi_4$. 由 $\xi_2-\xi_3=v$，取 $x=\xi_1$，$y=\xi_2$，就有
-$$
-Q=(x,y,y-v,x-v),\qquad \tau(Q)=2|x\cdot v-y\cdot v|.
-\label{parallel}
-$$
-当 $x\cdot v=y\cdot v$ 时，$x-y$ 与 $v$ 正交，$Q$ 是矩形. 一般情形下，按 $x\cdot v$ 的值将线段分组，就能用 Cauchy–Schwarz 不等式把平行四边形的计数归结为矩形计数. 此外，$x\cdot v,y\cdot v$ 都是 $d(v)$ 的倍数，故 $d(v)\mid\tau(Q)$. 下面的估计会保留这个整除条件.</p>
-
-<p>为了说明需要数哪些矩形，先给矩形的顶点分类. 设 $\xi\in S_j$，$\ell,\ell'$ 是过 $\xi$ 的两条互相垂直的直线，记
-$$
-r(\xi;\ell,\ell')=\max\{\#(\ell\cap S_j),\#(\ell'\cap S_j)\}.
-\notag
-$$
-称 $(\xi,\ell,\ell')$ 为一个十字. 按 $r=r(\xi;\ell,\ell')$ 的大小，把十字分为三类
-$$
-\begin{cases}
-\text{第 1 型},&amp;r\ge H_j,\\
-\text{第 2 型},&amp;2\le r\lt H_j,\\
-\text{第 3 型},&amp;r=1.
-\end{cases}
-\notag
-$$
-对非退化矩形，在每个顶点处取两条邻边所在的直线，就定义了这个顶点的类型. 这里数的是直线上与 $\xi$ 同属 $S_j$ 的点. 例如，第 3 型顶点的两条邻边上都有另一个顶点，但这两个顶点都不属于 $S_j$.</p>
-
-<p>对 $\alpha,\beta\in\{1,2,3\}$，用 $\mathcal R^{\alpha,\beta}$ 表示满足下列条件的有序非退化矩形 $Q$ 的集合. 四个顶点都属于 $U$，其中 $\xi_1,\xi_2$ 都是第 $\alpha$ 型，$\xi_3,\xi_4$ 都是第 $\beta$ 型. 一般矩形的顶点未必这样配对. 下面的引理说明，只计这九类矩形就够了.</p>
-
-<p class="thm"><b>引理4</b> ([1, 引理3.2])<b>.</b> 对任意整数 $\tau\ge0$，有
-$$
-\sum_{Q\in\mathcal Q_\tau}f(Q)
-\lesssim\sum_{\alpha,\beta=1}^3
-\sum_{\substack{Q\in\mathcal R^{\alpha,\beta}\\d(\xi_1-\xi_4)\mid\tau}}f(Q)
-+\|f\|_2^4.
-\label{rect-reduction}
-$$</p>
-
-<p><i>证明.</i> 固定 $v\ne0$. 把所有端点为 $x,x-v$ 的线段按 $\sigma=x\cdot v$ 分组，令
-$$
-c_\sigma(v)=\sum_{\substack{x\in\mathbb Z^2\\x\cdot v=\sigma}}f(x)f(x-v)
-\qquad(\sigma\in\mathbb Z).
-\notag
-$$
-由 $\eqref{parallel}$，只有当 $d(v)\mid\tau$ 时，$\mathcal Q_\tau$ 中才可能有满足 $\xi_1-\xi_4=v$ 的平行四边形. 这部分的总权重满足
-$$
-\sum_{|\sigma-\rho|=\tau/2}c_\sigma(v)c_\rho(v)
-\le2\sum_\sigma c_\sigma(v)^2.
-\label{segment-cs}
-$$
-若 $\tau$ 为奇数，左端为空和. 若 $\tau$ 为偶数，对每个可能的差 $h=\pm\tau/2$，用 Cauchy–Schwarz 得
-$\sum_\sigma c_\sigma(v)c_{\sigma+h}(v)\le\sum_\sigma c_\sigma(v)^2$.</p>
-
-<p>为估计 $\eqref{segment-cs}$ 右端的平方和，对 $c_\sigma(v)$ 中每条权重非零的线段，在 $x$ 和 $x-v$ 处分别作方向为 $v,v^\perp$ 的十字. 把两端类型依次为 $\alpha,\beta$ 的项记作一组，其和记为 $c_\sigma^{\alpha,\beta}(v)$. 再用一次 Cauchy–Schwarz，
-$$
-c_\sigma(v)^2\le9\sum_{\alpha,\beta=1}^3\big(c_\sigma^{\alpha,\beta}(v)\big)^2.
-\notag
-$$
-展开右边的平方. 取自同一组的两条线段 $(x,x-v)$ 和 $(y,y-v)$ 满足 $(x-y)\cdot v=0$. 若 $x\ne y$，则 $Q=(x,y,y-v,x-v)$ 是非退化矩形. 此时 $x,y$ 都是第 $\alpha$ 型，$y-v,x-v$ 都是第 $\beta$ 型，故 $Q\in\mathcal R^{\alpha,\beta}$. 反过来，这个有序矩形唯一确定 $v,\sigma,x,y$.</p>
-
-<p>若 $x=y$，对所有 $v\ne0$ 和 $\sigma$ 求和，重合线段的贡献至多为
-$\sum_{x,z}f(x)^2 f(z)^2=\|f\|_2^4$. 对于最初排除的 $v=0$，只有 $\tau=0$ 时才有贡献，此时总权重也是 $\|f\|_2^4$. 合并以上估计即得 $\eqref{rect-reduction}$.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p>引理4对 $\tau=0$ 和 $\tau&gt;0$ 的作用有何不同？每个正整数都整除 $0$，所以估计 $R(f)$ 时，右端要计入九类中的全部矩形. 对 $B_M(f)$，先固定右端的一个矩形，令 $d=d(\xi_1-\xi_4)$. 在 $M\le\tau\lt2M$ 这 $M$ 个整数中，它只在 $d\mid\tau$ 时出现. 区间内的正倍数至多有 $\lfloor2M/d\rfloor$ 个，故
-$$
-\frac1M\#\{\tau\in\mathbb Z:M\le\tau\lt2M,\ d\mid\tau\}
-\le\frac2d.
-\label{multiples}
-$$
-把 $\eqref{rect-reduction}$ 对 $M\le\tau\lt2M$ 取平均，交换求和顺序，再用 $\eqref{multiples}$，便得到
-$$
-B_M(f)\lesssim
-\sum_{\alpha,\beta=1}^3\sum_{Q\in\mathcal R^{\alpha,\beta}}
-\frac{f(Q)}{d(\xi_1-\xi_4)}+\|f\|_2^4.
-\label{weighted-average}
-$$
-接下来要说明，边上的权重 $1/d(\xi_1-\xi_4)$ 怎样使矩形计数少一个因子 $m$.</p>
-
-<h2>选取矩形的三个顶点</h2>
-
-<p>以下只考虑非退化矩形，顶点指标按模 $4$ 计算. 记 $\ell_{ik}$ 为过 $\xi_i,\xi_k$ 的直线. 对每个顶点 $\xi_k$ 记录两个整数 $j_k,a_k$，使得
-$$
-\xi_k\in S_{j_k},\qquad
-2^{a_k}\le r(\xi_k;\ell_{k,k-1},\ell_{k,k+1})\lt 2^{a_k+1}.
-\label{bins}
-$$
-这里 $j_k$ 指明顶点所在的组. 在过 $\xi_k$ 的两条边所在的直线上，分别数出属于 $S_{j_k}$ 的点，两个数中较大的那个与 $2^{a_k}$ 同阶. 第 2 型顶点满足 $1\le a_k\lt j_k/2+C$，第 3 型顶点满足 $a_k=0$.</p>
-
-<p>对 $\mathbf j=(j_1,\ldots,j_4)\in\{0,\ldots,m\}^4$ 和 $\mathbf a=(a_1,\ldots,a_4)\in\mathbb Z_{\ge0}^4$，记 $\mathcal R(\mathbf j,\mathbf a)$ 为四个顶点均满足 $\eqref{bins}$ 的有序非退化矩形集. 暂时固定这两组指标，记
-$$
-N=\#\mathcal R(\mathbf j,\mathbf a),\qquad
-W=\sum_{Q\in\mathcal R(\mathbf j,\mathbf a)}
-\frac1{d(\xi_1-\xi_4)}.
-\notag
-$$</p>
-
-<p class="thm"><b>引理5</b> ([1, 引理3.4、3.5])<b>.</b> 对任意上述指标，均有
-$$
-N\lesssim 2^{j_1+j_2+a_3}.
-\label{elementary-count}
-$$
-若 $1\le a_1\lt j_1/2+C$，则还有
+<p>取 $K=H_j$，称 $\mathcal L_j(H_j)$ 中的直线为 $A_j$ 的富直线. 对 $\xi\in A_j$，记 $D(\xi)$ 为其中经过 $\xi$ 的直线数. 由 $\eqref{incidence}$，
 $$
 \begin{aligned}
-N&amp;\lesssim 2^{2j_1-2a_1+a_2+a_4},\\
-N&amp;\lesssim 2^{2j_1-2a_1+a_2+a_3},\\
-W&amp;\lesssim 2^{2j_1-2a_1+a_2+a_4/2}.
+\sum_{\xi\in S} f(\xi)^2 D(\xi)
+&amp;=\sum_{j=0}^m 2^{-j}\lambda_j^2 I(A_j,\mathcal L_j(H_j))\\
+&amp;\lesssim\sum_{j=0}^m\lambda_j^2=\|\lambda\|_2^2.
 \end{aligned}
-\label{three-counts}
+\label{rich-weight}
 $$</p>
 
-<p><i>证明.</i> 先选 $\xi_1\in S_{j_1}$ 和 $\xi_2\in S_{j_2}$，至多有 $2^{j_1+j_2}$ 种选法. 过 $\xi_2$ 作 $\ell_{12}$ 的垂线，$\xi_3$ 必须落在这条垂线上. 如果垂线上有至少 $2^{a_3+1}$ 个 $S_{j_3}$ 中的点，就没有一个能满足 $\eqref{bins}$. 否则 $\xi_3$ 的选法少于 $2^{a_3+1}$ 种. 选定 $\xi_3$ 后，$\xi_4=\xi_1+\xi_3-\xi_2$ 也就确定了. 这给出 $\eqref{elementary-count}$. 注意这个论证只用了顶点 $3$ 处的上界，对其余三个顶点的 $a_k$ 没有任何要求.</p>
-
-<p>当 $1\le a_1\lt j_1/2+C$ 时，改为先选 $\xi_1$ 处的两条垂直直线及其交点. 由 $\eqref{bins}$，其中至少有一条直线 $\ell$ 满足
+<p>设 $\alpha=1$. 固定一条对角线的两个端点 $\xi_1,\xi_3$. 过 $\xi_1$ 的两条边中，至少有一条在本组的富直线 $\ell$ 上. 从 $\xi_3$ 向 $\ell$ 作垂线，垂足 $p$ 必为 $\xi_2,\xi_4$ 中的一个，另一个是 $\xi_1+\xi_3-p$. 因此至多有 $2D(\xi_1)$ 种有序选法. 由 $\eqref{rich-weight}$，
 $$
-2^{a_1}\le\#(\ell\cap S_{j_1})\lt 2^{a_1+1}.
+\sum_{Q\in\mathcal R^{1,\beta}} f(\xi_1)^2f(\xi_3)^2
+\le 2\|f\|_2^2\sum_{\xi\in S}f(\xi)^2D(\xi)
+\lesssim\|\lambda\|_2^4.
 \notag
 $$
-由 $\eqref{rich}$，这样的直线至多有
+由于 $\xi_2$ 也是第 1 型，另一条对角线有相同的估计. 将 $f(Q)$ 按对角线配对，用 Cauchy–Schwarz 不等式及 $w_T(Q)\le 2$，得到
 $$
-O\big(2^{2j_1-3a_1}+2^{j_1-a_1}\big)
-=O_C(2^{2j_1-3a_1})
-\notag
+\sum_{Q\in\mathcal R^{1,\beta}}w_T(Q)f(Q)
+\lesssim\|\lambda\|_2^4.
+\label{type1}
 $$
-条，最后一步用了 $2a_1\lt j_1+2C$. 在每条直线上选 $\xi_1$，再过 $\xi_1$ 作垂线，就确定了一个十字. 因此十字的个数为
-$O_C(2^{2j_1-3a_1}2^{a_1})=O_C(2^{2j_1-2a_1})$.</p>
-
-<p>指定十字中的哪一条直线是 $\ell_{12}$，另一条就是 $\ell_{14}$. 这一步至多有两种选法. 在 $\ell_{12}$ 上选 $\xi_2$ 有 $O(2^{a_2})$ 种选法. 接下来有两种计数方式. 可以在 $\ell_{14}$ 上选 $\xi_4$，也可以过 $\xi_2$ 作 $\ell_{14}$ 的平行线，在这条平行线上选 $\xi_3$. 由 $\eqref{bins}$，两种计数分别给出 $O(2^{a_4})$ 和 $O(2^{a_3})$ 种选法. 无论先选哪一个点，剩下的顶点都由平行四边形条件唯一确定. 这就证明了 $\eqref{three-counts}$ 的前两式.</p>
-
-<p>为估计 $W$，仍在 $\ell_{14}$ 上选 $\xi_4$，这次要把每个选法的权重加起来. 若存在候选点，取与这条直线平行的本原格点向量 $v_0$，即 $d(v_0)=1$. 直线上每个异于 $\xi_1$ 的格点都可唯一写成
-$$
-\xi_4=\xi_1+qv_0,\qquad q\in\mathbb Z\setminus\{0\}.
-\notag
-$$
-事实上，若 $v_0=(u,v)$，由互素性可取整数 $s,t$ 使 $su+tv=1$. 所以只要 $qu,qv$ 都是整数，$q=s(qu)+t(qv)$ 就是整数.</p>
-
-<p>此时 $d(\xi_1-\xi_4)=|q|$. 不同的候选点对应不同的 $q$，每个 $|q|$ 至多出现两次. 设候选点共有 $L$ 个，即使它们在直线上并不相邻，也有
-$$
-\sum_{\xi_4}\frac1{d(\xi_1-\xi_4)}
-\le2\sum_{r=1}^L\frac1r
-\lesssim1+a_4\lesssim 2^{a_4/2},
-\label{gcd-harmonic}
-$$
-这里用了 $L\lt2^{a_4+1}$. 用 $\eqref{gcd-harmonic}$ 代替对 $\xi_4$ 的选法计数，就把因子 $2^{a_4}$ 降为 $2^{a_4/2}$，从而得到 $\eqref{three-counts}$ 的第三式.</p>
-
-<p class="proof-box">$\Box$</p>
+对富直线的重数只用到了 $\eqref{rich-weight}$. 即使一个点同时落在多条富直线上，也可以把它留在原组中.</p>
 
 <h2>四个顶点都是第 2 型时的计数</h2>
 
-<p class="thm"><b>引理6</b> ([1, 引理3.3])<b>.</b> 在命题2的假设下，对 $\alpha,\beta\in\{1,2,3\}$ 有
+<p>对余下的矩形，在顶点 $\xi_i$ 处记十字所对应的数为 $r_i$，令
 $$
-\begin{aligned}
-\sum_{Q\in\mathcal R^{\alpha,\beta}}f(Q)&amp;\lesssim\|\lambda\|_2^4
-&amp;&amp;\big((\alpha,\beta)\ne(2,2)\big),\\
-\sum_{Q\in\mathcal R^{2,2}}f(Q)&amp;\lesssim m\|\lambda\|_2^4,\\
-\sum_{Q\in\mathcal R^{2,2}}\frac{f(Q)}{d(\xi_1-\xi_4)}
-&amp;\lesssim\|\lambda\|_2^4.
-\end{aligned}
-\label{typed-bounds}
-$$</p>
-
-<p><i>证明.</i> 先证后两式. 第 2 型顶点都满足 $1\le a_k\lt j_k/2+C$. 对满足这些条件的每组 $\mathbf j,\mathbf a$，我们可以把 $\mathcal R(\mathbf j,\mathbf a)$ 中的矩形全部计入上界. 令
-$$
-J=\sum_{k=1}^4j_k,\qquad
-D_j=\sum_{k=1}^4|j_k-j_{k+1}|,\qquad
-D_a=\sum_{k=1}^4|a_k-a_{k+1}|.
+\xi_i\in A_{j_i},\qquad a_i=\lfloor\log_2 r_i\rfloor.
 \notag
 $$
-这组指标下每个矩形的权重都是
+第 2 型顶点满足 $1\le a_i\lt 1+j_i/2$，第 3 型顶点满足 $a_i=0$. 固定 $\alpha,\beta$ 以及 $\mathbf j=(j_1,\ldots,j_4)$、$\mathbf a=(a_1,\ldots,a_4)$. 对 $\mathcal R^{\alpha,\beta}$ 中具有这两组指标的矩形，记 $w_T(Q)$ 的和为 $W_T(\mathbf j,\mathbf a)$. 另记
 $$
-f(Q)=2^{-J/2}\prod_{k=1}^4\lambda_{j_k}.
+\begin{aligned}
+J&amp;=\sum_i j_i,\qquad s=|j_1-j_3|+|j_2-j_4|,\\
+b&amp;=\min_i a_i,\qquad R=\max_i a_i-b.
+\end{aligned}
+\notag
+$$
+每个这样的矩形都有
+$$
+f(Q)=2^{-J/2}\prod_{i=1}^4\lambda_{j_i}.
 \label{rect-weight}
 $$
-我们要用引理5估计 $N$ 和 $W$，再乘以 $\eqref{rect-weight}$ 对指标求和. 先看 $N$. 把四个顶点依次选作起点，由 $\eqref{three-counts}$ 的前两式得到八个上界 $N\lesssim2^{A_{k,l}}$，其中 $1\le k\le4$，$l=1,2$，
+我们先估计 $2^{-J/2}W_T$ 随各指标之差的衰减，再对指标求和.</p>
+
+<p>设四个顶点都是第 2 型. 任选一个顶点 $\xi_i$ 作为起点，下标按模 $4$ 计算. 在 $\eqref{incidence}$ 中取 $K=2^{a_i}$，则 $\xi_i$ 及其十字共有
+$$
+O(2^{j_i}+2^{2j_i-2a_i})=O(2^{2j_i-2a_i})
+\notag
+$$
+种选法. 在十字的两条直线中指定哪条经过 $\xi_{i+1}$，至多有两种选法. 此后每次在已知直线上选顶点 $\xi_k$，至多有 $2^{a_k+1}$ 种选法. 因为若这条直线上有至少 $2^{a_k+1}$ 个 $A_{j_k}$ 中的点，就没有一个能满足 $r_k\lt 2^{a_k+1}$.</p>
+
+<p>选定 $\xi_{i+1}$ 后，既可以过它作垂线选 $\xi_{i+2}$，也可以在十字的另一条直线上选 $\xi_{i+3}$. 余下的顶点由平行四边形条件唯一确定. 取这两种计数中较小的一个，最后一步只需计入
+$O(2^{\min(a_{i+2},a_{i+3})})$ 种选法.</p>
+
+<p>这两种选法都沿着两条互相垂直的边各选一次点. 其中一条边必为 $\xi_1\xi_4$ 或它的对边 $\xi_2\xi_3$，所以都能利用权重 $1/d(\xi_1-\xi_4)$. 设这一步从 $p$ 出发选 $\xi_k$，有 $L\ge1$ 个候选点. 取直线上的本原方向向量 $e\in\mathbb Z^2$，即 $d(e)=1$. 由 Bézout 等式，直线上的每个候选点都可写成 $p+qe$，其中 $q$ 是非零整数，且 $d(qe)=|q|$. 由 Cauchy–Schwarz 不等式，
+$$
+\sum_{\xi_k}\frac1{d(\xi_k-p)}
+\le L^{1/2}\left(\sum_{q\in\mathbb Z\setminus\{0\}}q^{-2}\right)^{1/2}
+\lesssim 2^{a_k/2}\le 2^{a_k}2^{-b/2}.
+\notag
+$$
+若先选带权的这条边，下一步的选法数仍有一致上界. 所以对每个起点 $i$，都有
 $$
 \begin{aligned}
-A_{k,1}&amp;=2j_k-2a_k+a_{k+1}+a_{k+2},\\
-A_{k,2}&amp;=2j_k-2a_k+a_{k+1}+a_{k+3}.
+W_T&amp;\lesssim (T+2^{-b/2})\,2^{B_i},\\
+B_i&amp;=2j_i-2a_i+a_{i+1}+\min(a_{i+2},a_{i+3}).
 \end{aligned}
-\label{eight}
-$$
-这八个指数的平均值是 $J/2$. 因此直接取几何平均就有 $N\lesssim2^{J/2}$. 乘上 $\eqref{rect-weight}$，$2$ 的幂次全部抵消了，但我们还得对 $\mathbf j,\mathbf a$ 求和. 例如，直接对 $\mathbf j$ 求和会得到 $(\sum_j\lambda_j)^4$，而我们要的是 $(\sum_j\lambda_j^2)^2$.</p>
-
-<p>为使相邻指标的差出现在指数中，我们对这八个上界取加权几何平均. 给定 $c_{k,l}\ge0$，$\sum_{k,l}c_{k,l}=1$，有
-$$
-N\lesssim 2^{\sum_{k,l}c_{k,l}A_{k,l}}.
-\notag
-$$
-要保留 $j_1-j_2$ 这一项，可以让各 $a_k$ 的系数仍为零，把 $j_1$ 的系数减小一些，$j_2$ 的系数相应增大. 要保留 $a_1-a_2$，则让各 $j_k$ 的系数仍为 $1/2$. 原文给出的两组权重分别是
-$$
-\frac1{24}\begin{pmatrix}2&amp;3\\3&amp;4\\0&amp;6\\3&amp;3\end{pmatrix},
-\qquad
-\frac1{12}\begin{pmatrix}1&amp;2\\1&amp;2\\3&amp;0\\1&amp;2\end{pmatrix}.
-\label{weights}
-$$
-具体地，令 $s_k=c_{k,1}+c_{k,2}$. 在加权和中，$j_k$ 的系数为 $2s_k$，$a_k$ 的系数为
-$-2s_k+s_{k-1}+c_{k-2,1}+c_{k-3,2}$. 将 $\eqref{weights}$ 的两组权重代入，分别得到
-$$
-N\lesssim2^{J/2-(j_1-j_2)/12},\qquad
-N\lesssim2^{J/2+(a_1-a_2)/6}.
-\notag
-$$
-矩形可以从任一顶点出发，按顺时针或逆时针给顶点编号. 因而上式中的 $(1,2)$ 可以换成任意一对相邻指标 $(k,k+1)$，也可以换成 $(k+1,k)$. 在两种次序给出的上界中取较小的一个，就有
-$$
-N\lesssim 2^{J/2-|j_k-j_{k+1}|/12},\qquad
-N\lesssim 2^{J/2-|a_k-a_{k+1}|/6}.
-\notag
-$$
-将 $k=1,2,3,4$ 对应的八个上界取几何平均，得到
-$$
-N\lesssim 2^{J/2-D_j/96-D_a/48}.
-\label{decay-N}
+\label{four-starts}
 $$</p>
 
-<p>再看 $W$. 由于权重指定了边 $\xi_1\xi_4$，我们保持这条边不变. 先由 $W\le N$ 得到 $\eqref{eight}$ 对应的八个上界. 其中 $A_{1,2}=2j_1-2a_1+a_2+a_4$. 由 $\eqref{three-counts}$ 的第三式，这一项的指数可以减去 $a_4/2$. 于是八个指数的平均值从 $J/2$ 降到了 $J/2-a_4/16$，即
-$W\lesssim2^{J/2-a_4/16}$. 将它与 $W\le N$ 及 $\eqref{decay-N}$ 给出的上界再取一次几何平均，得到
+<p>先在两种选法中取较小值，再对四个起点取几何平均，就能看出 $R$ 的作用. 由 $\min(u,v)=(u+v-|u-v|)/2$，
 $$
-W\lesssim 2^{J/2-D_j/192-D_a/96-a_4/32}.
-\label{decay-W}
+\frac14\sum_{i=1}^4 B_i
+=\frac J2-\frac18\sum_{i=1}^4|a_i-a_{i+1}|
+\le\frac J2-\frac R4.
+\label{mean}
+$$
+最后一步是因为沿四边走一周，从最小值走到最大值再回来，总变差至少为 $2R$.</p>
+
+<p>再从 $j_i$ 最小的顶点出发. 因为
+$s\le\sum_i(j_i-\min_k j_k)=J-4\min_k j_k$，由 $\eqref{four-starts}$ 得
+$$
+\min_i B_i\le 2\min_i j_i+2R\le\frac J2-\frac s2+2R.
+\label{smallest}
+$$
+$\eqref{mean}$ 和 $\eqref{smallest}$ 给出的两个上界，一个随 $R$ 衰减，另一个在 $s$ 远大于 $R$ 时更好. 以 $10/11$ 和 $1/11$ 为权取平均，使 $R$ 和 $s$ 的系数相同，得到
+$$
+\min_i B_i\le \frac J2-\frac{R+s}{22}.
+\notag
+$$
+因此，取 $\delta=1/22$，有
+$$
+2^{-J/2} W_T(\mathbf j,\mathbf a)
+\lesssim (T+2^{-b/2})\,2^{-\delta(R+s)}.
+\label{decay}
 $$</p>
 
-<p>现在对 $\mathbf j,\mathbf a$ 求和. 将 $\eqref{decay-N}$ 和 $\eqref{decay-W}$ 分别乘以 $\eqref{rect-weight}$，取 $\delta=1/192$. 两个和中与 $\mathbf j$ 有关的因子都可以用 $2^{-\delta D_j}\prod_k\lambda_{j_k}$ 控制. 对任意 $\delta&gt;0$，令 $L_\delta=\sum_{h\in\mathbb Z}2^{-\delta|h|}$，并在 $j\notin\{0,\ldots,m\}$ 时令 $\lambda_j=0$. 由 $2uv\le u^2+v^2$，有
+<h2>有第 3 型顶点时的计数</h2>
+
+<p>只剩 $(\alpha,\beta)=(2,3),(3,3)$ 两种情形. 此时 $a_3=a_4=0$，所以 $b=0$，$R=\max(a_1,a_2)$. 因为 $w_T\le 2$，要证 $\eqref{decay}$，只须估计固定 $\mathbf j,\mathbf a$ 的矩形数 $N$.</p>
+
+<p>先选 $\xi_3,\xi_4$，再选 $\xi_1,\xi_2$ 中 $a_i$ 较小的那个点，得到
 $$
-\sum_{r,s\in\mathbb Z}2^{-\delta|r-s|}\lambda_r\lambda_s
-\le L_\delta\|\lambda\|_2^2.
-\label{schur}
+N\lesssim 2^{j_3+j_4+\min(a_1,a_2)}.
+\notag
 $$
-在 $D_j$ 中只保留 $|j_1-j_2|$ 和 $|j_3-j_4|$，便可分两对使用 $\eqref{schur}$，得到
+另一方面，若 $\alpha=2$，从 $\xi_1$ 处的十字出发，依次选 $\xi_4,\xi_3$. 这两个点都是第 3 型，在指定的直线上各至多有一种选法. 从 $\xi_2$ 处的十字出发，则依次选 $\xi_3,\xi_4$. 对这两个上界取几何平均，得
 $$
-\sum_{\mathbf j}2^{-\delta D_j}\prod_{k=1}^4\lambda_{j_k}
-\le L_\delta^2\|\lambda\|_2^4.
+N\lesssim\left(2^{2j_1-2a_1}2^{2j_2-2a_2}\right)^{1/2}
+=2^{j_1+j_2-a_1-a_2}.
+\notag
+$$
+若 $\alpha=3$，直接先选 $\xi_1,\xi_2$，再选 $\xi_3$，上式仍成立. 将以上两式取几何平均，利用 $a_1+a_2-\min(a_1,a_2)=R$，得到
+$$
+N\lesssim 2^{J/2-R/2}.
 \notag
 $$</p>
 
-<p>对 $\mathbf a$ 的求和，先把各 $a_k$ 的范围放宽到 $1\le a_k\lt m/2+C$，使它们不再受 $j_k$ 的限制. 固定 $a_4$ 后，依次对 $a_1,a_2,a_3$ 求和，有
+<p>最后，先选任意两个相邻顶点，第三个顶点至多有 $2^{R+1}$ 种选法. 因为每条边从两条对角线上各取一个端点，
+$$
+\min_i(j_i+j_{i+1})
+=\min(j_1,j_3)+\min(j_2,j_4)=\frac J2-\frac s2.
+\notag
+$$
+故 $N\lesssim 2^{J/2-s/2+R}$. 这两个指数分别不超过 $\eqref{mean}$ 和 $\eqref{smallest}$ 最右端的指数，用相同的权重取平均即得 $\eqref{decay}$.</p>
+
+<h2>对指标求和</h2>
+
+<p>先固定 $\mathbf j$. 由于 $0\le b\lt 1+m/2$，且给定 $b,R$ 后每个 $a_i$ 都在 $[b,b+R]$ 中，由 $\eqref{decay}$ 得
 $$
 \begin{aligned}
-\sum_{a_1,a_2,a_3\ge1}2^{-\delta D_a}
-&amp;\le\sum_{a_1,a_2,a_3\ge1}
-2^{-\delta(|a_1-a_2|+|a_2-a_3|+|a_3-a_4|)}\\
-&amp;\le L_\delta^3.
+2^{-J/2}\sum_{\mathbf a} W_T(\mathbf j,\mathbf a)
+&amp;\lesssim 2^{-\delta s}
+\sum_{0\le b\lt 1+m/2}(T+2^{-b/2})
+\sum_{R\ge0}(1+R)^4 2^{-\delta R}\\
+&amp;\lesssim (1+mT)\,2^{-\delta s}.
 \end{aligned}
-\label{a-chain}
+\label{sum-a}
 $$
-最后才对 $a_4$ 求和. 在 $\eqref{decay-N}$ 中，四个 $a_k$ 同时增加相同的数，$D_a$ 不变. 因而 $\eqref{a-chain}$ 对每个 $a_4$ 都给出同一个上界. 这样的 $a_4$ 有 $O(m)$ 个，合计为 $O(m)$. 在 $\eqref{decay-W}$ 中还多了因子 $2^{-a_4/32}$. 由于 $\sum_{a_4\ge1}2^{-a_4/32}\lt\infty$，加权和的上界与 $m$ 无关. 这就证明了 $\eqref{typed-bounds}$ 的后两式.</p>
+这里可以看出 $T$ 和 $1/d$ 的区别. 四个 $a_i$ 同时增加相同的数，$R$ 不变. 对每个可能的最小值 $b$，上界中都有一项 $T$，而对应于 $1/d$ 的 $2^{-b/2}$ 可以直接求和.</p>
 
-<h2>其余各类矩形</h2>
-
-<p>还要证明 $\eqref{typed-bounds}$ 的第一式. 把 $(\xi_1,\xi_2,\xi_3,\xi_4)$ 改记为 $(\xi_3,\xi_4,\xi_1,\xi_2)$，就交换了 $\alpha,\beta$，而 $f(Q)$ 不变. 因此只须考虑以下三种情形.</p>
-
-<p><b>有第 1 型顶点.</b> 设 $\alpha=1$. 固定一条对角线的两个端点 $\xi_1,\xi_3$. 由于 $\xi_1$ 是第 1 型，过 $\xi_1$ 的两条边所在的直线中，有一条经过 $S_{j_1}$ 中至少 $H_{j_1}$ 个点. 由命题2的假设，给定 $\xi_1$ 就唯一确定了这条直线 $\ell$. 从 $\xi_3$ 向 $\ell$ 作垂线，垂足 $p$ 必为 $\xi_2,\xi_4$ 中的一个，另一个则为 $\xi_1+\xi_3-p$. 因此固定 $(\xi_1,\xi_3)$ 后，至多有两种有序选法.</p>
-
-<p>由于 $\xi_2$ 也是第 1 型，固定另一条对角线的端点 $\xi_2,\xi_4$ 时也有同样的结论. 将四个因子按对角线配对，应用 Cauchy–Schwarz 不等式，得到
+<p>由 $\eqref{rect-weight}$，还要将 $\eqref{sum-a}$ 乘以 $\prod_i\lambda_{j_i}$ 后对 $\mathbf j$ 求和. 按两条对角线配对，利用 $2\lambda_p\lambda_q\le\lambda_p^2+\lambda_q^2$，得到
 $$
-\begin{aligned}
-\sum_{Q\in\mathcal R^{1,\beta}}f(Q)
-&amp;\le\left(\sum_{Q\in\mathcal R^{1,\beta}}f(\xi_1)^2f(\xi_3)^2\right)^{1/2}
-\left(\sum_{Q\in\mathcal R^{1,\beta}}f(\xi_2)^2f(\xi_4)^2\right)^{1/2}\\
-&amp;\le 2\|f\|_2^4\le2\|\lambda\|_2^4.
-\end{aligned}
+\sum_{\mathbf j} 2^{-\delta s}\prod_i\lambda_{j_i}
+=\left(\sum_{p,q=0}^m 2^{-\delta|p-q|}\lambda_p\lambda_q\right)^2
+\le\left(\sum_{h\in\mathbb Z}2^{-\delta|h|}\right)^2 \|\lambda\|_2^4.
 \notag
 $$
-最后一步用了 $\|f\|_2^2=\sum_j\lambda_j^2 2^{-j}\#S_j\le\|\lambda\|_2^2$.</p>
-
-<p>在余下两种情形中，固定类型 $(\alpha,\beta)$，记 $q_{\mathbf j}$ 为 $\mathcal R^{\alpha,\beta}$ 中满足 $\xi_k\in S_{j_k}$ 的矩形数. 这里暂不固定 $a_k$. 令 $x=j_1-j_3$，$y=j_2-j_4$. 由 $\eqref{rect-weight}$，只要对某个绝对常数 $\delta&gt;0$ 证明
-$$
-2^{-J/2}q_{\mathbf j}\lesssim2^{-\delta(|x|+|y|)},
-\label{diagonal-decay}
-$$
-就能对 $(j_1,j_3)$ 和 $(j_2,j_4)$ 分别使用 $\eqref{schur}$，得到所需的上界.</p>
-
-<p><b>四个顶点都是第 3 型.</b> 此时 $a_k=0$ 对所有 $k$ 成立. 先选任意两个相邻顶点，再按 $\eqref{elementary-count}$ 选第三个顶点，得到
-$$
-q_{\mathbf j}\lesssim 2^{\min_k(j_k+j_{k+1})}.
-\notag
-$$
-将四个和 $j_k+j_{k+1}$ 分别减去 $J/2$，所得正好是 $(\pm x\pm y)/2$ 的四种符号组合. 于是
-$$
-\min_k(j_k+j_{k+1})-\frac J2=-\frac{|x|+|y|}{2},
-\notag
-$$
-这就证明了 $\eqref{diagonal-decay}$.</p>
-
-<p><b>两个第 2 型顶点和两个第 3 型顶点.</b> 设 $(\alpha,\beta)=(2,3)$，则 $1\le a_i\lt j_i/2+C$ 对 $i=1,2$ 成立，且 $a_3=a_4=0$. 如果先选 $(\xi_1,\xi_4)$、$(\xi_2,\xi_3)$ 或 $(\xi_1,\xi_2)$，第三个点可以分别选 $\xi_3,\xi_4,\xi_3$. 它们都是第 3 型，所以在指定的直线上各至多有一个选法. 这三次计数都没有固定 $a_1,a_2$，直接给出
-$$
-q_{\mathbf j}\lesssim 2^{\min\{j_1+j_4,\ j_2+j_3,\ j_1+j_2\}}.
-\label{type23-first}
-$$
-这三个上界还不够. 例如，若 $j_1=j_3+h$，$j_2=j_4+h$，其中 $h&gt;0$，则 $j_1+j_4=j_2+j_3=J/2$，而 $j_1+j_2=J/2+h$. 这样 $\eqref{type23-first}$ 只给出 $q_{\mathbf j}\lesssim 2^{J/2}$，没有随 $h$ 增大的衰减. 这时 $j_3+j_4=J/2-h$，先选 $\xi_3,\xi_4$ 就有利得多. 困难在于剩下的两个顶点都是第 2 型，第三个点的选法可能很多.</p>
-
-<p>回到一般的 $\mathbf j$，固定 $a_1,a_2$. 在 $\xi_1,\xi_2$ 中选择一个作为第三个点，取两种上界中较小的一个，有
-$$
-N\lesssim2^{j_3+j_4+\min\{a_1,a_2\}}
-\le2^{j_3+j_4+(a_1+a_2)/2}.
-\label{mixed-plus}
-$$
-另一方面，按 $(1,4,3,2)$ 和 $(2,3,4,1)$ 两种次序给顶点编号，分别使用 $\eqref{three-counts}$ 的第二式. 两次计数的起点都是第 2 型，接着选的两个点都是第 3 型. 由于 $a_3+a_4=0$，得到
-$$
-N\lesssim\min\{2^{2j_1-2a_1},2^{2j_2-2a_2}\}
-\le 2^{j_1+j_2-(a_1+a_2)}.
-\label{mixed-minus}
-$$
-在 $\eqref{mixed-plus}$ 的指数中，$a_1+a_2$ 的系数是 $1/2$，在 $\eqref{mixed-minus}$ 中是 $-1$. 若给前一式权重 $\theta$，后一式权重 $1-\theta$，则这个系数变为 $3\theta/2-1$. 为使它为负，同时使 $j_3+j_4$ 的系数大于 $1/2$，可取 $1/2\lt\theta\lt2/3$. 取 $\theta=3/5$，便有
-$$
-N\lesssim
-2^{\frac35(j_3+j_4)+\frac25(j_1+j_2)-\frac1{10}(a_1+a_2)}.
-\notag
-$$
-对所有可能的 $a_1,a_2$ 求和，利用 $\sum_{a\ge1}2^{-a/10}\lt\infty$，得到
-$$
-q_{\mathbf j}\lesssim 2^{\frac35(j_3+j_4)+\frac25(j_1+j_2)}.
-\label{type23-second}
-$$</p>
-
-<p>现在从 $\eqref{type23-first}$ 和 $\eqref{type23-second}$ 的四个指数中各减去 $J/2$，依次得到
-$$
-\frac{x-y}{2},\qquad-\frac{x-y}{2},\qquad
-\frac{x+y}{2},\qquad-\frac{x+y}{10}.
-\notag
-$$
-前两项的最小值为 $-|x-y|/2$，后两项的最小值不超过 $-|x+y|/10$. 由于 $\max\{|x-y|,|x+y|\}=|x|+|y|$，四者的最小值不超过 $-(|x|+|y|)/10$. 这就给出了 $\eqref{diagonal-decay}$，引理6得证.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>命题2的证明</h2>
-
-<p><i>证明.</i> 对共振项，在引理4中取 $\tau=0$. 由引理6的前两式及 $\|f\|_2\le\|\lambda\|_2$，有
-$$
-R(f)\lesssim\sum_{\alpha,\beta=1}^3
-\sum_{Q\in\mathcal R^{\alpha,\beta}}f(Q)+\|f\|_2^4
-\lesssim m\|\lambda\|_2^4.
-\notag
-$$
-对非零调制，用 $\eqref{weighted-average}$. 当 $(\alpha,\beta)\ne(2,2)$ 时，用 $1/d\le1$ 和引理6的第一式即可. 当 $(\alpha,\beta)=(2,2)$ 时，保留 $1/d$，用引理6的第三式，得到
-$$
-B_M(f)\lesssim\|\lambda\|_2^4
-\qquad(M\in\mathcal D).
-\notag
-$$
-这就证明了 $\eqref{count-prop}$，从而定理1也得证.</p>
+因此 $\eqref{typed}$ 中 $\alpha,\beta\ge2$ 的各项均为 $O((1+mT)\|\lambda\|_2^4)$. 结合 $\eqref{type1}$ 即得 $\eqref{prop}$. 命题2和定理1得证.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -657,7 +392,7 @@ $$
 =2\pi\#(\mathcal Q_0\cap S_N^4).
 \notag
 $$
-我们按一条边的本原方向来数矩形. 取 $p\in[-N/2,N/2]^2\cap\mathbb Z^2$，再取本原向量 $v=(r,s)$，其中 $r,s$ 都是正整数，$q=\|v\|_\infty\le N/8$. 对任意满足
+我们按一条边的本原方向来数矩形. 取 $p\in[-N/2,N/2]^2\cap\mathbb Z^2$，再取本原向量 $v=(r,s)$，记 $v^\perp=(-s,r)$. 这里 $r,s$ 都是正整数，$q=\|v\|_\infty\le N/8$. 对任意满足
 $1\le k,l\le\lfloor N/(4q)\rfloor$ 的整数 $k,l$，四点
 $$
 p,\quad p+kv,\quad p+kv+lv^\perp,\quad p+lv^\perp
@@ -665,23 +400,26 @@ p,\quad p+kv,\quad p+kv+lv^\perp,\quad p+lv^\perp
 $$
 构成一个矩形. 两条边向量的每个坐标的绝对值都不超过 $N/4$，所以四个顶点都在 $S_N$ 内. 给定这个有序矩形，第一条边向量的两个坐标的最大公因数就是 $k$. 因此可以依次恢复 $p,k,v,l$，上述选法不会重复计数.</p>
 
-<p>对 $R\in\mathcal D$，$2\le R\le N/8$，我们估计满足 $R/2\lt q\le R$ 的本原向量个数. 若 $r,s$ 不互素，就有某个整数 $d\ge2$ 同时整除二者. 因此
+<p>固定 $v$，有 $\gtrsim N^2(N/q)^2$ 种选法. 要把这些下界加起来，只需估计本原向量的 $\|v\|_\infty^{-2}$ 之和. 令 $L=\lfloor N/8\rfloor$，将 $\{1,\ldots,L\}^2$ 中的每个向量唯一地写成 $dv$，其中 $d\ge1$，$v$ 本原. 于是
 $$
 \begin{aligned}
-\#\{1\le r,s\le R:\gcd(r,s)=1\}
-&amp;\ge R^2-\sum_{d=2}^R\lfloor R/d\rfloor^2\\
-&amp;\ge (2-\pi^2/6)R^2.
+\sum_{q=1}^L\frac{2q-1}{q^2}
+&amp;=\sum_{\substack{v\in\{1,\ldots,L\}^2\\ d(v)=1}}
+\frac1{\|v\|_\infty^2}
+\sum_{1\le d\le L/\|v\|_\infty}\frac1{d^2}\\
+&amp;\le 2\sum_{\substack{v\in\{1,\ldots,L\}^2\\ d(v)=1}}
+\frac1{\|v\|_\infty^2}.
 \end{aligned}
 \notag
 $$
-去掉 $q\le R/2$ 的至多 $R^2/4$ 个向量后，仍有至少 $(7/4-\pi^2/6)R^2$ 个，且 $7/4-\pi^2/6&gt;0$.</p>
-
-<p>固定这样的 $R$，选取 $p,v,k,l$ 的方法数分别与 $N^2,R^2,N/R,N/R$ 同阶. 因而每个尺度都给出 $\asymp N^2R^2(N/R)^2=N^4$ 个矩形. 不同尺度给出的矩形互不重复，这样的尺度共有 $\asymp\ln N$ 个. 由 $\|\phi_N\|_2^4=(\#S_N)^2\asymp N^4$，得到
+左边的 $2q-1$ 是最大坐标为 $q$ 的正整数向量个数. 当 $N$ 充分大时，左边与 $\ln N$ 同阶. 故矩形数至少为常数倍的 $N^4\ln N$. 由 $\|\phi_N\|_2^4=(\#S_N)^2\asymp N^4$，得到
 $$
 \|e^{it\Delta}\phi_N\|_{L^4([0,2\pi]\times\mathbb T^2)}^4
 \gtrsim(\ln N)\|\phi_N\|_2^4.
 \label{lower}
 $$</p>
+
+<p>对有界的 $N\ge3$，只计入退化矩形就有 $\eqref{lower}$.</p>
 
 <p>假设对每个 $N$ 都有 $0\lt T_N\le2\pi$，使得对任意满足 $\operatorname{supp}\widehat\psi\subset S_N$ 的 $\psi\in L^2(\mathbb T^2)$，都有
 $$
@@ -689,27 +427,32 @@ $$
 \le A\|\psi\|_2,
 \notag
 $$
-其中 $A$ 与 $N,\psi$ 无关. 把一个周期等分成 $\lceil2\pi/T_N\rceil$ 段，每段长度不超过 $T_N$. 对以 $s$ 为左端点的那一段，取 $\psi=e^{is\Delta}\phi_N$. 由于 $\|\psi\|_2=\|\phi_N\|_2$，将各段上的估计相加，与 $\eqref{lower}$ 比较，得到
+其中 $A$ 与 $N,\psi$ 无关. 将这个估计用于 $\psi=e^{is\Delta}\phi_N$，再对 $s\in[0,2\pi]$ 取平均. 由周期性与 Fubini 定理，
 $$
-\ln N\lesssim A^4\left\lceil\frac{2\pi}{T_N}\right\rceil
-\lesssim\frac{A^4}{T_N}.
+\begin{aligned}
+A^4\|\phi_N\|_2^4
+&amp;\ge \frac1{2\pi}\int_0^{2\pi}\int_0^{T_N}
+\|e^{i(t+s)\Delta}\phi_N\|_{L_x^4}^4\,dt\,ds\\
+&amp;=\frac{T_N}{2\pi}
+\|e^{it\Delta}\phi_N\|_{L^4([0,2\pi]\times\mathbb T^2)}^4.
+\end{aligned}
 \notag
 $$
-故 $T_N\lesssim_A1/\ln N$. 这里用到了估计对所有允许的初值都成立，因为每段所取的初值随左端点 $s$ 而变.</p>
+结合 $\eqref{lower}$，即有 $T_N\lesssim_A1/\ln N$.</p>
 
 <p>回到开头的问题. 给定充分大的 $n$，取最大的整数 $N$ 使 $(2N+1)^2\le n$. 频率都在 $S_N$ 中的初值至多有 $n$ 个非零 Fourier 系数，而 $\ln N\asymp\log n$. 因此，若要求估计对所有这样的三角多项式一致成立，时间长度至多为 $C_A/\log n$. 定理1达到了这个量级.</p>
 
 <h2>参考文献</h2>
 
-<p>[1] S. Herr, B. Kwak, <i>Strichartz estimates and global well-posedness of the cubic NLS on $\mathbb T^2$</i>. Forum of Mathematics, Pi <b>12</b> (2024), e14, 1–21. 本文所用证明为期刊版的 §§2–3. <a href="https://doi.org/10.1017/fmp.2024.11" target="_blank">期刊正文</a>, <a href="https://arxiv.org/abs/2309.14275" target="_blank">预印本记录</a>.</p>
+<p>[1] S. Herr, B. Kwak, <i>Strichartz estimates and global well-posedness of the cubic NLS on $\mathbb T^2$</i>. Forum of Mathematics, Pi <b>12</b> (2024), e14, 1–21. 矩形计数见期刊版 §§2–3. <a href="https://doi.org/10.1017/fmp.2024.11" target="_blank">期刊正文</a>, <a href="https://arxiv.org/abs/2309.14275" target="_blank">预印本记录</a>.</p>
 
 <p>[2] J. Bourgain, <i>Fourier transform restriction phenomena for certain lattice subsets and applications to nonlinear evolution equations. I. Schrödinger equations</i>. Geometric and Functional Analysis <b>3</b> (1993), 107–156. <a href="https://math.mit.edu/classes/18.158/bourgain-restriction.pdf" target="_blank">原文</a>.</p>
 
 <p>[3] J. Bourgain, C. Demeter, <i>The proof of the $\ell^2$ decoupling conjecture</i>. Annals of Mathematics <b>182</b> (2015), 351–389. <a href="https://annals.math.princeton.edu/2015/182-1/p09" target="_blank">期刊页面</a>.</p>
 
-<p>[4] J. Pach, M. Sharir, <i>Repeated angles in the plane and related problems</i>. Journal of Combinatorial Theory, Series A <b>59</b> (1992), 12–22. <a href="https://doi.org/10.1016/0097-3165(92)90094-B" target="_blank">期刊页面</a>.</p>
+<p>[4] E. Szemerédi, W. T. Trotter, Jr., <i>Extremal problems in discrete geometry</i>. Combinatorica <b>3</b> (1983), 381–392. <a href="https://doi.org/10.1007/BF02579194" target="_blank">期刊页面</a>.</p>
 
-<p>[5] E. Szemerédi, W. T. Trotter, Jr., <i>Extremal problems in discrete geometry</i>. Combinatorica <b>3</b> (1983), 381–392. <a href="https://doi.org/10.1007/BF02579194" target="_blank">期刊页面</a>.</p>
+<p>[5] P.-L. Yung, <i>Sharp discrete Strichartz inequality in 2 + 1 dimensions: an exposition</i>. <a href="https://webhomes.maths.ed.ac.uk/~toh/Files/2025disp/Herr_Kwak_note.pdf" target="_blank">讲义</a>.</p>
 </div>
 <script src="../../js/blog/post.js"></script>
 <script src="../../js/math-config.js"></script>
