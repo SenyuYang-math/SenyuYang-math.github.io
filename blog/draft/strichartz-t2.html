@@ -1,6 +1,6 @@
 <html>
 <head>
-<title id="pagetitle">Blog is loading...</title>
+<title id="pagetitle">二维环面上的短时间 Strichartz 估计</title>
 </head>
 <body id="body">
 <div id="container" class="container">
@@ -247,14 +247,16 @@ $$
 <p>[5] P.-L. Yung, <i>Sharp discrete Strichartz inequality in 2 + 1 dimensions: an exposition</i>. <a href="https://webhomes.maths.ed.ac.uk/~toh/Files/2025disp/Herr_Kwak_note.pdf" target="_blank">讲义</a>.</p>
 </div>
 <script src="../../js/blog/post.js"></script>
+<script>
+window.infoinput = function () {
+  document.getElementById('blogtitle').textContent = document.title;
+  document.getElementById('blogdate').textContent = '草稿';
+};
+if (document.getElementById('blogtitle')) window.infoinput();
+</script>
 <script src="../../js/math-config.js"></script>
 <script>
 window.MathJax.tex.tags = 'all';
-window.infoinput = function () {
-  document.getElementById('blogtitle').textContent = '二维环面上的短时间 Strichartz 估计';
-  document.getElementById('blogdate').textContent = '草稿';
-  document.getElementById('pagetitle').textContent = '二维环面上的短时间 Strichartz 估计';
-};
 </script>
 </body>
 </html>
