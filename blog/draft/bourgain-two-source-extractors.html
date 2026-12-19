@@ -45,13 +45,15 @@ $$
 $$
 也就是说，任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例都属于区间 $[1/2-\eta,1/2+\eta]$.</p>
 
-<p>对所有这样的 $A,B$ 验证 $\eqref{eq:rectangle}$，就足以处理一般的源 [4, §2.3]. 事实上，满足 $H_\infty(X)\ge\log_2 K$ 的概率分布构成多面体
+<p>对所有这样的子矩阵验证 $\eqref{eq:rectangle}$，就足以处理一般的源 [4, §2.3]. 事实上，若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
-\left\{(w_x)_{x\in\Omega}:
-0\le w_x\le\frac1K,\quad \sum_xw_x=1\right\}.
+\sum_{i=1}^N w_i b_i
+=b_K+\sum_{i=1}^N w_i(b_i-b_K)
+\le b_K+\frac1K\sum_{i=1}^K(b_i-b_K)
+=\frac1K\sum_{i=1}^K b_i.
 \notag
 $$
-若有两个坐标严格介于 $0$ 和 $1/K$ 之间，把一个增加、另一个减少同一个小量，或反过来，就能把原分布写成两个不同分布的平均. 又由总和为 $1$，不可能恰有一个坐标严格介于两端之间. 所以每个极点都是某个 $K$ 元集上的均匀分布. 将两个源的分布分别写成极点的凸组合，由独立性，联合分布就是各个 $A\times B$ 上均匀分布的凸组合. 对这些矩形上的平均值应用三角不等式和 $\eqref{eq:rectangle}$，即得 $\eqref{eq:definition}$.</p>
+固定 $Y$ 的分布，将各行的平均值 $\mathbb E f(x,Y)$ 从大到小排列. 由独立性和上式，把 $X$ 换成前 $K$ 行上的均匀分布，$\mathbb E f(X,Y)$ 不会减小. 再对列作同样的处理，由 $\eqref{eq:rectangle}$ 得 $\mathbb E f(X,Y)\le2\eta$. 对 $-f$ 重复此论证即得另一侧的估计.</p>
 
 <p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
 
@@ -148,259 +150,143 @@ $$
 x_1+x_2=s,\qquad x_1x_2=\frac{s^2-t}{2}.
 \label{eq:pair}
 $$
-因而 $x_1,x_2$ 是一个确定的二次方程的两根，每个和至多有两种有序表示. 若 $X,X'$ 独立且均匀分布在同一个 $K$ 元集上，则 $\phi(X)+\phi(X')$ 取任一给定值的概率至多为 $2/K^2$. 下面会看到，只用这个事实，熵率的限制仍是 $1/2$. Bourgain 进一步用点线关联定理估计四个点的和.</p>
+因而 $x_1,x_2$ 是一个确定的二次方程的两根，每个和至多有两种有序表示. 若 $X,X'$ 独立且均匀分布在同一个 $K$ 元集上，则 $\phi(X)+\phi(X')$ 取任一给定值的概率至多为 $2/K^2$. 下面会看到，两点和的这个估计仍然只给出 $1/2$ 的临界熵率. 我们再加一个点，考察两个三重和相等的情形.</p>
 
-<h2>从输出偏差到四重和的表示数</h2>
+<h2>从输出偏差到加性能量</h2>
 
-<p>记 $e_p(t)=\exp(2\pi i t/p)$，其中 $t\in\mathbb F_p$ 可取任一整数代表. 对非空集合 $A,B\subseteq\mathbb F_p$ 和 $a\in\mathbb F_p^\times$，令
+<p>取 $K=\lfloor p^{1/2-\varepsilon}\rfloor$，其中 $0\lt\varepsilon\lt1/2$ 待定. 定理1中两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$，故只需估计 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上的矩形平均. 记 $\mathbb E_x,\mathbb E_y$ 分别为在 $A,B$ 上的平均，令
 $$
-S_a(A,B)=\frac1{|A||B|}
-\sum_{x\in A,\,y\in B}e_p\bigl(aQ(x,y)\bigr).
+e_p(t)=\exp(2\pi i t/p),\qquad
+S_a=\mathbb E_y\mathbb E_x e_p\bigl(aQ(x,y)\bigr).
 \notag
-$$
-把 $h$ 作 Fourier 展开，
-$$
-h(t)=\sum_{a=0}^{p-1}\widehat h(a)e_p(at),
-\qquad
-\widehat h(a)=\frac1p\sum_{t=0}^{p-1}h(t)e_p(-at).
-\notag
-$$
-由于 $h$ 取 $1$ 的次数比取 $-1$ 多一次，$\widehat h(0)=1/p$. 将展开式代入 $\eqref{eq:function}$，得到
-$$
-\frac1{|A||B|}\sum_{x\in A,\,y\in B}f(x,y)
-=\frac1p+\sum_{a=1}^{p-1}\widehat h(a)S_a(A,B).
-\label{eq:fourier}
-$$
-定理1的证明中将算出 $\sum_{a\ne0}|\widehat h(a)|\le C\log p$. 因此，取 $K=\lfloor p^{1/2-\varepsilon}\rfloor$，只需对所有 $|A|=|B|=K$ 和 $a\ne0$ 一致地证明 $|S_a(A,B)|\le Cp^{-b}$，其中 $\varepsilon,b&gt;0$ 为适当的绝对常数. 下文的 $C$ 表示可随处改变的绝对常数.</p>
-
-<p>怎样用抛物线上的加法性质来估计 $S_a(A,B)$？固定 $x,x'$ 时，两个相位之差仍然是内积，
-$$
-Q(x,y)-Q(x',y)=(\phi(x)-\phi(x'))\cdot\phi(y).
-\notag
-$$
-因此可以用 Cauchy–Schwarz 不等式将指数和平方，使抛物线上两点的差出现在相位中. 再做一次差分就会出现四个点. 对 $z\in\mathbb F_p^2$，定义四重和的表示数及四重加性能量
-$$
-\begin{aligned}
-r_A(z)&amp;=\#\{(x_1,x_2,x_3,x_4)\in A^4:
-\textstyle\sum_{i=1}^4\phi(x_i)=z\},\\
-E_4(A)&amp;=\sum_{z\in\mathbb F_p^2}r_A(z)^2.
-\end{aligned}
-\label{eq:representations}
-$$
-从 $A^4$ 中独立均匀地取两个四元组. 由 $\eqref{eq:representations}$，两组抛物线上的点具有相同向量和的概率为 $E_4(A)/|A|^8$.</p>
-
-<p class="thm"><b>引理2</b> (Cauchy–Schwarz 差分，参见 [1, §3] 和 [2, 引理3.3])<b>.</b> 对任意非空集合 $A,B\subseteq\mathbb F_p$ 及 $a\in\mathbb F_p^\times$，有
-$$
-|S_a(A,B)|^{16}
-\le p\,\frac{\sqrt{E_4(A)E_4(B)}}{|A|^4|B|^4}.
-\label{eq:differencebound}
 $$</p>
 
-<p><i>证明.</i> 固定 $a\ne0$，记 $G=\mathbb F_p^2$. 对 $G$ 上的概率质量函数 $\mu,\nu$，令
+<p>作 Fourier 展开 $h(t)=\sum_a\widehat h(a)e_p(at)$. 由 $h$ 的定义，$\widehat h(0)=1/p$. 对非零频率取满足 $0\lt |a|\le(p-1)/2$ 的整数代表，由几何级数求和公式，
 $$
-\begin{aligned}
-T(\mu,\nu)&amp;=\sum_{u,v\in G}\mu(u)\nu(v)e_p(a u\cdot v),\\
-(D\mu)(w)&amp;=\sum_{u\in G}\mu(u)\mu(u-w),\qquad w\in G.
-\end{aligned}
+|\widehat h(a)|
+=\frac2p\left|\sum_{t=0}^{(p-1)/2}e_p(-at)\right|
+\le\frac{2}{p|\sin(\pi a/p)|}\le\frac1{|a|}.
 \notag
 $$
-若 $U,U'$ 独立且分布都为 $\mu$，则 $D\mu$ 是 $U-U'$ 的分布，即 $\mu*\widetilde\mu$，其中 $\widetilde\mu(u)=\mu(-u)$.</p>
+代入 $\eqref{eq:function}$ 并求和，得到
+$$
+|\mathbb E_y\mathbb E_x f(x,y)|
+\le\frac1p+C\log p\max_{a\ne0}|S_a|.
+\label{eq:fourier}
+$$
+下文的 $C$ 表示可随处改变的绝对常数.</p>
 
-<p>先对 $v$ 按概率分布 $\nu$ 用 Cauchy–Schwarz 不等式，再展开平方，得到
+<p>由 $\eqref{eq:lift}$，将 $S_a$ 中关于 $x$ 的平均取 $j$ 次幂，便会在相位中出现 $j$ 个点的和. 对 $u\in\mathbb F_p^2$，记
 $$
-\begin{aligned}
-|T(\mu,\nu)|^2
-&amp;\le\sum_v\nu(v)\left|\sum_u\mu(u)e_p(a u\cdot v)\right|^2\\
-&amp;=\sum_{u,u',v}\mu(u)\mu(u')\nu(v)e_p\bigl(a(u-u')\cdot v\bigr)\\
-&amp;=T(D\mu,\nu).
-\end{aligned}
-\label{eq:onesquaring}
-$$
-在 $\eqref{eq:onesquaring}$ 中交换两个变量可得 $|T(\mu,\nu)|^2\le T(\mu,D\nu)$. 记 $D^2\mu=D(D\mu)$. 对第一个变量连续用两次差分估计得 $|T(\mu,\nu)|^4\le |T(D^2\mu,\nu)|$. 再对第二个变量连续用两次，得到
-$$
-|T(\mu,\nu)|^{16}\le |T(D^2\mu,\nu)|^4\le |T(D^2\mu,D^2\nu)|.
+r_{j,A}(u)=\#\left\{(x_1,\ldots,x_j)\in A^j:
+\sum_{i=1}^j\phi(x_i)=u\right\},\qquad
+E_j(A)=\sum_u r_{j,A}(u)^2.
 \notag
 $$
-对差分后的分布应用与 $\eqref{eq:hadamard}$ 相同的估计. 对 $G$ 上的概率质量函数 $\alpha,\gamma$，
-$$
-\begin{aligned}
-|T(\alpha,\gamma)|
-&amp;\le\|\alpha\|_2
-\left(\sum_u\left|\sum_v\gamma(v)e_p(a u\cdot v)\right|^2\right)^{1/2}\\
-&amp;=p\|\alpha\|_2\|\gamma\|_2,
-\end{aligned}
-\notag
-$$
-因为 $\sum_u e_p(a u\cdot(v-v'))=p^2\mathbf 1_{\{v=v'\}}$.</p>
+加性能量 $E_j(A)$ 计数的是向量和相等的两组有序 $j$ 元组.</p>
 
-<p>取 $X$ 在 $A$ 上均匀分布，记 $\phi(X)$ 的分布为 $\mu_A$，类似地定义 $\mu_B$. 由 $\eqref{eq:lift}$，$S_a(A,B)=T(\mu_A,\mu_B)$. 若 $U_1,\ldots,U_8$ 是 $\phi(X)$ 的独立副本，则 $D^2\mu_A$ 是 $U_1-U_2-U_3+U_4$ 的分布. 因而
+<p class="thm"><b>引理2</b> (指数和与加性能量)<b>.</b> 设 $A,B\subseteq\mathbb F_p$，$|A|=|B|=K\ge1$. 对任意 $a\in\mathbb F_p^\times$ 和正整数 $j$，有
+$$
+|S_a|^{j^2}
+\le\frac{p\sqrt{E_j(A)E_j(B)}}{K^{2j}}.
+\label{eq:moment}
+$$</p>
+
+<p><i>证明.</i> 令 $g(y)=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记 $F(u)=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y))$. 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
+$$
+|S_a|^j
+\le\mathbb E_y|g(y)|^j
+=\mathbb E_y\lambda_y g(y)^j
+=\frac1{K^j}\sum_u r_{j,A}(u)F(u).
+\notag
+$$
+由于 $\sum_u r_{j,A}(u)=K^j$，再用 Jensen 不等式和 Cauchy–Schwarz 不等式，得到
 $$
 \begin{aligned}
-\|D^2\mu_A\|_2^2
-&amp;=\mathbb P(U_1-U_2-U_3+U_4=U_5-U_6-U_7+U_8)\\
-&amp;=\mathbb P(U_1+U_4+U_6+U_7=U_2+U_3+U_5+U_8)\\
-&amp;=\frac{E_4(A)}{|A|^8}.
+|S_a|^{j^2}
+&amp;\le\frac1{K^j}\sum_u r_{j,A}(u)|F(u)|^j\\
+&amp;\le\frac{\sqrt{E_j(A)}}{K^j}
+\left(\sum_u|F(u)|^{2j}\right)^{1/2}.
 \end{aligned}
 \notag
 $$
-对 $B$ 作同样的计算，代入上面的范数估计便得 $\eqref{eq:differencebound}$.</p>
+展开最后的和，由字符正交性，只有两组 $j$ 个点的向量和相等的项才有贡献. 每项的相位因子模为 $1$，故 $\sum_u|F(u)|^{2j}\le p^2 E_j(B)/K^{2j}$，即得 $\eqref{eq:moment}$.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p>这里引入独立副本是为了展开平均值的平方. 计算 $\eqref{eq:function}$ 时，每个源仍只取样一次.</p>
-
-<p>每个四元组只贡献给一个 $r_A(z)$. 固定 $z,x_1,x_2$ 后，$\phi(x_3)+\phi(x_4)$ 已确定，由 $\eqref{eq:pair}$ 至多有两个有序对 $(x_3,x_4)$. 于是
+<p>由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故 $E_2(A)\le2K^2$. 对 $B$ 同理. 在引理2中取 $j=2$，得到
 $$
-\sum_z r_A(z)=|A|^4,\qquad
-\max_z r_A(z)\le2|A|^2,\qquad
-E_4(A)\le2|A|^6.
-\label{eq:elementary}
-$$
-最后一式用了 $\sum_z r_A(z)^2\le(\max_z r_A(z))\sum_z r_A(z)$. 若 $|A|=|B|=K$，把这个上界代入引理2，只能得到
-$$
-|S_a(A,B)|^{16}\le\frac{2p}{K^2}.
+|S_a|^4\le\frac{2p}{K^2}.
 \notag
 $$
-当 $K\le\sqrt p$ 时，右端至少为 $2$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:elementary}$ 给出 $E_4(A)\le 2p^3$. 若能对所有这样的 $A$ 将上界改进为 $Cp^{3-\theta}$，其中 $\theta&gt;0$ 固定，引理2就给出 $|S_a(A,B)|^{16}\le Cp^{-\theta}$. 下面证明这个改进，并在定理1的证明中算出 $K$ 还可以缩小多少.</p>
+当 $K\le\sqrt p$ 时，右端至少为 $2$. 换成三个点，能否得到更好的估计？</p>
 
-<h2>用点线关联估计四重和</h2>
+<h2>三重和与点线关联</h2>
 
-<p>记平面上点集 $P$ 与直线集 $\mathcal L$ 的关联数为
+<p>为估计 $E_3(A)$，考虑 $A^6$ 中的方程
 $$
-I(P,\mathcal L)=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
+\phi(x_1)+\phi(x_2)+\phi(x)
+=\phi(y_1)+\phi(y_2)+\phi(t).
+\label{eq:triples}
+$$
+若固定 $x,t$，则选定 $x_1,x_2$ 后，$(y_1,y_2)$ 至多有两种取法. 这样得到 $E_3(A)\le2K^4$，代入引理2，右端仍为 $2p/K^2$. 现在只固定 $t$.</p>
+
+<p>将每个有序对 $(u,v)\in A^2$ 映到平面上的点 $(u+v,uv)$，记所得点集为 $P$. 令
+$$
+(m,q)=(x_1+x_2,x_1x_2),\qquad
+(s,r)=(y_1+y_2,y_1y_2).
 \notag
 $$
-两个不同的点至多确定一条直线. 因此，若 $|P|,|\mathcal L|\le N$，记 $m_\ell=|P\cap\ell|$，就有
+由于 $a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)$，方程 $\eqref{eq:triples}$ 等价于
 $$
-\sum_{\ell\in\mathcal L}m_\ell(m_\ell-1)\le N^2,
-\qquad
-I(P,\mathcal L)^2\le N\bigl(N^2+I(P,\mathcal L)\bigr).
+m+x=s+t,\qquad q+mx=r+st.
 \notag
 $$
-第二式由 Cauchy–Schwarz 不等式得到，给出 $I(P,\mathcal L)\le 2N^{3/2}$. Bourgain、Katz 和 Tao 利用素数域上的 sum-product 定理，在下述范围内将指数 $3/2$ 降低了一个固定的正数.</p>
+消去 $x$，得到
+$$
+r-q=(m-t)(s-m).
+\label{eq:line}
+$$
+也就是说，点 $(s,r)$ 落在过 $(m,q)$、斜率为 $m-t$ 的直线上. 记 $(m,q)$ 取遍 $P$ 时所得的直线集为 $\mathcal L_t$. 由斜率和截距可以依次恢复 $m,q$，故 $|\mathcal L_t|=|P|\le K^2$.</p>
 
-<p class="thm"><b>定理3</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$、$\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，若
+<p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为 $I=I(P,\mathcal L)=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}$. 对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
 $$
-|P|,|\mathcal L|\le N,\qquad p\le N\le p^{3/2},
-\notag
+E_3(A)\le4\sum_{t\in A} I(P,\mathcal L_t).
+\label{eq:count}
+$$</p>
+
+<p>若 $|P|,|\mathcal L|\le p$，由 Cauchy–Schwarz 不等式及两点确定一条直线这一事实，有 $I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2\le p(p^2+I)$，故 $I\le 2p^{3/2}$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:count}$ 仍然只给出 $E_3(A)=O(p^2)$. 以下定理将指数 $3/2$ 降低了一个固定的正数.</p>
+
+<p class="thm"><b>定理3</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
-则
-$$
-I(P,\mathcal L)\le CN^{3/2-\beta}.
+|P|,|\mathcal L|\le p
+\quad\Longrightarrow\quad
+I(P,\mathcal L)\le Cp^{3/2-\beta}.
 \label{eq:incidences}
 $$</p>
 
-<p class="thm"><b>引理4</b> (Bourgain [1, 命题3.6的证明])<b>.</b> 取定理3中的 $\beta$，令 $\theta=\beta/4$. 对任意非空集合 $A\subseteq\mathbb F_p$，若 $|A|\le\sqrt p$，则
-$$
-E_4(A)\le Cp^{3-\theta}.
-\label{eq:energy}
-$$</p>
-
-<p><i>证明.</i> 由 $\eqref{eq:elementary}$，$\sum_z r_A(z)\le p^2$. 因此凡是 $r_A(z)\le p^{1-\theta}$ 的点，对 $E_4(A)$ 的总贡献至多为 $p^{3-\theta}$. 对其余的点，令
-$$
-H=\{z\in\mathbb F_p^2:r_A(z)&gt;p^{1-\theta}\},
-\qquad |H|\le\frac{p^2}{p^{1-\theta}}=p^{1+\theta}.
-\notag
-$$
-又因 $r_A(z)\le2p$，有
-$$
-E_4(A)\le p^{3-\theta}+2p\sum_{z\in H}r_A(z).
-\label{eq:split}
-$$
-下面只需证明 $\sum_{z\in H}r_A(z)\le Cp^{2-\theta}$.</p>
-
-<p>固定 $x_1,x_2,x_3$，记 $m=x_1+x_2+x_3$，$q=x_1^2+x_2^2+x_3^2$. 若 $\sum_{i=1}^4\phi(x_i)=(s,t)$，则
-$$
-x_4=s-m,\qquad t=q+(s-m)^2.
-\notag
-$$
-当 $x_4$ 变化时，$(s,t)$ 落在一条抛物线上. 这些抛物线的二次项都是 $s^2$，所以作同一个坐标变换
-$$
-(s,t)\longmapsto(s,v),\qquad v=\frac{s^2-t}{2},
-\notag
-$$
-就把它们都变成了直线
-$$
-v=ms-\frac{m^2+q}{2}.
-\label{eq:line}
-$$
-因 $p$ 为奇数，上述坐标变换的逆为 $(s,v)\mapsto(s,s^2-2v)$. 记 $H$ 的像为 $P$，则 $|P|=|H|\le p^{1+\theta}$.</p>
-
-<p>现在只固定 $x_3$，让 $(x_1,x_2)$ 取遍 $A^2$，将 $\eqref{eq:line}$ 给出的互异直线组成集合 $\mathcal L_{x_3}$. 同一条直线至多出现两次. 事实上，斜率和截距依次确定 $m,q$，进而确定
-$$
-\phi(x_1)+\phi(x_2)=(m-x_3,q-x_3^2).
-\notag
-$$
-由 $\eqref{eq:pair}$，这样的有序对至多有两个. 给定关联点 $(s,v)$ 和其中一个有序对后，$x_4=s-m$ 也唯一确定. 略去 $x_4\in A$ 的限制，便有
-$$
-\sum_{z\in H}r_A(z)\le 2\sum_{x_3\in A}I(P,\mathcal L_{x_3}).
-\label{eq:heavymass}
-$$</p>
-
-<p>取 $N=\lceil p^{1+\theta}\rceil$，则 $|P|\le N$，$|\mathcal L_{x_3}|\le|A|^2\le p$. 若只用 $I(P,\mathcal L_{x_3})\le 2N^{3/2}$，就只能把 $\eqref{eq:heavymass}$ 的右端估计为 $C\sqrt p\,N^{3/2}\le Cp^{2+3\theta/2}$，还达不到所需的 $Cp^{2-\theta}$.</p>
-
-<p>由于 $\theta\le1/16$，对充分大的 $p$ 有 $p\le N\le p^{3/2}$，可以应用定理3. 将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:heavymass}$，得到
-$$
-\begin{aligned}
-\sum_{z\in H}r_A(z)
-&amp;\le C|A|p^{(1+\theta)(3/2-\beta)}\\
-&amp;\le Cp^{2-\beta+(3/2-\beta)\theta}
-\le Cp^{2-\theta}.
-\end{aligned}
-\notag
-$$
-最后一步用了 $(5/2-\beta)\theta\le\beta$. 代回 $\eqref{eq:split}$ 即得 $\eqref{eq:energy}$.</p>
-
-<p class="proof-box">$\Box$</p>
-
 <h2>定理1的证明</h2>
 
-<p><i>证明.</i> 设 $0\lt\varepsilon\lt1/2$，取
+<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理2中取 $j=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
 $$
-K=\lfloor p^{1/2-\varepsilon}\rfloor.
-\notag
-$$
-设 $X,Y$ 满足定理1的假设，则两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$. 根据前面的凸组合论证，只需考虑 $X,Y$ 分别在 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上独立均匀取值的情形.</p>
-
-<p>因为 $p^{1/2-\varepsilon}/2\le K\le\sqrt p$，由引理2和引理4，对每个 $a\ne0$ 都有
-$$
-|S_a(A,B)|^{16}
-\le\frac{p\sqrt{E_4(A)E_4(B)}}{K^8}
-\le\frac{Cp^{4-\theta}}{K^8}
-\le Cp^{-\theta+8\varepsilon}.
-\label{eq:charactersflat}
-$$
-在 $\eqref{eq:charactersflat}$ 中，指数 $-\theta$ 来自点线关联估计，$8\varepsilon$ 来自分母中的 $K^8$. 因此任取 $0\lt\varepsilon\lt\theta/8$ 都能得到幂次衰减. 例如取 $\varepsilon=\theta/32$，就有
-$$
-\max_{a\in\mathbb F_p^\times}|S_a(A,B)|\le Cp^{-3\theta/64}.
+|S_a|^9
+\le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
+\le\frac{Cp^{5/2-\beta}}{K^5}
+\le Cp^{-\beta+5\varepsilon}.
 \label{eq:characterestimate}
-$$</p>
-
-<p>还需估计 $\eqref{eq:fourier}$ 中非零频率对应的 Fourier 系数. 对 $1\le a\le p-1$，有 $\sum_{t=0}^{p-1}e_p(-at)=0$，故由几何级数求和公式，
 $$
-\begin{aligned}
-\widehat h(a)&amp;=\frac2p\sum_{t=0}^{(p-1)/2}e_p(-at)
-=\frac2p\,\frac{1-e_p(-a(p+1)/2)}{1-e_p(-a)},\\
-|\widehat h(a)|&amp;\le\frac{2}{p|\sin(\pi a/p)|}
-\le\frac1{\min\{a,p-a\}}.
-\end{aligned}
-\notag
+因此任取 $0\lt\varepsilon\lt\beta/5$ 都有幂次衰减. 例如取 $\varepsilon=\beta/10$，由 $\eqref{eq:fourier}$、$\eqref{eq:characterestimate}$ 及矩形归约，对充分大的 $p$ 有
 $$
-最后一步用了 $\sin x\ge 2x/\pi$ ($0\le x\le\pi/2$). 于是 $\sum_{a=1}^{p-1}|\widehat h(a)|\le 2\sum_{j=1}^{(p-1)/2}j^{-1}\le C\log p$. 由 $\eqref{eq:fourier}$ 和 $\eqref{eq:characterestimate}$，
-$$
-\begin{aligned}
 |\mathbb E f(X,Y)|
-&amp;=\left|\frac1p+\sum_{a=1}^{p-1}\widehat h(a)S_a(A,B)\right|\\
-&amp;\le\frac1p+C(\log p)p^{-3\theta/64}
-\le p^{-\theta/64}
-\end{aligned}
+\le\frac1p+C(\log p)p^{-\beta/18}
+\le p^{-\beta/36}.
 \notag
 $$
-对充分大的 $p$ 成立. 取 $c=\theta/64$ 即得 $\eqref{eq:extractor}$.</p>
+取 $c=\beta/36$ 即得 $\eqref{eq:extractor}$.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>关于证明的说明.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$. 本文沿用其证明中的四重和计数和坐标变换，在 $\eqref{eq:charactersflat}$ 中保留 $K$，写出熵率可以降低多少. 引理2按 [2, §3.2.1] 的差分方法给出 $16$ 次幂估计，引理4用一个阈值代替原文的分层计数. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
+<p><b>关于证明的说明.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 本文沿用他的构造，在引理2中引入相位因子，使估计也适用于奇数次幂，再用 $\eqref{eq:line}$ 直接计数三重和相等的解. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
 
 <h2>后续结果</h2>
 
