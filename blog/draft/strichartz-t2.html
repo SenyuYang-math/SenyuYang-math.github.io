@@ -10,18 +10,18 @@
 
 <h2>从一个时间周期到短时间区间</h2>
 
-<p>在 $\mathbb T^2=(\mathbb R/2\pi\mathbb Z)^2$ 上取归一化测度 $d\mu(x)=(2\pi)^{-2}dx$，时间变量取 Lebesgue 测度. 对 $\phi\in L^2(\mathbb T^2)$ 和非空有限集 $S\subset\mathbb Z^2$，记
+<p>在 $\mathbb T^2:=(\mathbb R/2\pi\mathbb Z)^2$ 上取归一化测度 $d\mu(x):=(2\pi)^{-2}dx$，时间变量取 Lebesgue 测度. 对 $\phi\in L^2(\mathbb T^2)$ 和非空有限集 $S\subset\mathbb Z^2$，记
 $$
 \begin{aligned}
-\widehat\phi(\xi)&amp;=\int_{\mathbb T^2}\phi(x)e^{-ix\cdot\xi}\,d\mu(x),\\
-P_S\phi(x)&amp;=\sum_{\xi\in S}\widehat\phi(\xi)e^{ix\cdot\xi},\\
-e^{it\Delta}P_S\phi(x)&amp;=\sum_{\xi\in S}\widehat\phi(\xi)e^{ix\cdot\xi-it|\xi|^2}.
+\widehat\phi(\xi)&amp;:=\int_{\mathbb T^2}\phi(x)e^{-ix\cdot\xi}\,d\mu(x),\\
+P_S\phi(x)&amp;:=\sum_{\xi\in S}\widehat\phi(\xi)e^{ix\cdot\xi},\\
+e^{it\Delta}P_S\phi(x)&amp;:=\sum_{\xi\in S}\widehat\phi(\xi)e^{ix\cdot\xi-it|\xi|^2}.
 \end{aligned}
 \notag
 $$
-由于 $|\xi|^2$ 是整数，$e^{it\Delta}P_S\phi$ 关于 $t$ 以 $2\pi$ 为周期. 下文约定 $\log r=\max\{1,\ln r\}$，$r&gt;0$. 记 $A\lesssim B$ 表示存在绝对常数 $c$ 使 $A\le cB$，$A\asymp B$ 表示 $A\lesssim B$ 且 $B\lesssim A$. 下标表示常数可以依赖的参数.</p>
+由于 $|\xi|^2$ 是整数，$e^{it\Delta}P_S\phi$ 关于 $t$ 以 $2\pi$ 为周期. 下文约定 $\log r:=\max\{1,\ln r\}$，$r&gt;0$. 记 $A\lesssim B$ 表示存在绝对常数 $c$ 使 $A\le cB$，$A\asymp B$ 表示 $A\lesssim B$ 且 $B\lesssim A$. 下标表示常数可以依赖的参数.</p>
 
-<p>对正整数 $N$，取 $S_N=[-N,N]^2\cap\mathbb Z^2$，记 $K_N$ 为使
+<p>对正整数 $N$，取 $S_N:=[-N,N]^2\cap\mathbb Z^2$，记 $K_N$ 为使
 $$
 \|e^{it\Delta}P_{S_N}\phi\|_{L^4([0,2\pi]\times\mathbb T^2)}
 \le K_N\|\phi\|_2
@@ -42,7 +42,7 @@ $$
 $$
 \|e^{it\Delta}P_S\phi\|_{L^4(I_S\times\mathbb T^2)}
 \le C_0\|\phi\|_2,\qquad
-I_S=\left[0,\frac1{\log\#S}\right].
+I_S:=\left[0,\frac1{\log\#S}\right].
 \label{main}
 $$</p>
 
@@ -60,10 +60,10 @@ $$
 
 <p>对有限支集序列 $a:\mathbb Z^2\to\mathbb C$，记
 $$
-Ea(t,x)=\sum_{\xi\in\mathbb Z^2}a(\xi)e^{ix\cdot\xi-it|\xi|^2}.
+Ea(t,x):=\sum_{\xi\in\mathbb Z^2}a(\xi)e^{ix\cdot\xi-it|\xi|^2}.
 \notag
 $$
-取 $a=\mathbf1_S\widehat\phi$，就有 $Ea=e^{it\Delta}P_S\phi$ 及 $\|a\|_{\ell^2}=\|P_S\phi\|_2\le\|\phi\|_2$. 下文对序列简记 $\|\cdot\|_2=\|\cdot\|_{\ell^2}$.</p>
+取 $a:=\mathbf1_S\widehat\phi$，就有 $Ea=e^{it\Delta}P_S\phi$ 及 $\|a\|_{\ell^2}=\|P_S\phi\|_2\le\|\phi\|_2$. 下文对序列简记 $\|\cdot\|_2:=\|\cdot\|_{\ell^2}$.</p>
 
 <p>设 $I$ 是长度为 $T&gt;0$ 的区间. 记 $F_v(t)$ 为 $|Ea(t,\cdot)|^2$ 在 $v\in\mathbb Z^2$ 处的 Fourier 系数. 由 Parseval 等式，
 $$
@@ -79,12 +79,12 @@ $$
 
 <p>对 $v=(v_1,v_2)\ne0$，记
 $$
-d(v)=\gcd(|v_1|,|v_2|),\qquad P_v=\frac{\pi}{d(v)}.
+d(v):=\gcd(|v_1|,|v_2|),\qquad P_v:=\frac{\pi}{d(v)}.
 \notag
 $$
 由于 $\xi\cdot v$ 总是 $d(v)$ 的整数倍，令
 $$
-c_{v,k}(a)=\sum_{\xi\cdot v=kd(v)}a(\xi)\overline{a(\xi-v)}
+c_{v,k}(a):=\sum_{\xi\cdot v=kd(v)}a(\xi)\overline{a(\xi-v)}
 \qquad(k\in\mathbb Z),
 \notag
 $$
@@ -103,23 +103,23 @@ $$</p>
 
 <p>展开 $|c_{v,k}(a)|^2$. 两个求和点 $\xi,\eta$ 满足 $(\xi-\eta)\cdot v=0$，所以
 $$
-Q=(\xi,\eta,\eta-v,\xi-v)
+Q:=(\xi,\eta,\eta-v,\xi-v)
 \label{rect}
 $$
 是一个有序矩形. 当 $\xi=\eta$ 时，它退化成一条线段. 反过来，只要矩形的第一、四个顶点不同，它就唯一确定了 $v,k,\xi,\eta$. 这说明 $\eqref{one-period}$ 中的两项对应同一批矩形，区别在于后一项多了边上的权重 $1/d(v)$.</p>
 
 <h2>按 Fourier 系数的大小分组</h2>
 
-<p>设 $S=\{\eta_1,\ldots,\eta_n\}$ 包含 $a$ 的支集，$n\ge1$. 将这些点排序，使得
-$u_r=|a(\eta_r)|$ 满足 $u_1\ge\cdots\ge u_n$. 取 $m=\lfloor\log_2 n\rfloor$，令
+<p>设 $S:=\{\eta_1,\ldots,\eta_n\}$ 包含 $a$ 的支集，$n\ge1$. 将这些点排序，使得
+$u_r:=|a(\eta_r)|$ 满足 $u_1\ge\cdots\ge u_n$. 取 $m:=\lfloor\log_2 n\rfloor$，令
 $$
-A_j=\{\eta_r:2^j\le r\lt 2^{j+1},\ r\le n\},\qquad
-\lambda_j=2^{j/2}u_{2^j}\qquad(0\le j\le m).
+A_j:=\{\eta_r:2^j\le r\lt 2^{j+1},\ r\le n\},\qquad
+\lambda_j:=2^{j/2}u_{2^j}\qquad(0\le j\le m).
 \notag
 $$
 在 $A_j$ 上用这一组的最大值控制 $|a|$，即令
 $$
-f=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}.
+f:=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}.
 \notag
 $$
 由于 $\#A_j\le2^j$，且 $2^ju_{2^j}^2\le 2\sum_{2^{j-1}\lt r\le 2^j}u_r^2$ 对 $j\ge1$ 成立，
@@ -140,20 +140,20 @@ B_T(f)&amp;:=\sum_{v\ne0}\left(T+\frac1{d(v)}\right)\sum_k c_{v,k}(f)^2.
 $$
 这样就可以用 $f$ 来数矩形. 注意一般并没有 $|Ea(t,x)|\le |Ef(t,x)|$.</p>
 
-<p class="thm"><b>命题2</b> (带权矩形计数)<b>.</b> 设 $m\ge0$ 是整数，$A_0,\ldots,A_m\subset\mathbb Z^2$ 两两不交，$\#A_j\le2^j$. 令 $f=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}$，其中 $\lambda_j\ge0$. 则对任意 $0\lt T\le1$，有
+<p class="thm"><b>命题2</b> (带权矩形计数)<b>.</b> 设 $m\ge0$ 是整数，$A_0,\ldots,A_m\subset\mathbb Z^2$ 两两不交，$\#A_j\le2^j$. 令 $f:=\sum_{j=0}^m 2^{-j/2}\lambda_j\mathbf1_{A_j}$，其中 $\lambda_j\ge0$. 则对任意 $0\lt T\le1$，有
 $$
 B_T(f)\lesssim (1+mT)\|\lambda\|_2^4.
 \label{prop}
 $$</p>
 
-<p>先用命题2证明定理1. 对上面按系数大小分出的各组，取 $T=1/\log n$，则 $T\le1$ 且 $mT\le1/\ln 2$. 由 $\eqref{rank-l2}$ 和 $\eqref{positive}$ 得 $\|Ea\|_{L^4(I\times\mathbb T^2)}\lesssim\|a\|_2$. 令 $a=\mathbf1_S\widehat\phi$ 即得定理1.</p>
+<p>先用命题2证明定理1. 对上面按系数大小分出的各组，取 $T:=1/\log n$，则 $T\le1$ 且 $mT\le1/\ln 2$. 由 $\eqref{rank-l2}$ 和 $\eqref{positive}$ 得 $\|Ea\|_{L^4(I\times\mathbb T^2)}\lesssim\|a\|_2$. 令 $a:=\mathbf1_S\widehat\phi$ 即得定理1.</p>
 
 <h2>命题2的证明</h2>
 
-<p><i>证明.</i> 记 $S=\bigcup_{j=0}^m A_j$. 称过 $\xi\in A_j$ 的两条互相垂直的直线 $\ell,\ell'$ 连同 $\xi$ 为一个十字. 记
+<p><i>证明.</i> 记 $S:=\bigcup_{j=0}^m A_j$. 称过 $\xi\in A_j$ 的两条互相垂直的直线 $\ell,\ell'$ 连同 $\xi$ 为一个十字. 记
 $$
-r(\xi;\ell,\ell')=\max\{\#(\ell\cap A_j),\#(\ell'\cap A_j)\},
-\qquad H_j=2^{1+j/2}.
+r(\xi;\ell,\ell'):=\max\{\#(\ell\cap A_j),\#(\ell'\cap A_j)\},
+\qquad H_j:=2^{1+j/2}.
 \notag
 $$
 按 [1, §3] 将十字分为三类
@@ -179,8 +179,8 @@ $(T+1)\sum_{\xi,z}f(\xi)^2f(z)^2\le2\|\lambda\|_2^4$.</p>
 
 <p>于是，令
 $$
-f(Q)=\prod_{i=1}^4 f(\xi_i),\qquad
-w_T(Q)=T+\frac1{d(\xi_1-\xi_4)},
+f(Q):=\prod_{i=1}^4 f(\xi_i),\qquad
+w_T(Q):=T+\frac1{d(\xi_1-\xi_4)},
 \notag
 $$
 就有
@@ -248,14 +248,14 @@ $$
 
 <p>对余下的矩形，在顶点 $\xi_i$ 处记十字所对应的数为 $r_i$，令
 $$
-\xi_i\in A_{j_i},\qquad a_i=\lfloor\log_2 r_i\rfloor.
+\xi_i\in A_{j_i},\qquad a_i:=\lfloor\log_2 r_i\rfloor.
 \notag
 $$
-第 2 型顶点满足 $1\le a_i\lt 1+j_i/2$，第 3 型顶点满足 $a_i=0$. 固定 $\alpha,\beta$ 以及 $\mathbf j=(j_1,\ldots,j_4)$、$\mathbf a=(a_1,\ldots,a_4)$. 对 $\mathcal R^{\alpha,\beta}$ 中具有这两组指标的矩形，记 $w_T(Q)$ 的和为 $W_T(\mathbf j,\mathbf a)$. 另记
+第 2 型顶点满足 $1\le a_i\lt 1+j_i/2$，第 3 型顶点满足 $a_i=0$. 固定 $\alpha,\beta$ 以及 $\mathbf j:=(j_1,\ldots,j_4)$、$\mathbf a:=(a_1,\ldots,a_4)$. 对 $\mathcal R^{\alpha,\beta}$ 中具有这两组指标的矩形，记 $w_T(Q)$ 的和为 $W_T(\mathbf j,\mathbf a)$. 另记
 $$
 \begin{aligned}
-J&amp;=\sum_i j_i,\qquad s=|j_1-j_3|+|j_2-j_4|,\\
-b&amp;=\min_i a_i,\qquad R=\max_i a_i-b.
+J&amp;:=\sum_i j_i,\qquad s:=|j_1-j_3|+|j_2-j_4|,\\
+b&amp;:=\min_i a_i,\qquad R:=\max_i a_i-b.
 \end{aligned}
 \notag
 $$
@@ -287,7 +287,7 @@ $$
 $$
 \begin{aligned}
 W_T&amp;\lesssim (T+2^{-b/2})\,2^{B_i},\\
-B_i&amp;=2j_i-2a_i+a_{i+1}+\min(a_{i+2},a_{i+3}).
+B_i&amp;:=2j_i-2a_i+a_{i+1}+\min(a_{i+2},a_{i+3}).
 \end{aligned}
 \label{four-starts}
 $$</p>
@@ -312,7 +312,7 @@ $$
 \min_i B_i\le \frac J2-\frac{R+s}{22}.
 \notag
 $$
-因此，取 $\delta=1/22$，有
+因此，取 $\delta:=1/22$，有
 $$
 2^{-J/2} W_T(\mathbf j,\mathbf a)
 \lesssim (T+2^{-b/2})\,2^{-\delta(R+s)}.
