@@ -86,9 +86,14 @@ p a:link, a:visited{
 i {
   font-style: italic;
 }
+/* 列表字体大小 */
 .small-list {
   margin-bottom: 10px; 
   font-size: 14px
+}
+.mediate-list {
+  margin-bottom: 10px; 
+  font-size: 15px
 }
 /* 图片标签 */
 .picture_label {
