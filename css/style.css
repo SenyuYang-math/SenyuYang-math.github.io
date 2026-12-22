@@ -72,7 +72,7 @@ p a:link, a:visited{
   }
 /* 版面分割线 */
 .borderline {
-  height: 1px
+  height: 1px;
   border-width: 1px 0px 0px 0px;
 }
 /* 段落分割线 */
@@ -85,6 +85,10 @@ p a:link, a:visited{
 /* 标准斜体 */
 i {
   font-style: italic;
+}
+.small-list {
+  margin-bottom: 10px; 
+  font-size: 18px
 }
 /* 图片标签 */
 .picture_label {
