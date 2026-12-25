@@ -41,14 +41,18 @@ $$
 
 <h2>随机构造</h2>
 
-<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：$f$ 写成一个 $N\times N$ 的符号矩阵. 取整数 $1\le K\le N$，令 $k:=\log_2K$. 当 $X,Y$ 分别在 $K$ 元集 $A,B$ 上独立均匀取值时，$\eqref{eq:definition}$ 等价于
+<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵.</p>
+
+<p class="thm"><b>引理1</b> (矩形判据)<b>.</b> 设 $\Omega$ 为 $N$ 元集，$f:\Omega\times\Omega\to\{1,-1\}$. 取整数 $1\le K\le N$，令 $k:=\log_2K$. 则 $f$ 是误差至多为 $\eta$ 的双源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B} f(x,y)\right|\le 2\eta.
 \label{eq:rectangle}
 $$
 也就是说，任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例都属于区间 $[1/2-\eta,1/2+\eta]$.</p>
 
-<p>对所有这样的子矩阵验证 $\eqref{eq:rectangle}$，就足以处理一般的源 [4, §2.3]. 事实上，若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
+<p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $H_\infty(X)=H_\infty(Y)=\log_2K=k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.
+
+再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形 [4, §2.3]. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
 \sum_{i=1}^N w_i b_i
 =b_K+\sum_{i=1}^N w_i(b_i-b_K)
@@ -56,7 +60,13 @@ $$
 =\frac1K\sum_{i=1}^K b_i.
 \notag
 $$
-固定 $Y$ 的分布，将各行的平均值 $\mathbb E f(x,Y)$ 从大到小排列. 由独立性和上式，把 $X$ 换成前 $K$ 行上的均匀分布，$\mathbb E f(X,Y)$ 不会减小. 再对列作同样的处理，由 $\eqref{eq:rectangle}$ 得 $\mathbb E f(X,Y)\le2\eta$. 对 $-f$ 重复此论证即得另一侧的估计.</p>
+设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 记 $p(x):=\mathbb P(X=x)$，$q(y):=\mathbb P(Y=y)$，则 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令 $g(x):=\mathbb E f(x,Y)$. 由独立性，$\mathbb E f(X,Y)=\sum_xp(x)g(x)$. 将各 $g(x)$ 从大到小排列并应用上述估计，把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 再令 $h(y):=\frac1K\sum_{x\in A}f(x,y)$，将各 $h(y)$ 从大到小排列并应用同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
+$$
+\mathbb E f(X,Y)\le\frac1K\sum_{x\in A}g(x)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
+$$
+对 $-f$ 重复上述论证即得 $-\mathbb E f(X,Y)\le2\eta$. 故 $|\mathbb E f(X,Y)|\le2\eta$，由 $\eqref{eq:definition}$ 可知 $f$ 是误差至多为 $\eta$ 的双源提取器.</p>
+
+<p class="proof-box">$\Box$</p>
 
 <p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N:=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
 
@@ -121,7 +131,7 @@ $$
 
 <p>先考虑 $h(xy)$. 取 $A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\}$，则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
 
-<p class="thm"><b>定理1</b> (Bourgain [1, 命题3.5、3.6及其证明])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
+<p class="thm"><b>定理2</b> (Bourgain [1, 命题3.5、3.6及其证明])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
 f(x,y):=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
 \label{eq:function}
@@ -157,7 +167,7 @@ $$
 
 <h2>从输出偏差到加性能量</h2>
 
-<p>取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$，其中 $0\lt\varepsilon\lt1/2$ 待定. 定理1中两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$，故只需估计 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上的矩形平均. 记 $\mathbb E_x,\mathbb E_y$ 分别为在 $A,B$ 上的平均，令
+<p>取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$，其中 $0\lt\varepsilon\lt1/2$ 待定. 定理2中两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$，故只需估计 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上的矩形平均. 记 $\mathbb E_x,\mathbb E_y$ 分别为在 $A,B$ 上的平均，令
 $$
 e_p(t):=\exp(2\pi i t/p),\qquad
 S_a:=\mathbb E_y\mathbb E_x e_p\bigl(aQ(x,y)\bigr).
@@ -188,7 +198,7 @@ E_j(A):=\sum_u r_{j,A}(u)^2.
 $$
 加性能量 $E_j(A)$ 计数的是向量和相等的两组有序 $j$ 元组.</p>
 
-<p class="thm"><b>引理2</b> (指数和与加性能量)<b>.</b> 设 $A,B\subseteq\mathbb F_p$，$|A|=|B|=K\ge1$. 对任意 $a\in\mathbb F_p^\times$ 和正整数 $j$，有
+<p class="thm"><b>引理3</b> (指数和与加性能量)<b>.</b> 设 $A,B\subseteq\mathbb F_p$，$|A|=|B|=K\ge1$. 对任意 $a\in\mathbb F_p^\times$ 和正整数 $j$，有
 $$
 |S_a|^{j^2}
 \le\frac{p\sqrt{E_j(A)E_j(B)}}{K^{2j}}.
@@ -217,7 +227,7 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p>由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故 $E_2(A)\le2K^2$. 对 $B$ 同理. 在引理2中取 $j:=2$，得到
+<p>由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故 $E_2(A)\le2K^2$. 对 $B$ 同理. 在引理3中取 $j:=2$，得到
 $$
 |S_a|^4\le\frac{2p}{K^2}.
 \notag
@@ -232,7 +242,7 @@ $$
 =\phi(y_1)+\phi(y_2)+\phi(t).
 \label{eq:triples}
 $$
-若固定 $x,t$，则选定 $x_1,x_2$ 后，$(y_1,y_2)$ 至多有两种取法. 这样得到 $E_3(A)\le2K^4$，代入引理2，右端仍为 $2p/K^2$. 现在只固定 $t$.</p>
+若固定 $x,t$，则选定 $x_1,x_2$ 后，$(y_1,y_2)$ 至多有两种取法. 这样得到 $E_3(A)\le2K^4$，代入引理3，右端仍为 $2p/K^2$. 现在只固定 $t$.</p>
 
 <p>将每个有序对 $(u,v)\in A^2$ 映到平面上的点 $(u+v,uv)$，记所得点集为 $P$. 令
 $$
@@ -260,7 +270,7 @@ $$</p>
 
 <p>若 $|P|,|\mathcal L|\le p$，由 Cauchy–Schwarz 不等式及两点确定一条直线这一事实，有 $I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2\le p(p^2+I)$，故 $I\le 2p^{3/2}$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:count}$ 仍然只给出 $E_3(A)=O(p^2)$. 以下定理将指数 $3/2$ 降低了一个固定的正数.</p>
 
-<p class="thm"><b>定理3</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
+<p class="thm"><b>定理4</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
 |P|,|\mathcal L|\le p
 \quad\Longrightarrow\quad
@@ -270,7 +280,7 @@ $$</p>
 
 <h2>完成构造，后续</h2>
 
-<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理2中取 $j:=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
+<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理3中取 $j:=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
 $$
 |S_a|^9
 \le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
@@ -289,7 +299,7 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>注.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 本文沿用他的构造，在引理2中引入相位因子，使估计也适用于奇数次幂，再用 $\eqref{eq:line}$ 直接计数三重和相等的解. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
+<p><b>注.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 本文沿用他的构造，在引理3中引入相位因子，使估计也适用于奇数次幂，再用 $\eqref{eq:line}$ 直接计数三重和相等的解. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
 
 <p>关于提取器构造的进一步发展，请注意到降低最小熵要求和减小输出误差是两个不同的问题. <a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 构造了一个显式的双源提取器. 对充分大的 $n$ 和两个独立的 $n$ 比特源，只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 为绝对常数. 此时所需熵率随 $n$ 趋于零. 另一方面，沿用 Bourgain 的 Fourier 分析方法，<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线改成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对每个固定的 $4/9\lt\rho\le1$ 及充分大的素数 $p$，当两个独立源的最小熵都至少为 $\rho\log_2(p^3)$ 时，所得一比特提取器的误差至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里的误差仍随输入长度指数衰减.</p>
 
