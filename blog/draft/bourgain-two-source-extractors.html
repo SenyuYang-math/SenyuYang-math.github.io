@@ -64,24 +64,24 @@ $$</p>
 <p>设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 记
 $$
 p(x):=\mathbb P(X=x),\qquad q(y):=\mathbb P(Y=y).
+\notag
 $$
-于是 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令
-$$
-g(x):=\mathbb E f(x,Y).
-$$
-由独立性，
+于是 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令 $g(x):=\mathbb E f(x,Y)$. 由独立性，
 $$
 \mathbb E f(X,Y)=\sum_xp(x)g(x).
+\notag
 $$
 将各 $g(x)$ 从大到小排列并应用上述估计，把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 再令
 $$
 h(y):=\frac1K\sum_{x\in A}f(x,y).
+\notag
 $$
 将各 $h(y)$ 从大到小排列并应用同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$.</p>
 
 <p>因此
 $$
 \mathbb E f(X,Y)\le\frac1K\sum_{x\in A}g(x)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
+\notag
 $$
 对 $-f$ 重复上述论证即得 $-\mathbb E f(X,Y)\le2\eta$. 故 $|\mathbb E f(X,Y)|\le2\eta$，由 $\eqref{eq:definition}$ 可知 $f$ 是误差至多为 $\eta$ 的双源提取器.</p>
 
@@ -106,6 +106,7 @@ $$
 <p>在 $\mathbb F_2^n$ 上，经典的构造是
 $$
 f(x,y):=(-1)^{x\cdot y},
+\notag
 $$
 其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H:=(f(x,y))_{x,y}$，$N:=2^n$. 由字符正交性，
 $$
@@ -155,6 +156,7 @@ $$
 <p>先考虑 $h(xy)$. 取
 $$
 A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
+\notag
 $$
 则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
 
@@ -204,6 +206,7 @@ $$</p>
 <p>作 Fourier 展开
 $$
 h(t)=\sum_a\widehat h(a)e_p(at).
+\notag
 $$
 由 $h$ 的定义，$\widehat h(0)=1/p$. 对非零频率取满足 $0\lt |a|\le(p-1)/2$ 的整数代表，由几何级数求和公式，
 $$
@@ -239,10 +242,12 @@ $$</p>
 <p><i>证明.</i> 令
 $$
 g(y):=\mathbb E_x e_p(aQ(x,y)).
+\notag
 $$
 对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记
 $$
 F(u):=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y)).
+\notag
 $$
 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
 $$
@@ -265,6 +270,7 @@ $$
 展开最后的和，由字符正交性，只有两组 $j$ 个点的向量和相等的项才有贡献. 每项的相位因子模为 $1$，故
 $$
 \sum_u|F(u)|^{2j}\le p^2 E_j(B)/K^{2j},
+\notag
 $$
 即得 $\eqref{eq:moment}$.</p>
 
@@ -308,6 +314,7 @@ $$
 <p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为
 $$
 I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
+\notag
 $$
 对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
 $$
@@ -318,6 +325,7 @@ $$</p>
 <p>若 $|P|,|\mathcal L|\le p$，由 Cauchy–Schwarz 不等式及两点确定一条直线这一事实，有
 $$
 I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2\le p(p^2+I),
+\notag
 $$
 故 $I\le 2p^{3/2}$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:count}$ 仍然只给出 $E_3(A)=O(p^2)$. 以下定理将指数 $3/2$ 降低了一个固定的正数.</p>
 
@@ -334,10 +342,12 @@ $$</p>
 <p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得
 $$
 E_3(A)\le CKp^{3/2-\beta}.
+\notag
 $$
 对 $B$ 同理. 在引理3中取 $j:=3$. 由于
 $$
 K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2,
+\notag
 $$
 对每个 $a\ne0$ 都有
 $$
