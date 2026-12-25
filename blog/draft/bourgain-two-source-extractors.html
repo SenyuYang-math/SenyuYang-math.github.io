@@ -50,17 +50,36 @@ $$
 $$
 也就是说，任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例都属于区间 $[1/2-\eta,1/2+\eta]$.</p>
 
-<p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $H_\infty(X)=H_\infty(Y)=\log_2K=k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.
+<p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $H_\infty(X)=H_\infty(Y)=\log_2K=k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.</p>
 
-再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形 [4, §2.3]. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
+<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形 [4, §2.3]. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
 \sum_{i=1}^N w_i b_i
 =b_K+\sum_{i=1}^N w_i(b_i-b_K)
 \le b_K+\frac1K\sum_{i=1}^K(b_i-b_K)
 =\frac1K\sum_{i=1}^K b_i.
 \notag
+$$</p>
+
+<p>设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 记
 $$
-设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 记 $p(x):=\mathbb P(X=x)$，$q(y):=\mathbb P(Y=y)$，则 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令 $g(x):=\mathbb E f(x,Y)$. 由独立性，$\mathbb E f(X,Y)=\sum_xp(x)g(x)$. 将各 $g(x)$ 从大到小排列并应用上述估计，把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 再令 $h(y):=\frac1K\sum_{x\in A}f(x,y)$，将各 $h(y)$ 从大到小排列并应用同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
+p(x):=\mathbb P(X=x),\qquad q(y):=\mathbb P(Y=y).
+$$
+于是 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令
+$$
+g(x):=\mathbb E f(x,Y).
+$$
+由独立性，
+$$
+\mathbb E f(X,Y)=\sum_xp(x)g(x).
+$$
+将各 $g(x)$ 从大到小排列并应用上述估计，把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 再令
+$$
+h(y):=\frac1K\sum_{x\in A}f(x,y).
+$$
+将各 $h(y)$ 从大到小排列并应用同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$.</p>
+
+<p>因此
 $$
 \mathbb E f(X,Y)\le\frac1K\sum_{x\in A}g(x)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
 $$
@@ -84,7 +103,11 @@ $$
 
 <h2>内积构造中的临界熵率</h2>
 
-<p>在 $\mathbb F_2^n$ 上，经典的构造是 $f(x,y):=(-1)^{x\cdot y}$，其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H:=(f(x,y))_{x,y}$，$N:=2^n$. 由字符正交性，
+<p>在 $\mathbb F_2^n$ 上，经典的构造是
+$$
+f(x,y):=(-1)^{x\cdot y},
+$$
+其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H:=(f(x,y))_{x,y}$，$N:=2^n$. 由字符正交性，
 $$
 \sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}},
 \qquad HH^{\mathsf T}=NI.
@@ -129,7 +152,11 @@ h(t):=\operatorname{sign}\sin\frac{2\pi t}{p}
 $$
 其中约定 $\operatorname{sign}0:=1$.</p>
 
-<p>先考虑 $h(xy)$. 取 $A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\}$，则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
+<p>先考虑 $h(xy)$. 取
+$$
+A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
+$$
+则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
 
 <p class="thm"><b>定理2</b> (Bourgain [1, 命题3.5、3.6及其证明])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
@@ -174,7 +201,11 @@ S_a:=\mathbb E_y\mathbb E_x e_p\bigl(aQ(x,y)\bigr).
 \notag
 $$</p>
 
-<p>作 Fourier 展开 $h(t)=\sum_a\widehat h(a)e_p(at)$. 由 $h$ 的定义，$\widehat h(0)=1/p$. 对非零频率取满足 $0\lt |a|\le(p-1)/2$ 的整数代表，由几何级数求和公式，
+<p>作 Fourier 展开
+$$
+h(t)=\sum_a\widehat h(a)e_p(at).
+$$
+由 $h$ 的定义，$\widehat h(0)=1/p$. 对非零频率取满足 $0\lt |a|\le(p-1)/2$ 的整数代表，由几何级数求和公式，
 $$
 |\widehat h(a)|
 =\frac2p\left|\sum_{t=0}^{(p-1)/2}e_p(-at)\right|
@@ -205,7 +236,15 @@ $$
 \label{eq:moment}
 $$</p>
 
-<p><i>证明.</i> 令 $g(y):=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记 $F(u):=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y))$. 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
+<p><i>证明.</i> 令
+$$
+g(y):=\mathbb E_x e_p(aQ(x,y)).
+$$
+对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记
+$$
+F(u):=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y)).
+$$
+先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
 $$
 |S_a|^j
 \le\mathbb E_y|g(y)|^j
@@ -223,7 +262,11 @@ $$
 \end{aligned}
 \notag
 $$
-展开最后的和，由字符正交性，只有两组 $j$ 个点的向量和相等的项才有贡献. 每项的相位因子模为 $1$，故 $\sum_u|F(u)|^{2j}\le p^2 E_j(B)/K^{2j}$，即得 $\eqref{eq:moment}$.</p>
+展开最后的和，由字符正交性，只有两组 $j$ 个点的向量和相等的项才有贡献. 每项的相位因子模为 $1$，故
+$$
+\sum_u|F(u)|^{2j}\le p^2 E_j(B)/K^{2j},
+$$
+即得 $\eqref{eq:moment}$.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -262,13 +305,21 @@ r-q=(m-t)(s-m).
 $$
 也就是说，点 $(s,r)$ 落在过 $(m,q)$、斜率为 $m-t$ 的直线上. 记 $(m,q)$ 取遍 $P$ 时所得的直线集为 $\mathcal L_t$. 由斜率和截距可以依次恢复 $m,q$，故 $|\mathcal L_t|=|P|\le K^2$.</p>
 
-<p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为 $I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}$. 对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
+<p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为
+$$
+I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
+$$
+对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
 $$
 E_3(A)\le4\sum_{t\in A} I(P,\mathcal L_t).
 \label{eq:count}
 $$</p>
 
-<p>若 $|P|,|\mathcal L|\le p$，由 Cauchy–Schwarz 不等式及两点确定一条直线这一事实，有 $I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2\le p(p^2+I)$，故 $I\le 2p^{3/2}$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:count}$ 仍然只给出 $E_3(A)=O(p^2)$. 以下定理将指数 $3/2$ 降低了一个固定的正数.</p>
+<p>若 $|P|,|\mathcal L|\le p$，由 Cauchy–Schwarz 不等式及两点确定一条直线这一事实，有
+$$
+I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2\le p(p^2+I),
+$$
+故 $I\le 2p^{3/2}$. 当 $K=\lfloor\sqrt p\rfloor$ 时，$\eqref{eq:count}$ 仍然只给出 $E_3(A)=O(p^2)$. 以下定理将指数 $3/2$ 降低了一个固定的正数.</p>
 
 <p class="thm"><b>定理4</b> (Bourgain–Katz–Tao [3]，见 [1, 定理2.2])<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 及 $C&gt;0$，使得对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
@@ -280,7 +331,11 @@ $$</p>
 
 <h2>完成构造，后续</h2>
 
-<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理3中取 $j:=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
+<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得
+$$
+E_3(A)\le CKp^{3/2-\beta}.
+$$
+对 $B$ 同理. 在引理3中取 $j:=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
 $$
 |S_a|^9
 \le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
