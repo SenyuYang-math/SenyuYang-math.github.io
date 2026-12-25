@@ -9,8 +9,6 @@
 
 <p><i>按：Jean Bourgain(1954-2018) 绝对属于当代最富创造力的一批数学家，在诸多领域留下不胜数的成果和洞见. 也许每个分析学工作者都会在生命的某个阶段接触 Bourgain 的工作或思想. 这是一个 (不定期) 连载系列，记录 Bourgain 的数学魔法.</i></p>
 
-<h2>从两个独立的源中提取一个比特</h2>
-
 <p>设有两个相互独立的随机源，各输出一个 $n$ 位的二进制串. 对每个源，都有 $k$ 个固定位置上的比特相互独立，且各以 $1/2$ 的概率取 $0,1$. 其余各位可以是这 $k$ 位的任意函数. 这里 $1\le k\le n$，两个源中这 $k$ 个位置可以不同. 如果知道这些位置，读出其中一位就得到了一个公平比特. 现在既不知道这些位置，也不知道其余各位是怎样生成的. 从两个源各取一次样，能否用一个预先给定的函数，得到一个接近公平的比特？</p>
 
 <p>在这个例子里，固定那 $k$ 位的值就确定了整个串，而不同的取值给出不同的串. 因此每个源等概率地取 $2^k$ 个值. 我们把条件放宽，只要求每个值出现的概率至多为 $2^{-k}$，允许同一个串内部的各位有任意的相关性. 对取值于有限集 $\Omega$ 的随机变量 $X$，记 $N=|\Omega|\ge2$，定义其最小熵 (min-entropy) 和熵率分别为
@@ -265,7 +263,7 @@ I(P,\mathcal L)\le Cp^{3/2-\beta}.
 \label{eq:incidences}
 $$</p>
 
-<h2>定理1的证明</h2>
+<h2>完成构造，后续</h2>
 
 <p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理2中取 $j=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
 $$
@@ -286,15 +284,11 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>关于证明的说明.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 本文沿用他的构造，在引理2中引入相位因子，使估计也适用于奇数次幂，再用 $\eqref{eq:line}$ 直接计数三重和相等的解. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
+<p><b>注.</b> Bourgain 在 [1, 命题3.5、3.6] 中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 本文沿用他的构造，在引理2中引入相位因子，使估计也适用于奇数次幂，再用 $\eqref{eq:line}$ 直接计数三重和相等的解. 开头的随机比特例子、算子范数的限制和 $h(xy)$ 的区间反例是本文补充的说明.</p>
 
-<h2>后续结果</h2>
+<p>关于提取器构造的进一步发展，请注意到降低最小熵要求和减小输出误差是两个不同的问题. <a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 构造了一个显式的双源提取器. 对充分大的 $n$ 和两个独立的 $n$ 比特源，只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 为绝对常数. 此时所需熵率随 $n$ 趋于零. 另一方面，沿用 Bourgain 的 Fourier 分析方法，<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线改成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对每个固定的 $4/9\lt\rho\le1$ 及充分大的素数 $p$，当两个独立源的最小熵都至少为 $\rho\log_2(p^3)$ 时，所得一比特提取器的误差至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里的误差仍随输入长度指数衰减.</p>
 
-<p>降低最小熵要求和减小输出误差是两个不同的问题. Chattopadhyay 和 Zuckerman [5] 构造了一个显式的双源提取器. 对充分大的 $n$ 和两个独立的 $n$ 比特源，只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 为绝对常数. 此时所需熵率随 $n$ 趋于零.</p>
-
-<p>沿用 Bourgain 的 Fourier 分析方法，Lewko [6, 定理3] 把 $\eqref{eq:lift}$ 中的抛物线改成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对每个固定的 $4/9\lt\rho\le1$ 及充分大的素数 $p$，当两个独立源的最小熵都至少为 $\rho\log_2(p^3)$ 时，所得一比特提取器的误差至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里的误差仍随输入长度指数衰减.</p>
-
-<h2>参考文献</h2>
+<!-- <h2>参考文献</h2>
 
 <p>[1] J. Bourgain, <i>More on the Sum-Product Phenomenon in Prime Fields and Its Applications</i>. International Journal of Number Theory <b>1</b> (2005), 1–32. <a href="https://doi.org/10.1142/S1793042105000108" target="_blank">论文链接</a>.</p>
 
@@ -306,7 +300,7 @@ $$
 
 <p>[5] E. Chattopadhyay, D. Zuckerman, <i>Explicit two-source extractors and resilient functions</i>. Annals of Mathematics <b>189</b> (2019), 653–705. <a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">论文链接</a>.</p>
 
-<p>[6] M. Lewko, <i>An explicit two-source extractor with min-entropy rate near $4/9$</i>. Mathematika <b>65</b> (2019), 950–957. <a href="https://arxiv.org/abs/1804.05451" target="_blank">论文链接</a>.</p>
+<p>[6] M. Lewko, <i>An explicit two-source extractor with min-entropy rate near $4/9$</i>. Mathematika <b>65</b> (2019), 950–957. <a href="https://arxiv.org/abs/1804.05451" target="_blank">论文链接</a>.</p> -->
 
 </div>
 
