@@ -14,11 +14,11 @@
   但我们现在并不知道 $X,Y$ 的具体分布. 问题是：能否构造一个确定的二元函数 $f(x,y)$，它从两个源各取一次样后输出一个接近均匀分布的比特？它对信号源有什么要求？</p>
 <p>
 <!-- 在上面的例子里，每个源等概率地取 $2^k$ 种二进制串. 我们可以继续把条件放宽，只要求每个值出现的概率至多为 $2^{-k}$，而允许同一个串内部的各个位置有某些相关性.  -->
-  直观上，如果信号源分布越不均匀，那么提取器就越难构造. 自然地，我们用熵来刻画这种不均匀（信息量更大）的性质：对取值于有限集 $\Omega$ 的随机变量 $X$，记 $N=|\Omega|\ge2$，定义其最小熵 (min-entropy) 和熵率分别为
+  直观上，如果信号源分布越不均匀，那么提取器就越难构造. 自然地，我们用熵来刻画这种不均匀（信息量更大）的性质：对取值于有限集 $\Omega$ 的随机变量 $X$，记 $N:=|\Omega|\ge2$，定义其最小熵 (min-entropy) 和熵率分别为
 $$
-H_\infty(X)=-\log_2\max_{x\in\Omega}\mathbb P(X=x),
+H_\infty(X):=-\log_2\max_{x\in\Omega}\mathbb P(X=x),
 \qquad
-\rho(X)=\frac{H_\infty(X)}{\log_2 N}.
+\rho(X):=\frac{H_\infty(X)}{\log_2 N}.
 \notag
 $$
 例如，当 $X$ 在 $A\subseteq\Omega$ 上均匀分布，则 $H_\infty(X)=\log_2|A|$ 取得最大值.</p>
@@ -41,7 +41,7 @@ $$
 
 <h2>随机构造</h2>
 
-<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：$f$ 写成一个 $N\times N$ 的符号矩阵. 取整数 $1\le K\le N$，令 $k=\log_2K$. 当 $X,Y$ 分别在 $K$ 元集 $A,B$ 上独立均匀取值时，$\eqref{eq:definition}$ 等价于
+<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：$f$ 写成一个 $N\times N$ 的符号矩阵. 取整数 $1\le K\le N$，令 $k:=\log_2K$. 当 $X,Y$ 分别在 $K$ 元集 $A,B$ 上独立均匀取值时，$\eqref{eq:definition}$ 等价于
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B} f(x,y)\right|\le 2\eta.
 \label{eq:rectangle}
@@ -58,7 +58,7 @@ $$
 $$
 固定 $Y$ 的分布，将各行的平均值 $\mathbb E f(x,Y)$ 从大到小排列. 由独立性和上式，把 $X$ 换成前 $K$ 行上的均匀分布，$\mathbb E f(X,Y)$ 不会减小. 再对列作同样的处理，由 $\eqref{eq:rectangle}$ 得 $\mathbb E f(X,Y)\le2\eta$. 对 $-f$ 重复此论证即得另一侧的估计.</p>
 
-<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
+<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N:=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
 
 <p>这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
 
@@ -68,13 +68,13 @@ $$
 \le 2\exp(2K\log N-2\eta^2K^2).
 \notag
 $$
-当 $K\ge 2\eta^{-2}\log N$ 时，右端小于 $1$. 这里及下文 $\log$ 表示自然对数. 取 $N=2^n$，$K=\lceil2\eta^{-2}\log N\rceil$. 对固定的 $\eta$ 和充分大的 $n$，这就证明了当 $k=\log_2 n+O_\eta(1)$ 时双源提取器的存在性.</p>
+当 $K\ge 2\eta^{-2}\log N$ 时，右端小于 $1$. 这里及下文 $\log$ 表示自然对数. 取 $N:=2^n$，$K:=\lceil2\eta^{-2}\log N\rceil$. 对固定的 $\eta$ 和充分大的 $n$，这就证明了当 $k=\log_2 n+O_\eta(1)$ 时双源提取器的存在性.</p>
 
 <p>随机选出的矩阵有 $2^{2n}$ 项. 我们要找的是显式构造，即给定 $x,y$，能用同一个确定性算法在 $\operatorname{poly}(n)$ 时间内算出 $f(x,y)$.</p>
 
 <h2>内积构造中的临界熵率</h2>
 
-<p>在 $\mathbb F_2^n$ 上，经典的构造是 $f(x,y)=(-1)^{x\cdot y}$，其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H=(f(x,y))_{x,y}$，$N=2^n$. 由字符正交性，
+<p>在 $\mathbb F_2^n$ 上，经典的构造是 $f(x,y):=(-1)^{x\cdot y}$，其中内积在 $\mathbb F_2$ 中计算，见 [4, §2.5] 和 [2, §3.1]. 记 Hadamard 矩阵 $H:=(f(x,y))_{x,y}$，$N:=2^n$. 由字符正交性，
 $$
 \sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}},
 \qquad HH^{\mathsf T}=NI.
@@ -99,7 +99,7 @@ $$
 
 <p>在 $k_1=k_2=n/2$ 时，$\eqref{eq:hadamard}$ 的右端等于 $1$，而且可以取到等号. 设 $n$ 为偶数，$U,V$ 独立且均匀分布在 $\mathbb F_2^{n/2}$ 上. 取
 $$
-X=(U,0),\qquad Y=(0,V).
+X:=(U,0),\qquad Y:=(0,V).
 \notag
 $$
 两个源的熵率都是 $1/2$，但 $X\cdot Y$ 恒为 $0$. 一般地，若 $X,Y$ 分别在子空间 $W$ 及其正交补 $W^\perp$ 上独立均匀取值，则 $k_1+k_2=\dim W+\dim W^\perp=n$，内积仍恒为零. 独立性只要求联合分布是两个边缘分布的乘积，允许两个支集处处正交.</p>
@@ -110,20 +110,20 @@ $$
 
 <p>我们来看 Bourgain [1, §3] 在素数域 $\mathbb F_p$ 上的构造. 以下 $p$ 为充分大的奇素数，熵率相对于 $\log_2p$ 计算. 用 $0,\ldots,p-1$ 代表域中的元素，令
 $$
-h(t)=\operatorname{sign}\sin\frac{2\pi t}{p}
+h(t):=\operatorname{sign}\sin\frac{2\pi t}{p}
 =\begin{cases}
 1,&amp;0\le t\le(p-1)/2,\\
 -1,&amp;(p+1)/2\le t\le p-1,
 \end{cases}
 \notag
 $$
-其中约定 $\operatorname{sign}0=1$.</p>
+其中约定 $\operatorname{sign}0:=1$.</p>
 
-<p>先考虑 $h(xy)$. 取 $A=B=\{1,\ldots,\lfloor\sqrt p/2\rfloor\}$，则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
+<p>先考虑 $h(xy)$. 取 $A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\}$，则对所有 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 对任意固定的 $\varepsilon&gt;0$，当 $p$ 充分大时，它们都满足熵率至少为 $1/2-\varepsilon$ 的要求. Bourgain 将 $xy$ 换成 $xy+(xy)^2$.</p>
 
 <p class="thm"><b>定理1</b> (Bourgain [1, 命题3.5、3.6及其证明])<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
-f(x,y)=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
+f(x,y):=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
 \label{eq:function}
 $$
 若 $X,Y$ 是相互独立的 $\mathbb F_p$ 值随机变量，且
@@ -142,8 +142,8 @@ $$</p>
 
 <p>为什么加上 $x^2y^2$？令
 $$
-\phi(x)=(x,x^2),\qquad
-Q(x,y)=xy+x^2y^2=\phi(x)\cdot\phi(y).
+\phi(x):=(x,x^2),\qquad
+Q(x,y):=xy+x^2y^2=\phi(x)\cdot\phi(y).
 \label{eq:lift}
 $$
 映射 $\phi$ 是单射，$H_\infty(\phi(X))=H_\infty(X)$. 二次项改变了两点之和的分布. 若 $U,U'$ 独立且都在同一子空间上均匀分布，则 $U+U'$ 仍在这个子空间上均匀分布. 对抛物线上的点，
@@ -157,10 +157,10 @@ $$
 
 <h2>从输出偏差到加性能量</h2>
 
-<p>取 $K=\lfloor p^{1/2-\varepsilon}\rfloor$，其中 $0\lt\varepsilon\lt1/2$ 待定. 定理1中两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$，故只需估计 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上的矩形平均. 记 $\mathbb E_x,\mathbb E_y$ 分别为在 $A,B$ 上的平均，令
+<p>取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$，其中 $0\lt\varepsilon\lt1/2$ 待定. 定理1中两个源的最大原子概率都至多为 $p^{-1/2+\varepsilon}\le1/K$，故只需估计 $K$ 元集 $A,B\subseteq\mathbb F_p$ 上的矩形平均. 记 $\mathbb E_x,\mathbb E_y$ 分别为在 $A,B$ 上的平均，令
 $$
-e_p(t)=\exp(2\pi i t/p),\qquad
-S_a=\mathbb E_y\mathbb E_x e_p\bigl(aQ(x,y)\bigr).
+e_p(t):=\exp(2\pi i t/p),\qquad
+S_a:=\mathbb E_y\mathbb E_x e_p\bigl(aQ(x,y)\bigr).
 \notag
 $$</p>
 
@@ -181,9 +181,9 @@ $$
 
 <p>由 $\eqref{eq:lift}$，将 $S_a$ 中关于 $x$ 的平均取 $j$ 次幂，便会在相位中出现 $j$ 个点的和. 对 $u\in\mathbb F_p^2$，记
 $$
-r_{j,A}(u)=\#\left\{(x_1,\ldots,x_j)\in A^j:
+r_{j,A}(u):=\#\left\{(x_1,\ldots,x_j)\in A^j:
 \sum_{i=1}^j\phi(x_i)=u\right\},\qquad
-E_j(A)=\sum_u r_{j,A}(u)^2.
+E_j(A):=\sum_u r_{j,A}(u)^2.
 \notag
 $$
 加性能量 $E_j(A)$ 计数的是向量和相等的两组有序 $j$ 元组.</p>
@@ -195,7 +195,7 @@ $$
 \label{eq:moment}
 $$</p>
 
-<p><i>证明.</i> 令 $g(y)=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记 $F(u)=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y))$. 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
+<p><i>证明.</i> 令 $g(y):=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y\in B$，选取单位复数 $\lambda_y$ 使 $\lambda_y g(y)^j=|g(y)|^j$. 记 $F(u):=\mathbb E_y\lambda_y e_p(a u\cdot\phi(y))$. 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 归并，得
 $$
 |S_a|^j
 \le\mathbb E_y|g(y)|^j
@@ -217,7 +217,7 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p>由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故 $E_2(A)\le2K^2$. 对 $B$ 同理. 在引理2中取 $j=2$，得到
+<p>由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故 $E_2(A)\le2K^2$. 对 $B$ 同理. 在引理2中取 $j:=2$，得到
 $$
 |S_a|^4\le\frac{2p}{K^2}.
 \notag
@@ -236,8 +236,8 @@ $$
 
 <p>将每个有序对 $(u,v)\in A^2$ 映到平面上的点 $(u+v,uv)$，记所得点集为 $P$. 令
 $$
-(m,q)=(x_1+x_2,x_1x_2),\qquad
-(s,r)=(y_1+y_2,y_1y_2).
+(m,q):=(x_1+x_2,x_1x_2),\qquad
+(s,r):=(y_1+y_2,y_1y_2).
 \notag
 $$
 由于 $a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)$，方程 $\eqref{eq:triples}$ 等价于
@@ -252,7 +252,7 @@ r-q=(m-t)(s-m).
 $$
 也就是说，点 $(s,r)$ 落在过 $(m,q)$、斜率为 $m-t$ 的直线上. 记 $(m,q)$ 取遍 $P$ 时所得的直线集为 $\mathcal L_t$. 由斜率和截距可以依次恢复 $m,q$，故 $|\mathcal L_t|=|P|\le K^2$.</p>
 
-<p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为 $I=I(P,\mathcal L)=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}$. 对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
+<p>记点集 $P$ 与直线集 $\mathcal L$ 的关联数为 $I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}$. 对给定的 $t$，每次关联 $\eqref{eq:line}$ 确定 $(m,q),(s,r)$，各至多对应两个有序对. 此时 $x=s+t-m$ 唯一确定，但未必属于 $A$，故
 $$
 E_3(A)\le4\sum_{t\in A} I(P,\mathcal L_t).
 \label{eq:count}
@@ -270,7 +270,7 @@ $$</p>
 
 <h2>完成构造，后续</h2>
 
-<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理2中取 $j=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
+<p><i>证明.</i> 由于 $K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得 $E_3(A)\le CKp^{3/2-\beta}$. 对 $B$ 同理. 在引理2中取 $j:=3$，由 $K=\lfloor p^{1/2-\varepsilon}\rfloor\ge p^{1/2-\varepsilon}/2$，对每个 $a\ne0$ 都有
 $$
 |S_a|^9
 \le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
@@ -278,14 +278,14 @@ $$
 \le Cp^{-\beta+5\varepsilon}.
 \label{eq:characterestimate}
 $$
-因此任取 $0\lt\varepsilon\lt\beta/5$ 都有幂次衰减. 例如取 $\varepsilon=\beta/10$，由 $\eqref{eq:fourier}$、$\eqref{eq:characterestimate}$ 及矩形归约，对充分大的 $p$ 有
+因此任取 $0\lt\varepsilon\lt\beta/5$ 都有幂次衰减. 例如取 $\varepsilon:=\beta/10$，由 $\eqref{eq:fourier}$、$\eqref{eq:characterestimate}$ 及矩形归约，对充分大的 $p$ 有
 $$
 |\mathbb E f(X,Y)|
 \le\frac1p+C(\log p)p^{-\beta/18}
 \le p^{-\beta/36}.
 \notag
 $$
-取 $c=\beta/36$ 即得 $\eqref{eq:extractor}$.</p>
+取 $c:=\beta/36$ 即得 $\eqref{eq:extractor}$.</p>
 
 <p class="proof-box">$\Box$</p>
 
