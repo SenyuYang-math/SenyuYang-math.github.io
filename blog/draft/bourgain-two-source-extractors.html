@@ -61,24 +61,19 @@ $$
 \notag
 $$</p>
 
-<p>设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 记
+<p>设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 由最小熵的定义，
 $$
-p(x):=\mathbb P(X=x),\qquad q(y):=\mathbb P(Y=y).
+\mathbb P(X=x)\le2^{-k}=1/K,\qquad \mathbb P(Y=y)\le2^{-k}=1/K.
 \notag
 $$
-于是 $p(x),q(y)\le2^{-k}=1/K$. 固定 $Y$ 的分布，令 $g(x):=\mathbb E f(x,Y)$. 由独立性，
+固定 $Y$ 的分布. 由独立性，
 $$
-\mathbb E f(X,Y)=\sum_xp(x)g(x).
+\mathbb E f(X,Y)=\sum_x\mathbb P(X=x)\mathbb E f(x,Y).
 \notag
 $$
-将各 $g(x)$ 从大到小排列并应用上述估计，把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 再令
+将各行的平均值 $\mathbb E f(x,Y)$ 从大到小排列并应用上述估计，可知把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 现在固定这个 $A$，把 $X$ 视为 $A$ 上的均匀分布. 将各列的平均值 $\frac1K\sum_{x\in A}f(x,y)$ 从大到小排列，由 $\mathbb P(Y=y)\le1/K$ 和同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
 $$
-h(y):=\frac1K\sum_{x\in A}f(x,y).
-\notag
-$$
-将各 $h(y)$ 从大到小排列并应用同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
-$$
-\mathbb E f(X,Y)\le\frac1K\sum_{x\in A}g(x)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
+\mathbb E f(X,Y)\le\frac1K\sum_{x\in A}\mathbb E f(x,Y)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
 \notag
 $$
 对 $-f$ 重复上述论证即得 $-\mathbb E f(X,Y)\le2\eta$. 故 $|\mathbb E f(X,Y)|\le2\eta$，由 $\eqref{eq:definition}$ 可知 $f$ 是误差至多为 $\eta$ 的双源提取器.</p>
