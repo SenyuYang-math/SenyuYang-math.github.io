@@ -56,35 +56,36 @@ $$
 
 <p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $X,Y$ 的最小熵都是 $k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.</p>
 
-<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
+<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形. 首先有以下代数不等式：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
 \sum_{i=1}^N w_i b_i
 =b_K+\sum_{i=1}^N w_i(b_i-b_K)
 \le b_K+\frac1K\sum_{i=1}^K(b_i-b_K)
 =\frac1K\sum_{i=1}^K b_i.
 \notag
-$$</p>
-
-<p>设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 由最小熵的定义，
+$$
+设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$. 
+<!-- 由最小熵的定义，
 $$
 \mathbb P(X=x)\le2^{-k}=1/K,\qquad \mathbb P(Y=y)\le2^{-k}=1/K.
 \notag
 $$
-固定 $Y$ 的分布. 由独立性，
+固定 $Y$ 的分布.  -->
+由独立性，
 $$
 \mathbb E f(X,Y)=\sum_x\mathbb P(X=x)\mathbb E f(x,Y).
 \notag
 $$
-将各行的平均值 $\mathbb E f(x,Y)$ 从大到小排列并应用上述估计，可知把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 现在固定这个 $A$，把 $X$ 视为 $A$ 上的均匀分布. 将各列的平均值 $\frac1K\sum_{x\in A}f(x,y)$ 从大到小排列，由 $\mathbb P(Y=y)\le1/K$ 和同一估计，把 $Y$ 换成前 $K$ 列上的均匀分布后，$\mathbb E f(X,Y)$ 仍不会减小. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
+将各行的期望 $\mathbb E f(x,Y)$ 从大到小排列并应用之前的代数不等式，可知把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 现在固定这个 $A$，并不妨设 $X$ 在 $A$ 上均匀分布. 将各列的平均值 $\frac1K\sum_{x\in A}f(x,y)$ 从大到小排列，由同个代数不等式，同理不妨设 $Y$ 是前 $K$ 列上的均匀分布. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
 $$
 \mathbb E f(X,Y)\le\frac1K\sum_{x\in A}\mathbb E f(x,Y)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
 \notag
 $$
-对 $-f$ 重复上述论证即得 $-\mathbb E f(X,Y)\le2\eta$. 故 $|\mathbb E f(X,Y)|\le2\eta$，由 $\eqref{eq:definition}$ 可知 $f$ 是误差至多为 $\eta$ 的双源提取器.</p>
+对 $-f$ 重复上述论证即得下界.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 熵率要求从 $1/2$ 降到 $1/2-\varepsilon$ 就使需要检验的子矩阵阶数从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$. 这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
+<p>如果熵率要求从 $1/2$ 降到 $1/2-\varepsilon$ 就使需要检验的子矩阵阶数从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$. 这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
 
 <p>用概率方法可以把 $K$ 取得很小 [4, §2.4]. 让各项独立地以相同概率取 $1,-1$. 对固定的 $A,B$，由 Hoeffding 不等式，$\eqref{eq:rectangle}$ 不成立的概率至多为 $2\exp(-2\eta^2K^2)$. 这样的 $A,B$ 共有 $\binom{N}{K}^2$ 对，因此至少有一个子矩阵不满足要求的概率至多为
 $$
