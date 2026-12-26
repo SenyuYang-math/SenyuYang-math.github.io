@@ -41,9 +41,9 @@ $$
 
 <p>在2005 年，<a href="https://doi.org/10.1142/S1793042105000108" target="_blank">J. Bourgain</a> 借助加性组合的最新进展，首次显式、确定地构造了熵率要求严格低于 $\frac 12$ 的两源提取器；本期博客就将介绍这个魔法构造. 在进入正题前，先了解一些背景还是有益的.</p>
 
-<h2>随机构造</h2>
+<h2>小熵率的随机性构造</h2>
 
-<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$, 其中整数 $1\leq K\leq N$.</p>
+<p>我们从以下 formulation 出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$, 其中整数 $1\leq K\leq N$.</p>
 
 <p class="thm"><b>引理1.</b> 设 $f:\Omega\times\Omega\to\{1,-1\}$, $k=\log_2K$. 则 $f$ 是 $\eta$-误差的双源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
 $$
@@ -85,9 +85,9 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p>如果熵率要求从 $1/2$ 降到 $1/2-\varepsilon$ 就使需要检验的子矩阵阶数从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$. 这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
+<p>如果熵率要求从 $1/2$ 降到 $1/2-\varepsilon$ 就使需要检验的子矩阵阶数从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$. 这个 formulation 还与二部图的 Ramsey 问题直接关联：将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 那么当 $\eta$ 很小时，每个完全二部子图中两种颜色的边要各占近一半.</p>
 
-<p>用概率方法可以把 $K$ 取得很小 [4, §2.4]. 让各项独立地以相同概率取 $1,-1$. 对固定的 $A,B$，由 Hoeffding 不等式，$\eqref{eq:rectangle}$ 不成立的概率至多为 $2\exp(-2\eta^2K^2)$. 这样的 $A,B$ 共有 $\binom{N}{K}^2$ 对，因此至少有一个子矩阵不满足要求的概率至多为
+<p>用概率方法可以把 $K$ 取得很小. 让各项独立地以相同概率取 $1,-1$. 对固定的 $A,B$，由 Hoeffding 不等式，$\eqref{eq:rectangle}$ 不成立的概率至多为 $2\exp(-2\eta^2K^2)$. 这样的 $A,B$ 共有 $\binom{N}{K}^2$ 对，因此至少有一个子矩阵不满足要求的概率至多为
 $$
 2\binom{N}{K}^2\exp(-2\eta^2K^2)
 \le 2\exp(2K\log N-2\eta^2K^2).
@@ -95,11 +95,11 @@ $$
 $$
 当 $K\ge 2\eta^{-2}\log N$ 时，右端小于 $1$. 这里及下文 $\log$ 表示自然对数. 取 $N:=2^n$，$K:=\lceil2\eta^{-2}\log N\rceil$. 对固定的 $\eta$ 和充分大的 $n$，这就证明了当 $k=\log_2 n+O_\eta(1)$ 时双源提取器的存在性.</p>
 
-<p>随机选出的矩阵有 $2^{2n}$ 项. 我们要找的是显式构造，即给定 $x,y$，能用同一个确定性算法在 $\operatorname{poly}(n)$ 时间内算出 $f(x,y)$.</p>
+<p>当然，这个随机构造需要在 $2^{2n}$ 种符号矩阵中选取. 因此我们还需要找到 $f(x,y)$ 的显式构造，从而可以在 $\operatorname{poly}(n)$ 时间内输出结果.</p>
 
-<h2>内积构造中的临界熵率</h2>
+<h2>$\frac 12$ 熵率的确定性构造</h2>
 
-<p>在 $\mathbb F_2^n$ 上，经典的构造是
+<p>临界熵率 $\frac 12$ 来自以下的经典例子：在 $\mathbb F_2^n$ 上，令
 $$
 f(x,y):=(-1)^{x\cdot y},
 \notag
@@ -136,7 +136,7 @@ $$
 
 <p>即使换一个符号矩阵 $M$，只用它的 $\ell^2$ 算子范数也有同样的限制. 每一列的长度都是 $\sqrt N$，所以 $\|M\|_{2\to2}\ge\sqrt N$. 对两个 $K$ 元集上的均匀分布，用 $\eqref{eq:hadamard}$ 中的范数估计得到的上界是 $\|M\|_{2\to2}/K$. 当 $K\le\sqrt N$ 时，这个上界至少为 $1$. 所以 $1/2$ 既是内积构造本身的限制，也是这种范数估计的限制. 前面的概率论证表明，提取器的存在性允许更低的熵率.</p>
 
-<h2>Bourgain 的构造</h2>
+<h2>Bourgain 的确定性构造</h2>
 
 <p>我们来看 Bourgain [1, §3] 在素数域 $\mathbb F_p$ 上的构造. 以下 $p$ 为充分大的奇素数，熵率相对于 $\log_2p$ 计算. 用 $0,\ldots,p-1$ 代表域中的元素，令
 $$
@@ -391,9 +391,9 @@ $$
 window.MathJax.tex.tags = 'all';
 // 草稿使用本页标题，数学配置仍由站点脚本加载.
 window.infoinput = function () {
-  document.getElementById('blogtitle').textContent = "Bourgain的魔法：two-source extractors";
+  document.getElementById('blogtitle').textContent = "Bourgain的魔法：随机提取器的构造";
   document.getElementById('blogdate').textContent = '草稿';
-  document.getElementById('pagetitle').textContent = "Bourgain的魔法：two-source extractors";
+  document.getElementById('pagetitle').textContent = "Bourgain的魔法：随机提取器的构造";
 };
 </script>
 </body>
