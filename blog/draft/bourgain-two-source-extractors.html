@@ -25,14 +25,16 @@ $$
 
 <p><b>注.</b> 对于单个信号源，即使其熵率 $\geq 1-\frac 1n$ 也不一定能构造提取器. 例子如下：对于任意给定的函数 $g:\{0,1\}^n\to\{1,-1\}$，取值的符号将 $\{0,1\}^n$ 划分为两类二进制串，不妨设 $|g^{-1}(1)|\geq 2^{n-1}$. 那么如果信号源 $X$ 依均匀分布取值于其中的 $2^{n-1}$ 个二进制串，则 $g(X)$ 恒为常数.</p>
 
+<p>从现在起，给定参数 $0\le k\le\log_2N$.</p>
+
 <p class="thm">
-<b>定义.</b> 给定 $0\le k\le\log_2N$ 和 $0\lt\eta\lt1/2$. 如果二元函数 $f:\Omega\times\Omega\to\{1,-1\}$ 对任意两个相互独立、最小熵都至少为 $k$ 的随机变量 $X,Y$，都有
+<b>定义.</b> 设 $0\lt\eta\lt1/2$. 如果二元函数 $f:\Omega\times\Omega\to\{1,-1\}$ 对任意两个相互独立、最小熵都至少为 $k$ 的随机变量 $X,Y$，都有
 $$
 \left|\mathbb P(f(X,Y)=1)-\frac12\right|
 =\frac12|\mathbb E f(X,Y)|\le\eta,
 \label{eq:definition}
 $$
-则称 $f$ 为误差至多为 $\eta$ 的 <i>两源提取器</i> (<i>two-source extractor</i>).
+则称 $f$ 为 $\eta$-误差的 <i>两源提取器</i> (<i>two-source extractor</i>).
 </p>
 
 <!-- <p>固定输入长度和误差，$k$ 越小，同一个函数能处理的源就越多. 例如，开头的两个源若各有 $n/10$ 个独立的公平比特，随着 $n$ 增大，可用的随机比特越来越多，熵率却始终只有 $1/10$. 要仅凭最小熵和独立性来保证提取成功，就得把熵率要求降到 $1/10$ 或更低.</p> -->
@@ -41,18 +43,20 @@ $$
 
 <h2>随机构造</h2>
 
-<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵.</p>
+<p>为什么熵率 $\frac 12$ 是特殊的？我们从一个例子出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$, 其中整数 $1\leq K\leq N$.</p>
 
-<p class="thm"><b>引理1</b> (矩形判据)<b>.</b> 设 $\Omega$ 为 $N$ 元集，$f:\Omega\times\Omega\to\{1,-1\}$. 取整数 $1\le K\le N$，令 $k:=\log_2K$. 则 $f$ 是误差至多为 $\eta$ 的双源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
+<p class="thm"><b>引理1.</b> 设 $f:\Omega\times\Omega\to\{1,-1\}$, $k=\log_2K$. 则 $f$ 是 $\eta$-误差的双源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B} f(x,y)\right|\le 2\eta.
 \label{eq:rectangle}
 $$
-也就是说，任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例都属于区间 $[1/2-\eta,1/2+\eta]$.</p>
+</p>
 
-<p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $H_\infty(X)=H_\infty(Y)=\log_2K=k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.</p>
+<p>$\eqref{eq:rectangle}$ 换言之，就是任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例 $\in[1/2-\eta,1/2+\eta]$.</p>
 
-<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形 [4, §2.3]. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
+<p><i>证明.</i> 先证必要性. 设 $f$ 是双源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $X,Y$ 的最小熵都是 $k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.</p>
+
+<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形. 用到如下估计：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
 \sum_{i=1}^N w_i b_i
 =b_K+\sum_{i=1}^N w_i(b_i-b_K)
@@ -80,9 +84,7 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 把熵率要求从 $1/2$ 降到 $1/2-\varepsilon$，要检验的子矩阵边长就从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$ (略去取整). 取 $N:=2^n$，两者相差 $2^{\varepsilon n}$ 倍.</p>
-
-<p>这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
+<p>若要求的熵率为 $\rho$，则 $K=N^\rho$. 熵率要求从 $1/2$ 降到 $1/2-\varepsilon$ 就使需要检验的子矩阵阶数从 $\sqrt N$ 缩小到 $N^{1/2-\varepsilon}$. 这与二部 Ramsey 问题直接相关. 将行和列分别视为完全二部图两侧的顶点，用 $f(x,y)$ 给边 $(x,y)$ 染色. 只要 $\eta\lt1/2$，$\eqref{eq:rectangle}$ 就排除了两边各有 $K$ 个顶点的单色完全二部图. 当 $\eta$ 很小时，每个这样的子图中两种颜色的边还要各占近一半.</p>
 
 <p>用概率方法可以把 $K$ 取得很小 [4, §2.4]. 让各项独立地以相同概率取 $1,-1$. 对固定的 $A,B$，由 Hoeffding 不等式，$\eqref{eq:rectangle}$ 不成立的概率至多为 $2\exp(-2\eta^2K^2)$. 这样的 $A,B$ 共有 $\binom{N}{K}^2$ 对，因此至少有一个子矩阵不满足要求的概率至多为
 $$
