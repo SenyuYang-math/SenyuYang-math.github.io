@@ -108,7 +108,7 @@ $$
 \le 2\exp\big(2K\log N-2\eta^2K^2\big),
 \notag
 $$
-为使上界小于 $1$，取 $K:=\left\lceil 2\eta^{-2}\log N\right\rceil$. 当 $n$ 充分大时上述概率至多为 $2\exp(-2K\log N)\lt1$. 因此存在一个 $f$，使得任意两个 $K$ 元集 $A,B$ 都满足 $\eqref{eq:rectangle}$. 由引理 1 即得结论，此时 $k:=\log_2 K\asymp \log_2 n$.</p>
+为使上界小于 $1$，取 $K:=\left\lceil 2\eta^{-2}\log N\right\rceil$. 当 $n$ 充分大时上述概率至多为 $2\exp(-2K\log N)\lt1$. 因此存在一个 $f$，使得任意两个 $K$ 元集 $A,B$ 都满足 $\eqref{eq:rectangle}$. 由引理 1 即得结论，此时 $k\asymp \log_2 n$.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -121,7 +121,7 @@ $$
 f(x,y):=(-1)^{x\cdot y},
 \notag
 $$
-其中内积在 $\mathbb F_2$ 中计算. 计算 $f(x,y)$ 只需 $O(n)$ 次比特运算. 我们用引理1来看看它对熵率有什么要求.</p>
+其中内积在 $\mathbb F_2$ 中计算. 计算 $f(x,y)$ 只需 $O(n)$ 时间. 我们用引理1来看看它对熵率有什么要求.</p>
 
 <p>记 $N:=2^n$，$H:=(f(x,y))_{x,y}$ 为 Hadamard 矩阵. 由字符正交性，
 $$
