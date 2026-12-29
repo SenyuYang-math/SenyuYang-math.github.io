@@ -43,7 +43,7 @@ $$
 
 <h2>小熵率的随机性构造</h2>
 
-<p>我们从以下 formulation 出发：把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$，其中 $K$ 是 $1$ 到 $N$ 之间的整数.</p>
+<p>我们从以下 formulation 出发：令 $\Omega:=\{0,1\}^n$, 把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$，其中 $K$ 是 $1$ 到 $N=2^n$ 之间的整数.</p>
 
 <p class="thm"><b>引理1.</b> 设 $f:\Omega\times\Omega\to\{1,-1\}$，$k=\log_2K$. 则 $f$ 是 $\eta$-误差的两源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
 $$
@@ -123,19 +123,17 @@ f(x,y):=(-1)^{x\cdot y},
 $$
 其中内积在 $\mathbb F_2$ 中计算. 计算 $f(x,y)$ 只需 $O(n)$ 时间. 我们用引理1来看看它对熵率有什么要求.</p>
 
-<p>记 $N:=2^n$，$H:=(f(x,y))_{x,y}$ 为 Hadamard 矩阵. 由字符正交性，
+<p>容易发现 $H:=(f(x,y))_{x,y}$ 为 $N$ 阶 Hadamard 矩阵（元素仅由 $\pm 1$ 组成，$HH^T=NI$），于是
 $$
-\sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}},
-\qquad HH^{\mathsf T}=NI.
+\sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}}.
 \notag
 $$
 于是对任意两个 $K$ 元集 $A,B\subseteq\mathbb F_2^n$，由 Cauchy–Schwarz 不等式，
 $$
 \begin{aligned}
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B}(-1)^{x\cdot y}\right|
-&amp;=\frac{|\mathbf 1_A^{\mathsf T}H\mathbf 1_B|}{K^2}\\
-&amp;\le\frac{\|H^{\mathsf T}\mathbf 1_A\|_2\|\mathbf 1_B\|_2}{K^2}
-=\frac{\sqrt N}{K}.
+=\frac{|\mathbf 1_A^{\mathsf T}H\mathbf 1_B|}{K^2}
+\le\frac{\sqrt N}{K}.
 \end{aligned}
 \label{eq:hadamard}
 $$
@@ -170,9 +168,7 @@ h(t):=\operatorname{sign}\sin\frac{2\pi t}{p}
 \end{cases}
 \notag
 $$
-其中约定 $\operatorname{sign}0:=1$.</p>
-
-<p>可惜 $h(xy)$ 也有很大的常值子矩阵. 取
+其中约定 $\operatorname{sign}0:=1$. 可惜 $h(xy)$ 也有很大的常值子矩阵. 取
 $$
 A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
 \notag
