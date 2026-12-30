@@ -159,7 +159,7 @@ $$
 
 <h2>Bourgain 的确定性构造</h2>
 
-<p>现在开始叙述 Bourgain 的构造. 从现在起，令 $N=p$ 为充分大的奇素数. 在 $\mathbb F_p$ 上，可以用以下式子来模仿上个确定性例子的符号：
+<p>现在开始叙述 Bourgain 的构造. 从现在起，令 $N=p$ 为充分大的奇素数，$C>0$ 为可逐行改变的绝对常数. 在有限域 $\mathbb F_p$ 上，我们可以用以下式子模仿上个确定性例子的符号：
 $$
 h(t):=\operatorname{sign}\sin\frac{2\pi t}{p}
 =\begin{cases}
@@ -173,7 +173,7 @@ $$
 A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
 \notag
 $$
-则对任意 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. 但 $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 然而，Bourgain 的方案是添加了一个平方项.</p>
+则对任意 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. 但 $A,B$ 上的均匀分布熵率都趋于 $1/2$. Bourgain 的方案是添加了一个平方项.</p>
 
 <p class="thm"><b>定理3</b> (Bourgain)<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 以及正整数 $p_0$，s.t. 对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
@@ -203,22 +203,20 @@ $$
 x_1+x_2=s,\qquad x_1x_2=\frac{s^2-t}{2}.
 \label{eq:pair}
 $$
-这就确定了以 $x_1,x_2$ 为根的二次方程. 相比之下，在一个线性子空间上加法方程 $x_1+x_2=v$ 都有非常多的解.</p>
+这就确定了以 $x_1,x_2$ 为根的二次方程. 相比之下，线性子空间上的加法方程 $x_1+x_2=v$ 有非常多的解.</p>
 
-<p>估计内积时怎么会用到两点的和呢？取
+<p>下面展示两点之和的结构如何出现在内积的计算中. 取
 $$
 K:=\lfloor p^{1/2-\varepsilon}\rfloor,\qquad 0\lt\varepsilon\lt1/2,
 \notag
 $$
-其中 $\varepsilon$ 待定. 由引理1，证明定理3只须估计 $f$ 在 $A\times B$ 上的平均，其中 $A,B\subseteq\mathbb F_p$ 为任意两个 $K$ 元集. 下文 $\mathbb E_x,\mathbb E_y$ 分别表示在 $A,B$ 上取平均.</p>
-
-<p>记 $e_p(t):=\exp(2\pi i t/p)$，作 Fourier 展开
+其中 $\varepsilon$ 待定. 由引理1，证明定理3只须估计 $f$ 在 $A\times B$ 上的平均，其中 $A,B\subseteq\mathbb F_p$ 为任意两个 $K$ 元集. 下文 $\mathbb E_x,\mathbb E_y$ 分别表示在 $A,B$ 上取平均. 我们考虑 $\mathbb F_p$ 上的Fourier变换：记 $e_p(t):=\exp(2\pi i t/p)$，作 Fourier 展开
 $$
 h(t)=\sum_{a\in\mathbb F_p}\widehat h(a)e_p(at),\qquad
 \widehat h(a):=\frac1p\sum_{t\in\mathbb F_p}h(t)e_p(-at).
 \notag
 $$
-由于 $h$ 取 $1$ 比取 $-1$ 多一次，$\widehat h(0)=1/p$. 对 $a\ne0$，取整数代表使 $0\lt|a|\le(p-1)/2$. 由几何级数求和公式，
+由于 $h$ 取 $1$ 比取 $-1$ 多一次，$\widehat h(0)=1/p$. 对 $a\ne0$，取整数代表使 $0\lt|a|\le(p-1)/2$. 于是
 $$
 |\widehat h(a)|
 =\frac2p\left|\sum_{t=0}^{(p-1)/2}e_p(-at)\right|
@@ -231,7 +229,7 @@ $$
 \le\frac1p+C\log p\max_{a\ne0}|S_a|.
 \label{eq:fourier}
 $$
-这里及下文 $C$ 表示可随处改变的绝对常数. 以下只须证明对某个 $\delta&gt;0$，$\max_{a\ne0}|S_a|\le Cp^{-\delta}$.</p>
+因此，只须证明对某个 $\delta&gt;0$ 我们有 $\max_{a\ne0}|S_a|\le Cp^{-\delta}$.</p>
 
 <p>现在固定 $y$，将关于 $x$ 的平均平方. 由 $\eqref{eq:lift}$，
 $$
@@ -240,14 +238,14 @@ $$
 e_p\big(a(\phi(x_1)+\phi(x_2))\cdot\phi(y)\big).
 \notag
 $$
-一般地，展开 $j$ 次幂后，按 $j$ 个点的和合并同类项. 对 $u\in\mathbb F_p^2$，记
+抛物线上的两点和自然地出现了. 一般地，展开 $j\geq 2$ 次幂后，对 $u\in\mathbb F_p^2$，记
 $$
 r_{j,A}(u):=\#\left\{(x_1,\ldots,x_j)\in A^j:
 \sum_{i=1}^j\phi(x_i)=u\right\},\qquad
 E_j(A):=\sum_u r_{j,A}(u)^2.
 \notag
 $$
-加性能量 $E_j(A)$ 计数的是向量和相等的两组有序 $j$ 元组. 对 $B$ 作同样的定义.</p>
+其中，$E_j(A)$ 称为 <i>加性能量</i>. 对 $B$ 作同样的定义.</p>
 
 <p class="thm"><b>引理4</b> (指数和与加性能量)<b>.</b> 设 $A,B\subseteq\mathbb F_p$，$|A|=|B|=K\ge1$. 对任意 $a\in\mathbb F_p^\times$ 和正整数 $j$，有
 $$
