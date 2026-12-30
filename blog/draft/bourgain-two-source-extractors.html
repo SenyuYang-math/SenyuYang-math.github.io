@@ -210,7 +210,7 @@ $$
 K:=\lfloor p^{1/2-\varepsilon}\rfloor,\qquad 0\lt\varepsilon\lt1/2,
 \notag
 $$
-其中 $\varepsilon$ 待定. 由引理1，证明定理3只须估计 $f$ 在 $A\times B$ 上的平均，其中 $A,B\subseteq\mathbb F_p$ 为任意两个 $K$ 元集. 下文 $\mathbb E_x,\mathbb E_y$ 分别表示在 $A,B$ 上取平均. 我们考虑 $\mathbb F_p$ 上的Fourier变换：记 $e_p(t):=\exp(2\pi i t/p)$，作 Fourier 展开
+其中 $\varepsilon$ 待定. 由引理1，证明定理3只须估计 $f$ 在 $A\times B$ 上的平均，其中 $A,B\subseteq\mathbb F_p$ 为任意两个 $K$ 元集. 下文 $\mathbb E_x,\mathbb E_y$ 分别表示在 $A,B$ 上取平均. 我们考虑 $\mathbb F_p$ 上的 Fourier 变换：记 $e_p(t):=\exp(2\pi i t/p)$，作 Fourier 展开
 $$
 h(t)=\sum_{a\in\mathbb F_p}\widehat h(a)e_p(at),\qquad
 \widehat h(a):=\frac1p\sum_{t\in\mathbb F_p}h(t)e_p(-at).
@@ -223,13 +223,15 @@ $$
 \le\frac{2}{p|\sin(\pi a/p)|}\le\frac1{|a|}.
 \notag
 $$
-于是令 $S_a:=\mathbb E_y\mathbb E_x e_p(aQ(x,y))$，将 Fourier 展开代入 $\eqref{eq:function}$，就有
+于是令指数和 $S_a:=\mathbb E_y\mathbb E_x e_p(aQ(x,y))$，将 Fourier 展开代入 $\eqref{eq:function}$，就有
 $$
 \left|\mathbb E_y\mathbb E_x f(x,y)\right|
 \le\frac1p+C\log p\max_{a\ne0}|S_a|.
 \label{eq:fourier}
 $$
 因此，只须证明对某个 $\delta&gt;0$ 我们有 $\max_{a\ne0}|S_a|\le Cp^{-\delta}$.</p>
+  
+<p><b>注.</b> 熟悉加性组合的读者应该看出来，$\max_{a\ne0}|S_a|$ 就是 $Q(X,Y)$ 的 <i>linear bias</i>, 与伪随机性（pseudo-randomness）有密切的联系：linear bias 越小，在线性层面上分布越均匀（换言之，随机性越强）. 那么直观上将 $Q(X,Y)$ 带入符号函数 $h$ 后求和就可以获得额外的振荡相消.</p>
 
 <p>现在固定 $y$，将关于 $x$ 的平均平方. 由 $\eqref{eq:lift}$，
 $$
@@ -385,7 +387,7 @@ $$
 
 <p><b>注.</b> Bourgain 的原证明是取 $K\asymp\sqrt p$，然后用关联数估计四重和.</p>
 
-<p>我们再介绍两个后续进展.</p>
+<p>我们最后介绍两个后续进展.</p>
 <ol>
 <li>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</li>
 <li>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</li>
