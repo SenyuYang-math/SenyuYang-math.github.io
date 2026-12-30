@@ -39,9 +39,9 @@ $$
 
 <!-- <p>固定输入长度和误差，$k$ 越小，同一个函数能处理的源就越多. 例如，开头的两个源若各有 $n/10$ 个独立的公平比特，随着 $n$ 增大，可用的随机比特越来越多，熵率却始终只有 $1/10$. 要仅凭最小熵和独立性来保证提取成功，就得把熵率要求降到 $1/10$ 或更低.</p> -->
 
-<p>2005 年，<a href="https://doi.org/10.1142/S1793042105000108" target="_blank">J. Bourgain</a> 借助当时加性组合的最新进展，首次显式、确定地构造了熵率要求严格低于 $\frac 12$ 的两源提取器；本期博客就将介绍这个魔法构造. 在进入正题前，先了解一些背景还是有益的.</p>
+<p>2005 年，<a href="https://doi.org/10.1142/S1793042105000108" target="_blank">J. Bourgain</a> 借助当时加性组合的最新进展，首次显式、确定地构造了熵率要求严格低于 $\frac 12$ 的两源提取器；本期博客就将介绍这个魔法构造. 在进入正题前，先了解一些背景是有益的.</p>
 
-<h2>背景</h2>
+<h2>预备</h2>
 
 <p>我们从以下 formulation 出发：令 $\Omega:=\{0,1\}^n$, 把 $f$ 写成一个 $N\times N$ 的符号矩阵，并令 $k=\log_2 K$，其中 $K$ 是 $1$ 到 $N=2^n$ 之间的整数.</p>
 
@@ -334,7 +334,9 @@ $$
 I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
 \notag
 $$
-固定 $t$，每次关联确定了 $(m,q)$ 和 $(s,r)$，因而 $(x_1,x_2)$ 和 $(y_1,y_2)$ 各至多有两种取法. 此时 $x=s+t-m$ 也唯一确定（未必属于 $A$）. 对 $t$ 求和，得到
+固定 $t$，每次关联确定了 $(m,q)$ 和 $(s,r)$，因而 $(x_1,x_2)$ 和 $(y_1,y_2)$ 各至多有两种取法. 此时 $x=s+t-m$ 也唯一确定（未必属于 $A$）. 对 $t$ 求和，得到</p>
+
+<p class="thm"><b>引理5.</b> 对于 $A \subseteq \mathbb F_p$, 我们有
 $$
 E_3(A)\le4\sum_{t\in A}I(P,\mathcal L_t).
 \label{eq:count}
@@ -342,7 +344,7 @@ $$</p>
 
 <p>先看 $K=\lfloor\sqrt p\rfloor$ 的情形. 前面的估计是 $E_3(A)\le 2K^4\le 2p^2$. 由于 $\eqref{eq:count}$ 中有 $K$ 项，要把指数 $2$ 降低一点，我们就需要下面的有限域 Szemerédi-Trotter 定理（这里略去其复杂的证明）.</p>
 
-<p class="thm"><b>定理5</b> (<a href="https://arxiv.org/abs/math/0301343" target="_blank">Bourgain–Katz–Tao</a>)<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 以及 $C&gt;0$，s.t. 对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
+<p class="thm"><b>定理6</b> (<a href="https://arxiv.org/abs/math/0301343" target="_blank">Bourgain–Katz–Tao</a>)<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 以及 $C&gt;0$，s.t. 对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
 |P|,|\mathcal L|\le p
 \quad\Longrightarrow\quad
@@ -381,11 +383,13 @@ $$
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>注.</b> Bourgain 在原文的命题3.5、3.6中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 这里在引理4的证明中引入 $\lambda_y$，使得奇数次幂也可以用同样的方法处理，因而能直接用 $\eqref{eq:line}$ 计数三重和相等的解. 关于算子范数的讨论和 $h(xy)$ 的区间反例是本文补充的说明.</p>
+<p><b>注.</b> Bourgain 的原证明是取 $K\asymp\sqrt p$，然后用关联数估计四重和.</p>
 
-<p>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</p>
-
-<p>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</p>
+<p>我们再介绍两个后续进展.</p>
+<ol>
+<li>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</li>
+<li>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</li>
+</ol>
 
 <!-- <h2>参考文献</h2>
 
