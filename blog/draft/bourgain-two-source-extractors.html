@@ -254,7 +254,7 @@ $$
 \label{eq:moment}
 $$</p>
 
-<p><i>证明.</i> 记 $g(y):=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y$ 取模为 $1$ 的复数 $\lambda_y$，使得 $|g(y)|^j=\lambda_y g(y)^j$. 先用 Jensen 不等式，再展开 $g(y)^j$ 并按向量和 $u$ 合并，得
+<p><i>证明.</i> 记 $g(y):=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y$ 取模为 $1$ 的复数 $\lambda_y$，使得 $|g(y)|^j=\lambda_y g(y)^j$. 先用 Jensen 不等式，再展开 $g(y)^j$ 得到
 $$
 \begin{aligned}
 |S_a|^j
@@ -264,7 +264,7 @@ $$
 \end{aligned}
 \notag
 $$
-注意到 $r_{j,A}(u)/K^j$ 是一组和为 $1$ 的非负权重. 再用一次 Jensen 不等式，接着用 Cauchy–Schwarz 不等式，得到
+注意到 $r_{j,A}(u)/K^j$ 是一组和为 $1$ 的非负权重. 再用一次 Jensen 不等式和 Cauchy–Schwarz 不等式，
 $$
 \begin{aligned}
 |S_a|^{j^2}
@@ -291,14 +291,14 @@ $$
 
 <h3>三重和的关联几何</h3>
 
-<p>先取 $j:=2$. 由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$，故
+<p>对于两重和情形 $j=2$，由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$. 所以
 $$
 K^2=\sum_u r_{2,A}(u)\le E_2(A)\le 2\sum_u r_{2,A}(u)=2K^2.
 \notag
 $$
-对 $B$ 同理. 因此 $\eqref{eq:moment}$ 的右端介于 $p/K^2$ 和 $2p/K^2$ 之间，当 $K\le\sqrt p$ 时得不到非平凡的估计.</p>
+对 $B$ 同理. 因此 $\eqref{eq:moment}$ 的 RHS $\in [p/K^2, 2p/K^2]$，当 $K\le\sqrt p$ 时得不到非平凡的估计.</p>
 
-<p>再取 $j:=3$. 这时 $E_3(A)$ 是方程
+<p>再考虑三重和情形 $j=3$. 这时 $E_3(A)$ 是方程
 $$
 \phi(x_1)+\phi(x_2)+\phi(x)
 =\phi(y_1)+\phi(y_2)+\phi(t)
