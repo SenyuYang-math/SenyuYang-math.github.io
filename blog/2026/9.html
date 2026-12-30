@@ -19,7 +19,6 @@ $$
 H_\infty(X):=-\log_2\max_{x\in\Omega}\mathbb P(X=x),
 \qquad
 \rho(X):=\frac{H_\infty(X)}{\log_2 N}.
-\notag
 $$
 例如，若 $X$ 只在 $A\subseteq\Omega$ 中取值，则 $\max_x\mathbb P(X=x)\ge 1/|A|$. 当且仅当 $X$ 在 $A$ 上均匀分布时，最小熵取得最大值 $\log_2|A|$.</p>
 
@@ -32,7 +31,7 @@ $$
 $$
 \left|\mathbb P(f(X,Y)=1)-\frac12\right|
 =\frac12|\mathbb E f(X,Y)|\le\eta,
-\label{eq:definition}
+\tag{1}
 $$
 则称 $f$ 为 $\eta$-误差的 <i>两源提取器</i> (<i>two-source extractor</i>).
 </p>
@@ -48,21 +47,20 @@ $$
 <p class="thm"><b>引理1.</b> 设 $f:\Omega\times\Omega\to\{1,-1\}$，$k=\log_2K$. 则 $f$ 是 $\eta$-误差的两源提取器，当且仅当对任意 $K$ 元集 $A,B\subseteq\Omega$，都有
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B} f(x,y)\right|\le 2\eta.
-\label{eq:rectangle}
+\tag{2}
 $$
 </p>
 
-<p>$\eqref{eq:rectangle}$ 换言之，就是任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例 $\in[1/2-\eta,1/2+\eta]$.</p>
+<p>$(2)$ 换言之，就是任取 $K$ 行、$K$ 列，所得子矩阵中 $1$ 所占的比例 $\in[1/2-\eta,1/2+\eta]$.</p>
 
-<p><i>证明.</i> 先证必要性. 设 $f$ 是两源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $X,Y$ 的最小熵都是 $k$，由 $\eqref{eq:definition}$ 即得 $\eqref{eq:rectangle}$.</p>
+<p><i>证明.</i> 先证必要性. 设 $f$ 是两源提取器，任取 $K$ 元集 $A,B\subseteq\Omega$. 令 $X,Y$ 分别在 $A,B$ 上独立均匀取值，则 $X,Y$ 的最小熵都是 $k$，由 $(1)$ 即得 $(2)$.</p>
 
-<p>再证充分性. 设 $\eqref{eq:rectangle}$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形. 首先有以下代数不等式：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
+<p>再证充分性. 设 $(2)$ 对任意 $K$ 元集 $A,B$ 成立. 下面把一般的源归约到这种情形. 首先有以下代数不等式：若 $b_1\ge\cdots\ge b_N$，$0\le w_i\le1/K$，$\sum_iw_i=1$，则
 $$
 \sum_{i=1}^N w_i b_i
 =b_K+\sum_{i=1}^N w_i(b_i-b_K)
 \le b_K+\frac1K\sum_{i=1}^K(b_i-b_K)
 =\frac1K\sum_{i=1}^K b_i.
-\notag
 $$
 设 $X,Y$ 相互独立，且 $H_\infty(X),H_\infty(Y)\ge k$.
 <!-- 由最小熵的定义，
@@ -74,18 +72,16 @@ $$
 由独立性，
 $$
 \mathbb E f(X,Y)=\sum_x\mathbb P(X=x)\mathbb E f(x,Y).
-\notag
 $$
 将各行的期望 $\mathbb E f(x,Y)$ 从大到小排列并应用之前的代数不等式，可知把 $X$ 换成前 $K$ 行上的均匀分布后，$\mathbb E f(X,Y)$ 不会减小. 记这 $K$ 行对应的 $x$ 组成的集合为 $A$. 现在固定这个 $A$，并不妨设 $X$ 在 $A$ 上均匀分布. 将各列的平均值 $\frac1K\sum_{x\in A}f(x,y)$ 从大到小排列，由同一个代数不等式，也可以把 $Y$ 换成前 $K$ 列上的均匀分布. 记这 $K$ 列对应的 $y$ 组成的集合为 $B$. 因此
 $$
 \mathbb E f(X,Y)\le\frac1K\sum_{x\in A}\mathbb E f(x,Y)\le\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\le2\eta.
-\notag
 $$
 对 $-f$ 重复上述论证即得下界.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p><b>注.</b> 这个 formulation 还与二部图的 Ramsey 问题直接相关. 用 $f(x,y)$ 给完全二部图的边 $(x,y)$ 染色，$\eqref{eq:rectangle}$ 就要求每个两边各有 $K$ 个顶点的完全二部子图中，每种颜色的边所占的比例与 $1/2$ 相差至多 $\eta$.</p>
+<p><b>注.</b> 这个 formulation 还与二部图的 Ramsey 问题直接相关. 用 $f(x,y)$ 给完全二部图的边 $(x,y)$ 染色，$(2)$ 就要求每个两边各有 $K$ 个顶点的完全二部子图中，每种颜色的边所占的比例与 $1/2$ 相差至多 $\eta$.</p>
 
 <h3>小熵率的随机性构造</h3>
 
@@ -94,7 +90,6 @@ $$
 <p class="thm"><b>引理2.</b> 固定 $0\lt\eta\lt1/2$. 对充分大的 $n$，存在 $k\asymp\log_2 n$ 和二元函数
 $$
 f:\{0,1\}^n\times\{0,1\}^n\to\{1,-1\},
-\notag
 $$
 使得 $f$ 是最小熵要求为 $k$ 的 $\eta$-误差的两源提取器.</p>
 
@@ -102,15 +97,13 @@ $$
 $$
 \mathbb P\left(\left|\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\right|&gt;2\eta\right)
 \le 2\exp(-2\eta^2K^2).
-\notag
 $$
-全体子矩阵共 $\binom{N}{K}^2$ 个，故至少有一个 $K$ 阶子矩阵不满足 $\eqref{eq:rectangle}$ 的概率至多为
+全体子矩阵共 $\binom{N}{K}^2$ 个，故至少有一个 $K$ 阶子矩阵不满足 $(2)$ 的概率至多为
 $$
 2\binom{N}{K}^2\exp(-2\eta^2K^2)
 \le 2\exp\big(2K\log N-2\eta^2K^2\big),
-\notag
 $$
-为使上界小于 $1$，取 $K:=\left\lceil 2\eta^{-2}\log N\right\rceil$. 当 $n$ 充分大时上述概率至多为 $2\exp(-2K\log N)\lt1$. 因此存在一个 $f$，使得任意两个 $K$ 元集 $A,B$ 都满足 $\eqref{eq:rectangle}$. 由引理 1 即得结论，此时 $k\asymp \log_2 n$.</p>
+为使上界小于 $1$，取 $K:=\left\lceil 2\eta^{-2}\log N\right\rceil$. 当 $n$ 充分大时上述概率至多为 $2\exp(-2K\log N)\lt1$. 因此存在一个 $f$，使得任意两个 $K$ 元集 $A,B$ 都满足 $(2)$. 由引理 1 即得结论，此时 $k\asymp \log_2 n$.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -121,14 +114,12 @@ $$
 <p>临界熵率 $\frac 12$ 来自以下的<a href="https://www.wisdom.weizmann.ac.il/~oded/X/sources.pdf" target="_blank">经典例子</a>. 把 $n$ 位二进制串看成 $\mathbb F_2^n$ 中的向量，令
 $$
 f(x,y):=(-1)^{x\cdot y},
-\notag
 $$
 其中内积定义在 $\mathbb F_2$ 上. 计算 $f(x,y)$ 只需 $O(n)$ 时间，我们用引理1来看看它对熵率有什么要求.</p>
 
 <p>容易发现 $H:=(f(x,y))_{x,y}$ 为 $N$ 阶 Hadamard 矩阵（元素仅由 $\pm 1$ 组成，$HH^T=NI$），于是
 $$
 \sum_y(-1)^{(x-x')\cdot y}=N\mathbf 1_{\{x=x'\}}.
-\notag
 $$
 于是对任意两个 $K$ 元集 $A,B\subseteq\mathbb F_2^n$，由 Cauchy–Schwarz 不等式，
 $$
@@ -137,7 +128,7 @@ $$
 =\frac{|\mathbf 1_A^{\mathsf T}H\mathbf 1_B|}{K^2}
 \le\frac{\sqrt N}{K}.
 \end{aligned}
-\label{eq:hadamard}
+\tag{3}
 $$
 特别地，熵率比 $1/2$ 大一个固定的正常数时，误差随 $n$ 指数衰减.
 <!-- 两个源的最小熵也可以不同. 设 $X,Y$ 相互独立，分布分别为 $\mu,\nu$，最小熵分别为 $k_1,k_2$. 由 $\|\mu\|_2^2\le\|\mu\|_\infty=2^{-k_1}$ 和 $\|\nu\|_2^2\le 2^{-k_2}$，同理可得
@@ -147,15 +138,14 @@ $$
 \le 2^{(n-k_1-k_2)/2}.
 \notag
 $$</p> -->
-如果两个源的熵率都恰好是 $1/2$, 这时 $K=\sqrt N$，$\eqref{eq:hadamard}$ 的右端等于 $1$. 取偶数 $n$，令
+如果两个源的熵率都恰好是 $1/2$, 这时 $K=\sqrt N$，$(3)$ 的右端等于 $1$. 取偶数 $n$，令
 $$
 A:=\mathbb F_2^{n/2}\times\{0\},\qquad
 B:=\{0\}\times\mathbb F_2^{n/2}.
-\notag
 $$
 则 $A\times B$ 上的内积恒为零，整个子矩阵的元素都是 $1$.</p>
 
-<p>如果考虑 $H$ 是更一般的符号矩阵，用 $\eqref{eq:hadamard}$ 中的估计，得到的上界是 $\|H\|/K\ge\sqrt N$. 因此要把熵率降到 $1/2$ 以下需要另辟蹊径.</p>
+<p>如果考虑 $H$ 是更一般的符号矩阵，用 $(3)$ 中的估计，得到的上界是 $\|H\|/K\ge\sqrt N/K$. 因此要把熵率降到 $1/2$ 以下需要另辟蹊径.</p>
 
 <h2>Bourgain 的确定性构造</h2>
 
@@ -166,24 +156,22 @@ h(t):=\operatorname{sign}\sin\frac{2\pi t}{p}
 1,&amp;0\le t\le(p-1)/2,\\
 -1,&amp;(p+1)/2\le t\le p-1,
 \end{cases}
-\notag
 $$
 其中约定 $\operatorname{sign}0:=1$. 可惜 $h(xy)$ 也有很大的常值子矩阵. 取
 $$
 A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
-\notag
 $$
 则对任意 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. 但 $A,B$ 上的均匀分布熵率都趋于 $1/2$. Bourgain 的方案是添加了一个平方项.</p>
 
 <p class="thm"><b>定理3</b> (Bourgain)<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 以及正整数 $p_0$，s.t. 对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
 f(x,y):=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
-\label{eq:function}
+\tag{4}
 $$
 设 $X,Y$ 是相互独立的 $\mathbb F_p$ 值随机变量，并且熵率都 $\geq \frac12-\varepsilon$, 则有
 $$
 |\mathbb E f(X,Y)|\le p^{-c}.
-\label{eq:extractor}
+\tag{5}
 $$</p>
 
 <p>显然，计算 $f(x,y)$ 只需关于 $\log_2 p$ 的多项式时间，误差至多为 $2^{-c\log_2p-1}$.</p>
@@ -194,58 +182,53 @@ $$</p>
 $$
 \phi(x):=(x,x^2),\qquad
 Q(x,y):=xy+x^2y^2=\phi(x)\cdot\phi(y).
-\label{eq:lift}
+\tag{6}
 $$
 非线性的抛物线有一个关键区别：它的加性结构有很大的限制. 例如，给定 $(s,t)$ 后求解加法方程
 $$
 \phi(x_1)+\phi(x_2)=(s,t)
 \quad\Longrightarrow\quad
 x_1+x_2=s,\qquad x_1x_2=\frac{s^2-t}{2}.
-\label{eq:pair}
+\tag{7}
 $$
 这就确定了以 $x_1,x_2$ 为根的二次方程. 相比之下，线性子空间上的加法方程 $x_1+x_2=v$ 有非常多的解.</p>
 
 <p>下面展示加性结构如何出现在内积的计算中. 取
 $$
 K:=\lfloor p^{1/2-\varepsilon}\rfloor,\qquad 0\lt\varepsilon\lt1/2,
-\notag
 $$
 其中 $\varepsilon$ 待定. 由引理1，证明定理3只须估计 $f$ 在 $A\times B$ 上的平均，其中 $A,B\subseteq\mathbb F_p$ 为任意两个 $K$ 元集. 下文 $\mathbb E_x,\mathbb E_y$ 分别表示在 $A,B$ 上取平均. 我们考虑 $\mathbb F_p$ 上的 Fourier 变换：记 $e_p(t):=\exp(2\pi i t/p)$，作 Fourier 展开
 $$
 h(t)=\sum_{a\in\mathbb F_p}\widehat h(a)e_p(at),\qquad
 \widehat h(a):=\frac1p\sum_{t\in\mathbb F_p}h(t)e_p(-at).
-\notag
 $$
 由于 $h$ 取 $1$ 比取 $-1$ 多一次，$\widehat h(0)=1/p$. 对 $a\ne0$，取整数代表使 $0\lt|a|\le(p-1)/2$. 于是
 $$
 |\widehat h(a)|
 =\frac2p\left|\sum_{t=0}^{(p-1)/2}e_p(-at)\right|
 \le\frac{2}{p|\sin(\pi a/p)|}\le\frac1{|a|}.
-\notag
 $$
-于是令指数和 $S_a:=\mathbb E_y\mathbb E_x e_p(aQ(x,y))$，将 Fourier 展开代入 $\eqref{eq:function}$，就有
+于是令指数和 $S_a:=\mathbb E_y\mathbb E_x e_p(aQ(x,y))$，将 Fourier 展开代入 $(4)$，就有
 $$
 \left|\mathbb E_y\mathbb E_x f(x,y)\right|
 \le\frac1p+C\log p\max_{a\ne0}|S_a|.
-\label{eq:fourier}
+\tag{8}
 $$
 因此，只须证明对某个 $\delta&gt;0$ 我们有 $\max_{a\ne0}|S_a|\le Cp^{-\delta}$.</p>
-  
+
 <p><b>注.</b> 熟悉加性组合的读者应该看出来，$\max_{a\ne0}|S_a|$ 就是 $Q(X,Y)$ 的 <i>linear bias</i>, 与伪随机性（pseudo-randomness）有密切的联系：linear bias 越小，在线性层面上分布越均匀（换言之，随机性越强）. 那么直观上将 $Q(X,Y)$ 带入符号函数 $h$ 后求和就可以获得额外的振荡相消.</p>
 
-<p>现在固定 $y$，将关于 $x$ 的平均平方. 由 $\eqref{eq:lift}$，
+<p>现在固定 $y$，将关于 $x$ 的平均平方. 由 $(6)$，
 $$
 \left(\mathbb E_x e_p(aQ(x,y))\right)^2
 =\frac1{K^2}\sum_{x_1,x_2\in A}
 e_p\big(a(\phi(x_1)+\phi(x_2))\cdot\phi(y)\big).
-\notag
 $$
 抛物线上的两点和自然地出现了. 一般地，展开 $j\geq 2$ 次幂后，对 $u\in\mathbb F_p^2$，记
 $$
 r_{j,A}(u):=\#\left\{(x_1,\ldots,x_j)\in A^j:
 \sum_{i=1}^j\phi(x_i)=u\right\},\qquad
 E_j(A):=\sum_u r_{j,A}(u)^2.
-\notag
 $$
 其中，$E_j(A)$ 称为 <i>加性能量</i>. 对 $B$ 作同样的定义.</p>
 
@@ -253,7 +236,7 @@ $$
 $$
 |S_a|^{j^2}
 \le\frac{p\sqrt{E_j(A)E_j(B)}}{K^{2j}}.
-\label{eq:moment}
+\tag{9}
 $$</p>
 
 <p><i>证明.</i> 记 $g(y):=\mathbb E_x e_p(aQ(x,y))$. 对每个 $y$ 取模为 $1$ 的复数 $\lambda_y$，使得 $|g(y)|^j=\lambda_y g(y)^j$. 先用 Jensen 不等式，再展开 $g(y)^j$ 得到
@@ -264,7 +247,6 @@ $$
 &amp;=\frac1{K^j}\sum_u r_{j,A}(u)
 \underbrace{\mathbb E_y\lambda_y e_p(a u\cdot\phi(y))}_{=:F(u)}.
 \end{aligned}
-\notag
 $$
 注意到 $r_{j,A}(u)/K^j$ 是一组和为 $1$ 的非负权重. 再用一次 Jensen 不等式和 Cauchy–Schwarz 不等式，
 $$
@@ -274,91 +256,82 @@ $$
 &amp;\le\frac{\sqrt{E_j(A)}}{K^j}
 \left(\sum_u|F(u)|^{2j}\right)^{1/2}.
 \end{aligned}
-\notag
 $$</p>
 
 <p>展开 $F(u)^j\overline{F(u)^j}$，再对 $u$ 求和. 由于 $a\ne0$ 和符号正交性，只有
 $$
 \phi(y_1)+\cdots+\phi(y_j)=\phi(y'_1)+\cdots+\phi(y'_j)
-\notag
 $$
 的项留下来，共 $E_j(B)$ 个. 每项对 $u$ 求和给出因子 $p^2$，而各 $\lambda_y$ 的模都为 $1$，故
 $$
 \sum_u|F(u)|^{2j}\le\frac{p^2}{K^{2j}}E_j(B).
-\notag
 $$
-代回上式即得 $\eqref{eq:moment}$.</p>
+代回上式即得 $(9)$.</p>
 
 <p class="proof-box">$\Box$</p>
 
 <h3>三重和的关联几何</h3>
 
-<p>对于两重和情形 $j=2$，由 $\eqref{eq:pair}$，$r_{2,A}(u)\le2$. 所以
+<p>对于两重和情形 $j=2$，由 $(7)$，$r_{2,A}(u)\le2$. 所以
 $$
 K^2=\sum_u r_{2,A}(u)\le E_2(A)\le 2\sum_u r_{2,A}(u)=2K^2.
-\notag
 $$
-对 $B$ 同理. 因此 $\eqref{eq:moment}$ 的 RHS $\in [p/K^2, 2p/K^2]$，当 $K\le\sqrt p$ 时得不到非平凡的估计.</p>
+对 $B$ 同理. 因此 $(9)$ 的 RHS $\in [p/K^2, 2p/K^2]$，当 $K\le\sqrt p$ 时得不到非平凡的估计.</p>
 
 <p>再考虑三重和情形 $j=3$. 这时 $E_3(A)$ 是方程
 $$
 \phi(x_1)+\phi(x_2)+\phi(x)
 =\phi(y_1)+\phi(y_2)+\phi(t)
-\label{eq:triples}
+\tag{10}
 $$
-在 $A^6$ 中的解数. 如果固定 $x,t,x_1,x_2$，则由 $\eqref{eq:pair}$，$(y_1,y_2)$ 至多有两种取法. 这样得到 $E_3(A)\le 2K^4$，代入引理4仍然只得到 $|S_a|^9\le 2p/K^2$.</p>
+在 $A^6$ 中的解数. 如果固定 $x,t,x_1,x_2$，则由 $(7)$，$(y_1,y_2)$ 至多有两种取法. 这样得到 $E_3(A)\le 2K^4$，代入引理4仍然只得到 $|S_a|^9\le 2p/K^2$.</p>
 
-<p>现在只固定 $t$，把 $x$ 消去. 由于 $\eqref{eq:triples}$ 要求两边三个数的和与平方和分别相等，它们两两乘积之和也相等. 记
+<p>现在只固定 $t$，把 $x$ 消去. 由于 $(10)$ 要求两边三个数的和与平方和分别相等，它们两两乘积之和也相等. 记
 $$
 (m,q):=(x_1+x_2,x_1x_2),\qquad
 (s,r):=(y_1+y_2,y_1y_2),
-\notag
 $$
 则原方程等价于
 $$
 m+x=s+t,\qquad q+mx=r+st.
-\notag
 $$
 将 $x=s+t-m$ 代入第二式，得到
 $$
 r-q=(m-t)(s-m).
-\label{eq:line}
+\tag{11}
 $$
 于是令
 $$
 P:=\{(u+v,uv):u,v\in A\}.
-\notag
 $$
-对每个 $(m,q)\in P$，$\eqref{eq:line}$ 要求点 $(s,r)\in P$ 落在过 $(m,q)$、斜率为 $m-t$ 的直线上. 由斜率可恢复 $m$，再令 $s=m$ 就得到 $q$. 故这些直线两两不同，记它们组成的集合为 $\mathcal L_t$，则 $|\mathcal L_t|=|P|\le K^2$.</p>
+对每个 $(m,q)\in P$，$(11)$ 要求点 $(s,r)\in P$ 落在过 $(m,q)$、斜率为 $m-t$ 的直线上. 由斜率可恢复 $m$，再令 $s=m$ 就得到 $q$. 故这些直线两两不同，记它们组成的集合为 $\mathcal L_t$，则 $|\mathcal L_t|=|P|\le K^2$.</p>
 
 <p>记点集 $P$ 和直线集 $\mathcal L$ 的关联数为
 $$
 I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
-\notag
 $$
 固定 $t$，每次关联确定了 $(m,q)$ 和 $(s,r)$，因而 $(x_1,x_2)$ 和 $(y_1,y_2)$ 各至多有两种取法. 此时 $x=s+t-m$ 也唯一确定（未必属于 $A$）. 对 $t$ 求和，得到</p>
 
 <p class="thm"><b>引理5.</b> 对于 $A \subseteq \mathbb F_p$, 我们有
 $$
 E_3(A)\le4\sum_{t\in A}I(P,\mathcal L_t).
-\label{eq:count}
+\tag{12}
 $$</p>
 
-<p>先看 $K=\lfloor\sqrt p\rfloor$ 的情形. 前面的估计是 $E_3(A)\le 2K^4\le 2p^2$. 由于 $\eqref{eq:count}$ 中有 $K$ 项，要把指数 $2$ 降低一点，我们就需要下面的有限域 Szemerédi-Trotter 定理（这里略去其复杂的证明）.</p>
+<p>先看 $K=\lfloor\sqrt p\rfloor$ 的情形. 前面的估计是 $E_3(A)\le 2K^4\le 2p^2$. 由于 $(12)$ 中有 $K$ 项，要把指数 $2$ 降低一点，我们就需要下面的有限域 Szemerédi-Trotter 定理（这里略去其复杂的证明）.</p>
 
 <p class="thm"><b>定理6</b> (<a href="https://arxiv.org/abs/math/0301343" target="_blank">Bourgain–Katz–Tao</a>)<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 以及 $C&gt;0$，s.t. 对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
 |P|,|\mathcal L|\le p
 \quad\Longrightarrow\quad
 I(P,\mathcal L)\le Cp^{3/2-\beta}.
-\label{eq:incidences}
+\tag{13}
 $$</p>
 
 <p><b>注.</b> 仅由 Cauchy–Schwarz 不等式和两点确定一条直线，得到的是
 $$
 I^2\le p\sum_{\ell\in\mathcal L}|P\cap\ell|^2
 \le p\big(|P|(|P|-1)+I\big),
-\notag
 $$
 i.e. $I\le 2p^{3/2}$.</p>
 
@@ -366,22 +339,20 @@ i.e. $I\le 2p^{3/2}$.</p>
 
 <p>现在万事俱备.</p>
 
-<p><i>定理3的证明.</i> 取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$. 因为 $|P|=|\mathcal L_t|\le K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，然后在在引理 4 中取 $j=3$，于是对任意 $a\ne0$ 都有
+<p><i>定理3的证明.</i> 取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$. 因为 $|P|=|\mathcal L_t|\le K^2\le p$，将 $(13)$ 代入 $(12)$，然后在引理 4 中取 $j=3$，于是对任意 $a\ne0$ 都有
 $$
 |S_a|^9
 \le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
 \le\frac{Cp^{5/2-\beta}}{K^5}
 \le Cp^{-\beta+5\varepsilon}.
-\notag
 $$
-那么取 $\varepsilon:=\beta/10$，则 $|S_a|\le Cp^{-\beta/18}$. 由 $\eqref{eq:fourier}$，对充分大的 $p$ 及任意 $K$ 元集 $A,B$ 都有
+那么取 $\varepsilon:=\beta/10$，则 $|S_a|\le Cp^{-\beta/18}$. 由 $(8)$，对充分大的 $p$ 及任意 $K$ 元集 $A,B$ 都有
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\right|
 \le\frac1p+C(\log p)p^{-\beta/18}
 \le p^{-\beta/36}.
-\notag
 $$
-由引理1即得 $\eqref{eq:extractor}$，其中 $c:=\beta/36$.</p>
+由引理1即得 $(5)$，其中 $c:=\beta/36$.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -390,7 +361,7 @@ $$
 <p>我们最后介绍两个后续进展.</p>
 <ol>
 <li>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</li>
-<li>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</li>
+<li>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $(6)$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</li>
 </ol>
 
 <!-- <h2>参考文献</h2>
@@ -411,15 +382,6 @@ $$
 
 <!-- 导航栏、页脚与数学排版 -->
 <script src="../../js/blog/post.js"></script>
-<script src="../../js/math-config.js"></script>
-<script>
-window.MathJax.tex.tags = 'all';
-// 草稿使用本页标题，数学配置仍由站点脚本加载.
-window.infoinput = function () {
-  document.getElementById('blogtitle').textContent = "Bourgain的魔法：随机提取器的构造";
-  document.getElementById('blogdate').textContent = '草稿';
-  document.getElementById('pagetitle').textContent = "Bourgain的魔法：随机提取器的构造";
-};
-</script>
+
 </body>
 </html>
