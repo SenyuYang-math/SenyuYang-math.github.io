@@ -173,28 +173,22 @@ $$
 A:=B:=\{1,\ldots,\lfloor\sqrt p/2\rfloor\},
 \notag
 $$
-则对任意 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. 但 $A,B$ 上的均匀分布的熵率都趋于 $1/2$. Bourgain 只把 $xy$ 换成了 $xy+(xy)^2$，就能把熵率要求降到 $1/2$ 以下.</p>
+则对任意 $x\in A,y\in B$ 都有 $xy\le p/4$，因而 $h(xy)$ 恒为 $1$. 但 $A,B$ 上的均匀分布的熵率都趋于 $1/2$. 然而，Bourgain 的方案是添加了一个平方项.</p>
 
-<p class="thm"><b>定理3</b> (<a href="https://doi.org/10.1142/S1793042105000108" target="_blank">Bourgain</a>，见 §3 的命题3.5、3.6及其证明)<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 及 $p_0$，使得对每个素数 $p\ge p_0$，下述结论成立. 令
+<p class="thm"><b>定理3</b> (Bourgain)<b>.</b> 存在绝对常数 $0\lt\varepsilon\lt1/2$、$c&gt;0$ 以及正整数 $p_0$，s.t. 对每个素数 $p\ge p_0$，下述结论成立. 令
 $$
 f(x,y):=h(xy+x^2y^2),\qquad x,y\in\mathbb F_p.
 \label{eq:function}
 $$
-若 $X,Y$ 是相互独立的 $\mathbb F_p$ 值随机变量，且
-$$
-\min\{H_\infty(X),H_\infty(Y)\}
-\ge\left(\frac12-\varepsilon\right)\log_2p,
-\notag
-$$
-就有
+设 $X,Y$ 是相互独立的 $\mathbb F_p$ 值随机变量，并且熵率都 $\geq \frac12-\varepsilon$, 则有
 $$
 |\mathbb E f(X,Y)|\le p^{-c}.
 \label{eq:extractor}
 $$</p>
 
-<p>给定 $p$，算出 $xy+x^2y^2$ 的最小非负剩余，再与 $(p-1)/2$ 比较即可. 求值时间是 $\log p$ 的多项式，误差至多为 $p^{-c}/2=2^{-c\log_2p-1}$.</p>
+<p>显然，计算 $f(x,y)$ 只需关于 $\log_2 p$ 的多项式时间，误差至多为 $2^{-c\log_2p-1}$.</p>
 
-<h3>为什么要加上 $x^2y^2$？</h3>
+<h3>平方项的加入</h3>
 
 <p>我们把 $xy+x^2y^2$ 写成抛物线上两点的内积，
 $$
@@ -202,14 +196,14 @@ $$
 Q(x,y):=xy+x^2y^2=\phi(x)\cdot\phi(y).
 \label{eq:lift}
 $$
-抛物线有一个好处，两点的和决定了这两个点 (不计次序). 事实上，
+抛物线有一个关键区别：<i>两点的和决定了这两个点</i> (不计次序). 事实上，
 $$
 \phi(x_1)+\phi(x_2)=(s,t)
 \quad\Longrightarrow\quad
 x_1+x_2=s,\qquad x_1x_2=\frac{s^2-t}{2}.
 \label{eq:pair}
 $$
-这就确定了以 $x_1,x_2$ 为根的二次方程. 相比之下，若 $W$ 是一个子空间，对每个 $u\in W$，方程 $w_1+w_2=u$ 在 $W$ 中都有 $|W|$ 组有序解.</p>
+这就确定了以 $x_1,x_2$ 为根的二次方程. 相比之下，在一个线性子空间上加法方程 $x_1+x_2=v$ 都有非常多的解.</p>
 
 <p>估计内积时怎么会用到两点的和呢？取
 $$
