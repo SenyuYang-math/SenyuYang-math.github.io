@@ -334,13 +334,13 @@ $$
 I:=I(P,\mathcal L):=\#\{(z,\ell)\in P\times\mathcal L:z\in\ell\}.
 \notag
 $$
-固定 $t$，每次关联确定了 $(m,q)$ 和 $(s,r)$，因而 $(x_1,x_2)$ 和 $(y_1,y_2)$ 各至多有两种取法. 此时 $x=s+t-m$ 也唯一确定，只是它未必属于 $A$. 对 $t$ 求和，得到
+固定 $t$，每次关联确定了 $(m,q)$ 和 $(s,r)$，因而 $(x_1,x_2)$ 和 $(y_1,y_2)$ 各至多有两种取法. 此时 $x=s+t-m$ 也唯一确定（未必属于 $A$）. 对 $t$ 求和，得到
 $$
 E_3(A)\le4\sum_{t\in A}I(P,\mathcal L_t).
 \label{eq:count}
 $$</p>
 
-<p>先看 $K=\lfloor\sqrt p\rfloor$ 的情形. 前面的估计是 $E_3(A)\le 2K^4\le 2p^2$. 由于 $\eqref{eq:count}$ 中有 $K$ 项，要把指数 $2$ 降低一点，只须把每项估计到 $O(p^{3/2-\beta})$，其中 $\beta&gt;0$. 这正是下面的有限域 Szemer´edi-Trotter 定理（这里略去其复杂的证明）.</p>
+<p>先看 $K=\lfloor\sqrt p\rfloor$ 的情形. 前面的估计是 $E_3(A)\le 2K^4\le 2p^2$. 由于 $\eqref{eq:count}$ 中有 $K$ 项，要把指数 $2$ 降低一点，我们就需要下面的有限域 Szemerédi-Trotter 定理（这里略去其复杂的证明）.</p>
 
 <p class="thm"><b>定理5</b> (<a href="https://arxiv.org/abs/math/0301343" target="_blank">Bourgain–Katz–Tao</a>)<b>.</b> 存在绝对常数 $0\lt\beta\le1/4$ 以及 $C&gt;0$，s.t. 对任意素数 $p$ 以及 $\mathbb F_p^2$ 中的点集 $P$ 和直线集 $\mathcal L$，有
 $$
@@ -360,19 +360,9 @@ i.e. $I\le 2p^{3/2}$.</p>
 
 <h3>完成构造，后续</h3>
 
-<p>现在来证明定理3.</p>
+<p>现在万事俱备.</p>
 
-<p><i>证明.</i> 取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$. 因为 $|P|=|\mathcal L_t|\le K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，得到
-$$
-E_3(A)\le CKp^{3/2-\beta}.
-\notag
-$$
-对 $B$ 同理. 在引理4中取 $j:=3$. 由于
-$$
-K\ge p^{1/2-\varepsilon}/2,
-\notag
-$$
-对任意 $a\ne0$ 都有
+<p><i>定理3的证明.</i> 取 $K:=\lfloor p^{1/2-\varepsilon}\rfloor$. 因为 $|P|=|\mathcal L_t|\le K^2\le p$，将 $\eqref{eq:incidences}$ 代入 $\eqref{eq:count}$，然后在在引理 4 中取 $j=3$，于是对任意 $a\ne0$ 都有
 $$
 |S_a|^9
 \le\frac{p\sqrt{E_3(A)E_3(B)}}{K^6}
@@ -380,7 +370,7 @@ $$
 \le Cp^{-\beta+5\varepsilon}.
 \notag
 $$
-可见只要 $5\varepsilon\lt\beta$ 即可. 例如取 $\varepsilon:=\beta/10$，则 $|S_a|\le Cp^{-\beta/18}$. 由 $\eqref{eq:fourier}$，对充分大的 $p$ 及任意 $K$ 元集 $A,B$ 都有
+那么取 $\varepsilon:=\beta/10$，则 $|S_a|\le Cp^{-\beta/18}$. 由 $\eqref{eq:fourier}$，对充分大的 $p$ 及任意 $K$ 元集 $A,B$ 都有
 $$
 \left|\frac1{K^2}\sum_{x\in A,\,y\in B}f(x,y)\right|
 \le\frac1p+C(\log p)p^{-\beta/18}
@@ -393,7 +383,7 @@ $$
 
 <p><b>注.</b> Bourgain 在原文的命题3.5、3.6中取 $|A|,|B|\asymp\sqrt p$，用点线关联估计四重和. 这里在引理4的证明中引入 $\lambda_y$，使得奇数次幂也可以用同样的方法处理，因而能直接用 $\eqref{eq:line}$ 计数三重和相等的解. 关于算子范数的讨论和 $h(xy)$ 的区间反例是本文补充的说明.</p>
 
-<p>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay 和 Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</p>
+<p>按引理2，固定误差时，随机构造只要求熵率为 $(\log_2 n+O_\eta(1))/n$. 显式构造所需的熵率能否也趋于零？<a href="https://annals.math.princeton.edu/2019/189-3/p01" target="_blank">Chattopadhyay-Zuckerman</a> 给出了这样的显式构造. 对充分大的 $n$，两个独立的 $n$ 比特源只要各自的最小熵至少为 $(\log n)^C$，就能提取一个比特，误差至多为 $n^{-c}$，其中 $C,c&gt;0$ 是绝对常数.</p>
 
 <p>如果还要求误差像定理3那样随输入长度指数衰减，熵率又可以降到多少？<a href="https://arxiv.org/abs/1804.05451" target="_blank">Lewko</a> 把 $\eqref{eq:lift}$ 中的抛物线换成抛物面 $x\mapsto(x,x\cdot x)$，其中 $x\in\mathbb F_p^3$. 对任意固定的 $4/9\lt\rho\le1$ 和充分大的素数 $p$，只要两个独立源的熵率都至少为 $\rho$，所得一比特提取器的误差就至多为 $(p^3)^{-c(\rho)}$，其中 $c(\rho)&gt;0$. 这里熵率相对于 $\log_2(p^3)$ 计算.</p>
 
