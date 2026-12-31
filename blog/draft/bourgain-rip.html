@@ -6,945 +6,523 @@
 <body id="body">
 <div id="container" class="container">
 
-<h2>问题与历史</h2>
+<p><i>按：Jean Bourgain(1954-2018) 绝对属于当代最富创造力的一批数学家，在诸多领域留下不胜数的成果和洞见. 也许每个分析学工作者都会在生命的某个阶段接触 Bourgain 的工作或思想. 这是一个 (不定期) 连载系列，记录 Bourgain 的数学魔法.</i></p>
 
-<p>设 $1\le k\le n\le N$、$0\lt\delta\lt1$. 若 $x\in\mathbb C^N$ 至多有 $k$ 个非零坐标，则称 $x$ 为 $k$-稀疏向量. 一个 $n\times N$ 矩阵 $\Phi$ 满足阶数为 $k$、常数为 $\delta$ 的 restricted isometry property，简称 RIP，是指对每个这样的 $x$，都有
-$$
-(1-\delta)\|x\|_2^2\le\|\Phi x\|_2^2\le(1+\delta)\|x\|_2^2.
-\label{rip-definition}
-$$
-给定 $n,N,\delta$，希望构造满足 $\eqref{rip-definition}$ 且 $k$ 尽可能大的矩阵.</p>
+<p>在 $n$ 维空间中至多能放下 $n$ 个两两正交的单位向量. 如果只要求任取其中 $k$ 个向量都几乎正交，能多放多少个？</p>
 
-<p>这一问题与有限维空间的几何及稀疏信号恢复相联系. Kashin 在1977年关于有限维集合宽度的工作中已经得到与随机构造有关的早期结果. Candès、Romberg、Tao 在2005至2006年前后的工作建立了 RIP 与稀疏信号恢复之间的联系. 对独立取值于 $\{\pm n^{-1/2}\}$ 的随机矩阵，当 $\delta$ 固定时，以高概率可达到
-$$
-k\asymp_\delta\frac{n}{\log(2N/n)}.
-\notag
-$$
-原文引用的上界表明，这一阶数量级对于一般 RIP 矩阵也是最优的. 因而希望用确定算法构造具有相近参数的矩阵. Tao 在2007年提出的 deterministic UUP matrices 问题中也专门讨论了随机构造与显式构造之间的差距. 本段历史及下述早期构造见 [1, §1及其参考文献]、[2].</p>
+<p>我们先说清楚「几乎正交」是什么意思. 把 $N$ 个向量作为一个 $n\times N$ 矩阵 $\Phi$ 的列. 若这组向量标准正交，勾股定理告诉我们 $\|\Phi z\|_2^2=\|z\|_2^2$. 现在允许一点误差，而且只要求这个等式对至多有 $k$ 个非零坐标的 $z$ 近似成立. 称这样的 $z$ 为 $k$-稀疏向量.</p>
 
-<p>设矩阵的列 $u_1,\ldots,u_N\in\mathbb C^n$ 均为单位向量. 定义 coherence
+<p class="thm"><b>定义.</b> 设 $1\le k\le n\le N$，$0\lt\delta\lt1$. 如果对任意 $k$-稀疏向量 $z\in\mathbb C^N$，都有
 $$
-\mu=\max_{r\ne s}|\langle u_r,u_s\rangle|.
-\notag
+(1-\delta)\|z\|_2^2\le\|\Phi z\|_2^2\le(1+\delta)\|z\|_2^2,
+\tag{1}
 $$
-本文内积对第一个变量线性.</p>
+则称 $\Phi$ 满足阶数为 $k$、常数为 $\delta$ 的 <i>限制等距性质</i> (<i>restricted isometry property</i>，简称 RIP).</p>
 
-<p class="thm"><b>命题1</b> ([1, 命题1])<b>.</b> 若列向量的 coherence 为 $\mu$，则矩阵满足阶数为 $k$、常数为 $(k-1)\mu$ 的 RIP.</p>
-
-<p><i>证明.</i> 对 $k$-稀疏向量 $x$，
+<p>对 $J\subseteq\{1,\ldots,N\}$，记 $\Phi_J$ 为取出相应各列得到的子矩阵. 令
 $$
-\begin{aligned}
-\big|\|\Phi x\|_2^2-\|x\|_2^2\big|
-&\le\mu\sum_{r\ne s}|x_r||x_s|\\
-&=\mu(\|x\|_1^2-\|x\|_2^2)
-\le(k-1)\mu\|x\|_2^2.
-\end{aligned}
-\notag
+\delta_k(\Phi):=\max_{1\le |J|\le k}\|\Phi_J^*\Phi_J-I\|_{2\to2},
+$$
+则 $(1)$ 等价于 $\delta_k(\Phi)\le\delta$. 例如，若 $2k\le n$ 且 $\delta_{2k}(\Phi)\lt1$，就能从 $\Phi z$ 唯一确定 $k$-稀疏向量 $z$，因为两个这样的向量之差是 $2k$-稀疏的. 这也是 RIP 和压缩感知的联系之一.</p>
+
+<p>现在固定 $n,N,\delta$，问 $k$ 可以多大？譬如在 $n\le N\le n^2$ 的范围内，让矩阵的各项相互独立，等概率地取 $\pm1/\sqrt n$，则以高概率可以做到
+$$
+k\asymp_\delta\frac n{\log(2N/n)}.
+$$
+这个量级已经是最优的，参见 <a href="https://arxiv.org/abs/1008.4535" target="_blank">Bourgain 等人文章的引言</a>. <a href="https://terrytao.wordpress.com/2007/07/02/open-question-deterministic-uup-matrices/" target="_blank">Tao 在 2007 年的博客</a>里讨论了一个问题，能否显式地构造出这样的矩阵？</p>
+
+<h2>为什么是平方根？</h2>
+
+<p>最自然的想法是让任意两列的内积都很小. 设 $\Phi$ 的列 $u_1,\ldots,u_N$ 都是单位向量，记
+$$
+\mu:=\max_{i\ne j}|\langle u_i,u_j\rangle|.
+$$
+这个量称为 <i>coherence</i>. 由 Cauchy–Schwarz 不等式，对任意 $k$-稀疏向量 $z$，有
+$$
+\big|\|\Phi z\|_2^2-\|z\|_2^2\big|
+\le\mu\big(\|z\|_1^2-\|z\|_2^2\big)
+\le(k-1)\mu\|z\|_2^2.
+\tag{2}
+$$
+那么 $\mu$ 可以多小？令 $G:=\Phi^*\Phi$. 由于 $G$ 至多有 $n$ 个非零特征值，
+$$
+N^2=(\operatorname{tr}G)^2\le n\operatorname{tr}(G^2)
+\le n\big(N+N(N-1)\mu^2\big).
+$$
+于是 $\mu^2\ge(N-n)/(n(N-1))$，这就是 Welch bound. 特别地，$N\ge2n$ 时，单凭 $(2)$ 至多只能得到 $k=O_\delta(\sqrt n)$.</p>
+
+<p><a href="https://senyuyang-math.github.io/blog/2026/9.html" target="_blank">上一期</a>我们遇到过一个类似的问题. 在 $N$ 阶 Hadamard 矩阵中（$N$ 为完全平方数）任取 $\sqrt N$ 行、$\sqrt N$ 列，想要估计所得子矩阵中各项的平均值. 用整个矩阵的算子范数 $\sqrt N$ 去估计，得到的上界恰好是 $1$. 这次我们想估计子矩阵的算子范数，把每个非对角元都用 $\mu$ 控制，到了 $\sqrt n$ 同样看不出抵消了.</p>
+
+<p class="thm"><b>定理1</b> (<a href="https://arxiv.org/abs/1008.4535" target="_blank">Bourgain–Dilworth–Ford–Konyagin–Kutzarova</a>，定理1)<b>.</b> 存在有效常数 $\varepsilon>0$ 及可显式指定的整数 $n_0$，使得对任意满足 $n\ge n_0$，$n\le N\le n^{1+\varepsilon}$ 的整数 $n,N$，都可以显式构造一个 $n\times N$ 复矩阵 $\Phi$，满足
+$$
+\delta_{\lfloor n^{1/2+\varepsilon}\rfloor}(\Phi)\le n^{-\varepsilon}.
 $$</p>
 
-<p class="proof-box">$\Box$</p>
+<p>有意思的是，他们构造的矩阵仍有 $\mu\asymp1/\sqrt n$. 我们就来看看 $(2)$ 的第一步究竟损失了多少.</p>
 
-<p>在 [1] 之前，已知显式 RIP 构造都通过小 coherence 得到. Kashin、Alon–Goldreich–Håstad–Peralta、DeVore、Nelson–Temlyakov 等人的构造给出
-$$
-\mu\ll\frac{\log N}{\sqrt n\log n},
-\qquad
-k\asymp_\delta\frac{\sqrt n\log n}{\log N}.
-\notag
-$$
-另一方面，Levenshtein 的下界在 $2\log N\le n\le N/2$ 时给出
-$$
-\mu\gg
-\left(\frac{\log N}{n\log(n/\log N)}\right)^{1/2}
-\ge\frac1{\sqrt n}.
-\notag
-$$
-因此，由命题1保证固定 $\delta$ 的 RIP 时，所得 $k$ 至多为 $O_\delta(\sqrt n)$. Bourgain、Dilworth、Ford、Konyagin、Kutzarova 的工作 [1] 给出了超过这一阶数的显式构造.</p>
+<p>原论文和<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf" target="_blank">同年会议版</a>从同一族二次指数函数出发，选列的方法略有不同. 本期博客把两种取法放在一起讲. 下面给出一个简化的证明，按二次项系数分块，直接估计 Gram 矩阵每个块行的非对角部分，省去原文从 flat RIP 到 RIP 的归约. 估计高次矩时我们多留一个 Fourier 系数的模平方，因而只须在验证数字集的性质时用一次 Balog–Szemerédi–Gowers 引理. 和 <a href="https://arxiv.org/abs/2108.01794" target="_blank">Ford–Kutzarova–Shakan</a> 一样，我们也会用到 Murphy–Petridis 的伸缩能量估计.</p>
 
-<p class="thm"><b>定理1</b> ([1, 定理1])<b>.</b> 存在有效常数 $\varepsilon_0>0$ 及可显式指定的整数 $n_0$，使得对任意整数
-$$
-n\ge n_0,\qquad n\le N\le n^{1+\varepsilon_0},
-\notag
-$$
-都能显式构造一个 $n\times N$ 复矩阵，满足阶数为 $\lfloor n^{1/2+\varepsilon_0}\rfloor$、常数为 $n^{-\varepsilon_0}$ 的 RIP.</p>
+<h2>二次 Gauss 和</h2>
 
-<p>下文沿用原文的记号和定理、引理编号，按原文第2至第6节的次序展开证明. 省略计算在相应位置补出. 两处需要调整原文书写的计算集中列于附录，并在正文引用. 估计中的常数对 $p$ 一致，可依赖于固定参数 $m,\alpha,\gamma$. 所引用的加法组合定理注明原文出处.</p>
+<p>取不超过 $n$ 的最大素数 $p$，由 Bertrand 定理，$n/2\le p\le n$. 记 $Q:=\sqrt p$，$e_p(t):=\exp(2\pi it/p)$. 我们先在 $\mathbb C^p$ 里写下 $p^2$ 个单位向量
+$$
+u_{a,b}:=\frac1Q\big(e_p(ax^2+bx)\big)_{x\in\mathbb F_p},
+\qquad a,b\in\mathbb F_p.
+$$
+固定 $a$，这就是给 Fourier 基的每个分量乘上一个模长为 $1$ 的数，因而仍是标准正交基. 如果 $a\ne a'$，配方得到
+$$
+\begin{aligned}
+\langle u_{a,b},u_{a',c}\rangle
+&=\frac{\omega(a'-a)}Q e_p\left(\frac{(b-c)^2}{4(a-a')}\right),\\
+\omega(t)&:=\frac1Q\sum_x e_p(tx^2).
+\end{aligned}
+\tag{3}
+$$
+这里内积对第二个变量线性. 对 $t\ne0$，利用 $(x,y)\mapsto(x-y,x+y)$ 是双射，
+$$
+p|\omega(t)|^2=\sum_{x,y}e_p\big(t(x^2-y^2)\big)
+=\sum_{u,v}e_p(tuv)=p.
+$$
+所以任取两组不同的基，它们之间的内积模长全是 $1/Q$.</p>
 
-<h2>矩阵的构造</h2>
+<p>能否把这 $p^2$ 列都用上？取 $a=2,a'=1$，并令 $b=2i,c=2j$，其中 $1\le i,j\le q:=\lfloor Q/10\rfloor$. 去掉公因子 $\omega(-1)$ 后，相应的 $q\times q$ 矩阵是
+$$
+\frac1Q\big(e_p((i-j)^2)\big)_{1\le i,j\le q}.
+$$
+每一项的实部都大于 $1/(2Q)$. 拿全 $1$ 向量一试，算子范数至少为 $q/(2Q)$. 这是 Gram 矩阵的一个非对角块，所以只取这 $2q$ 列，RIP 常数就已经不趋于零了.</p>
 
-<p>固定充分大的偶数 $m$. 给定充分大的 $n$，取不超过 $n$ 的最大素数 $p$. Bertrand 定理给出 $p\ge n/2$. 记
-$$
-e_p(t)=\exp(2\pi it/p),\qquad t\in\mathbb F_p.
-\notag
-$$
-先构造列向量
-$$
-u_{a,b}=\frac1{\sqrt p}\big(e_p(ax^2+bx)\big)_{x\in\mathbb F_p},
-\qquad (a,b)\in\mathcal A\times\mathcal B.
-\label{rip-columns}
-$$
-最后选取其中 $N$ 列，并添上 $n-p$ 行零，得到所需大小的矩阵. 添零行保持每个向量的像的范数.</p>
+<p>问题就变成了怎样从每组基里挑出一些列，既要总数比 $p$ 大得多，又要避开上面的例子.</p>
 
-<p>取
+<h2>怎样选列？</h2>
+
+<p>我们只取 $(a,b)\in\mathcal A\times\mathcal B$ 的列. 这样，$\mathcal A$ 决定选哪几组基，$\mathcal B$ 决定在每组基中选哪几列. 下文取 $m=24$，这个数的选取和后面的高次矩估计有关.</p>
+
+<p><b>第一种取法</b>（<a href="https://arxiv.org/abs/1008.4535" target="_blank">原论文</a>，§2）. 令
 $$
 \begin{gathered}
-\alpha=\frac1{8m^2},\qquad
-L=\lfloor p^\alpha\rfloor,\qquad U=L^{4m-1},\\
-\mathcal A=\{x^2+Ux:1\le x\le L\}.
+d:=16m^2,\quad L:=\lfloor p^{1/(8m^2)}\rfloor,\quad U:=L^{4m-1},\\
+\mathcal A:=\{x^2+Ux:1\le x\le L\}.
 \end{gathered}
-\label{rip-A}
 $$
-再令
-$$
-\beta=\frac\alpha2=\frac1{16m^2},\qquad
-M=2^{1/\beta-1},\qquad
-r=\left\lfloor\frac{\beta\log p}{\log2}\right\rfloor,
-\notag
-$$
-并定义
-$$
-\mathcal B=
-\left\{\sum_{j=1}^r x_j(2M)^{j-1}:0\le x_j\le M-1\right\}
-\subset\mathbb F_p.
-\label{rip-B}
-$$
-这里先将右端视为整数集合，再取模 $p$. 因为
-$$
-(2M)^r=2^{r/\beta}\le p,
-\qquad
-\max\mathcal B
-=\frac{M-1}{2M-1}\big((2M)^r-1\big)\lt\frac p2,
-\notag
-$$
-取模保持这些整数互异. 同时
-$$
-|\mathcal A|=L\asymp p^\alpha,
-\qquad |\mathcal B|=M^r\asymp_m p^{1-\beta},
-\qquad |\mathcal A||\mathcal B|\asymp_m p^{1+\beta}.
-\label{rip-column-count}
-$$
-第一式中，$x^2+Ux$ 随 $x$ 严格增加，且最大值 $L^2+UL\lt p$. 因此，对充分大的 $n$，只要 $N\le n^{1+\beta/2}$，就有足够多的列. 将 $\mathcal A,\mathcal B$ 分别按整数代表递增排列，即可规定选取列的次序.</p>
+这里 $x^2+Ux$ 严格递增且最大值小于 $p$，故 $|\mathcal A|=L$.</p>
 
-<p>对固定 $a$，不同 $b$ 所对应的列正交. 当 $a_1\ne a_2$ 时，配方及二次 Gauss 和公式给出
+<p><b>第二种取法</b>（<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf" target="_blank">会议版</a>中的区间构造，参数略作调整）. 令
 $$
-\langle u_{a_1,b_1},u_{a_2,b_2}\rangle
-=\frac{\sigma_p}{\sqrt p}
-\left(\frac{a_1-a_2}{p}\right)
-e_p\left(-\frac{(b_1-b_2)^2}{4(a_1-a_2)}\right),
-\label{rip-gauss}
-$$
-其中 $(d/p)$ 为 Legendre 符号，$\sigma_p=1$ 或 $i$，分别对应 $p\equiv1$ 或 $3\pmod4$. 特别地，这些列的 coherence 为 $p^{-1/2}$. 为估计较大阶数的 RIP，原文进一步估计多对列内积的和.</p>
+d:=2m+1=49,\qquad
+\mathcal A:=\{1,\ldots,\lfloor p^{1/(2m)}\rfloor\}.
+$$</p>
 
-<p class="thm"><b>引理1</b> ([1, 引理1])<b>.</b> 设 $k\ge2^{10}$，$s$ 为正整数，$\Phi$ 的列均为单位向量，coherence 满足 $\mu\le1/k$. 若对任意不相交的指标集 $J_1,J_2$，$|J_i|\le k$，都有
-$$
-\left|\left\langle\sum_{j\in J_1}u_j,\sum_{j\in J_2}u_j\right\rangle\right|
-\le\delta k,
-\label{rip-absolute-flat}
-$$
-则 $\Phi$ 满足阶数为 $2sk$、常数为 $44s\sqrt\delta\log k$ 的 RIP.</p>
-
-<p>引理1将在下一节证明. 为得到 $\eqref{rip-absolute-flat}$，先对 $\mathcal A,\mathcal B$ 规定如下条件. 对 $a\in\mathcal A$ 及 $a_1,\ldots,a_{2m}\in\mathcal A\setminus\{a\}$，要求
+<p>两种情形下 $\mathcal B$ 的取法相同. 在 $2^d$ 进制下，每一位数只取前一半. 具体地，令
 $$
 \begin{gathered}
-\sum_{j=1}^m\frac1{a-a_j}
-=\sum_{j=m+1}^{2m}\frac1{a-a_j}
-\\\Longrightarrow\quad
-(a_1,\ldots,a_m)\text{ 与 }(a_{m+1},\ldots,a_{2m})\text{ 互为排列}.
+M:=2^{d-1},\qquad r:=\left\lfloor\frac{\log_2p}{d}\right\rfloor,\\
+\mathcal B:=\left\{\sum_{j=0}^{r-1}x_j(2M)^j:0\le x_j\lt M,\ x_j\in\mathbb Z\right\}.
 \end{gathered}
-\label{rip-reciprocal}
+\tag{4}
 $$
-对有限集 $S,T\subset\mathbb F_p$，定义加法能量
+由于 $(2M)^r\le p$，有
 $$
-E(S,T)=\#\{(s_1,s_2,t_1,t_2)\in S^2\times T^2:s_1+t_1=s_2+t_2\}.
-\notag
+\max\mathcal B=\frac{M-1}{2M-1}\big((2M)^r-1\big)\lt\frac p2.
 $$
-对 $\mathcal B$，要求存在 $\gamma>0$，使
+这些数取模 $p$ 后仍互不相同，故
 $$
-S\subset\mathcal B,\quad |S|\ge p^{1/3}
-\quad\Longrightarrow\quad
-E(S,S)\le p^{-\gamma}|S|^3.
-\label{rip-hereditary-energy}
+|\mathcal B|=M^r\asymp_d p^{1-1/d},\qquad
+|\mathcal A||\mathcal B|\asymp_d
+\begin{cases}
+p^{1+1/d},&d=16m^2,\\
+p^{1+1/(2md)},&d=2m+1.
+\end{cases}
 $$</p>
 
-<p class="thm"><b>引理2</b> ([1, 引理2])<b>.</b> 设 $m$ 为正偶数，$0\lt\alpha\lt0.01$，
+<p>以下用 $\Psi$ 表示选出的所有列组成的矩阵. 记
 $$
-0\lt\gamma\le\min\left(\alpha,\frac1{3m}\right).
-\notag
+R:=p^{1/(10d)}.
 $$
-设 $|\mathcal A|\le p^\alpha$，$\mathcal A$ 满足 $\eqref{rip-reciprocal}$，$\mathcal B$ 满足 $\eqref{rip-hereditary-energy}$. 对充分大的 $p=p(m,\alpha,\gamma)$，任意不相交的集合
-$$
-\Omega_1,\Omega_2\subset\mathcal A\times\mathcal B,
-\qquad |\Omega_i|\le\sqrt p,
-\notag
-$$
-满足
-$$
-\begin{gathered}
-\left|\sum_{(a_1,b_1)\in\Omega_1}
-\sum_{(a_2,b_2)\in\Omega_2}
-\langle u_{a_1,b_1},u_{a_2,b_2}\rangle\right|
-\le p^{1/2-\varepsilon_1},\\
-\varepsilon_1=\frac{c_0\gamma}{20}-\frac{43\alpha}{m}.
-\end{gathered}
-\label{rip-lemma2}
-$$
-其中 $c_0$ 是后文命题3中的绝对常数.</p>
+估计中的常数可依赖于 $d$. 记号 $p^{o(1)}$ 表示对任意固定的 $\eta>0$ 都可用 $C_{d,\eta}p^\eta$ 控制的因子，估计对所选各列一致.</p>
 
-<p>集合 $\eqref{rip-A}$ 满足 $\eqref{rip-reciprocal}$，其整数计算见附录. 后文推论4将证明 $\eqref{rip-B}$ 满足 $\eqref{rip-hereditary-energy}$，其中
+<p class="thm"><b>命题2.</b> 对上述两种取法及任意整数 $Q\le K\le p^{3/5}$，有
 $$
-\gamma=\frac\beta{50}=\frac\alpha{100}.
-\notag
-$$
-取偶数 $m>86000c_0^{-1}$，就有 $\varepsilon_1>0$. 引理2的证明在最后一节给出.</p>
-
-<p><i>由引理1、2推出定理1.</i> 取
-$$
-k=\lfloor\sqrt p\rfloor,
-\qquad s=\lfloor p^{\varepsilon_1/4}\rfloor,
-\qquad \varepsilon_0=\frac{\varepsilon_1}{5}.
-\label{rip-final-parameters}
-$$
-由 $\eqref{rip-lemma2}$，引理1中的 $\delta$ 可取
-$$
-\delta=\frac{p^{1/2-\varepsilon_1}}{k}\le2p^{-\varepsilon_1}.
-\notag
-$$
-又 $\mu=p^{-1/2}\le1/k$，故引理1给出阶数 $2sk$、常数至多
-$$
-44s\sqrt\delta\log k\ll p^{-\varepsilon_1/4}\log p.
-\notag
-$$
-对充分大的 $n$，由 $p\ge n/2$ 得
-$$
-2sk\ge n^{1/2+\varepsilon_1/5},
-\qquad
-44s\sqrt\delta\log k\le n^{-\varepsilon_1/5}.
-\notag
-$$
-此外 $\varepsilon_0\lt\beta/2$，故 $\eqref{rip-column-count}$ 保证列数足够. 选取前 $N$ 列、添零行，即得定理1. 所有参数均可有效指定，且构造由有限次整数运算、素数检验及单位根求值给出.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>Flat RIP</h2>
-
-<p>称单位列向量组成的矩阵满足阶数为 $k$、常数为 $\eta$ 的 flat RIP，是指对任意不相交的 $J_1,J_2$，$|J_i|\le k$，都有
-$$
-\left|\left\langle\sum_{j\in J_1}u_j,\sum_{j\in J_2}u_j\right\rangle\right|
-\le\eta\sqrt{|J_1||J_2|}.
-\label{rip-flat}
+\delta_K(\Psi)\le\frac KQ\,R^{-1/50}p^{o(1)}.
+\tag{5}
 $$</p>
 
-<p class="thm"><b>引理3</b> ([1, 引理3])<b>.</b> 设 $k\ge2^{10}$，$s$ 为正整数. 若 $\Phi$ 满足阶数为 $k$、常数为 $\eta$ 的 flat RIP，则满足阶数为 $2sk$、常数为 $44s\eta\log k$ 的 RIP.</p>
+<p>由此可以得到定理1. 事实上，取
+$$
+0\lt\varepsilon\lt\frac1{1000d},\qquad
+K:=\lfloor n^{1/2+\varepsilon}\rfloor.
+$$
+则对充分大的 $n$，有 $Q\le K\le p^{3/5}$. 由于 $R^{-1/50}=p^{-1/(500d)}$，由 $(5)$ 得
+$$
+\delta_K(\Psi)\le n^{\varepsilon-1/(500d)+o(1)}\le n^{-\varepsilon}.
+$$
+两种取法的列数都足够，按 $(a,b)$ 的整数代表的字典序取前 $N$ 列，末尾添上 $n-p$ 行零即可. 特别地，第二种取法可以取 $\varepsilon=1/50000$.</p>
 
-<p><i>证明.</i> 首先，若 $0\le x_j,y_j\le1$，由
-$$
-x_j=\int_0^1\mathbf1_{\{x_j>t\}}\,dt
-\notag
-$$
-及 $\eqref{rip-flat}$，有
-$$
-\left|\left\langle\sum_{j\in J_1}x_ju_j,\sum_{j\in J_2}y_ju_j\right\rangle\right|
-\le\eta\sqrt{|J_1||J_2|}.
-\notag
-$$
-再设 $x,y$ 非负且 $\|x\|_2=\|y\|_2=1$. 将系数分层
-$$
-J_{1,\nu}=\{j\in J_1:2^{-\nu}\lt x_j\le2^{1-\nu}\},
-\qquad \nu\ge1,
-\notag
-$$
-对 $y$ 类似定义 $J_{2,\nu}$. 因
-$$
-\sum_{\nu\ge1}4^{-\nu}|J_{i,\nu}|\le1,
-\notag
-$$
-令 $t=\lfloor3+\log k/(2\log2)\rfloor$，Cauchy–Schwarz 不等式给出
-$$
-\sum_{\nu\ge1}2^{-\nu}|J_{i,\nu}|^{1/2}
-\le\sqrt t+2^{-t}\sqrt k\le\sqrt t+\frac14.
-\notag
-$$
-于是
-$$
-\left|\left\langle\sum_{J_1}x_ju_j,\sum_{J_2}y_ju_j\right\rangle\right|
-\le4\eta\left(\sqrt t+\frac14\right)^2
-\le5.5\eta\log k.
-\label{rip-nonnegative}
-$$
-最后一个数值不等式由 $k\ge2^{10}$ 得到.</p>
+<h2>Gram 矩阵的分块</h2>
 
-<p>对一般复系数，将 $J_i$ 各分成 $s$ 个大小至多为 $k$ 的集合，再把每个复数分成实部正负及虚部正负四个非负部分. 这四个部分的平方和等于原复数模的平方. 对每对部分应用 $\eqref{rip-nonnegative}$，再用 Cauchy–Schwarz，不相交支撑 $|J_i|\le sk$ 上得到
+<p>现在来证明命题2. 任取至多 $K$ 列，按 $a$ 分组. 记非空的各组为
 $$
-\left|\left\langle\sum_{J_1}x_ju_j,\sum_{J_2}y_ju_j\right\rangle\right|
-\le22s\eta(\log k)\|x\|_2\|y\|_2.
-\label{rip-complex-bilinear}
+\{a_i\}\times B_i,\qquad
+|B_1|\le\cdots\le|B_s|,\qquad \sum_i|B_i|\le K.
 $$
-这里每一侧共有 $4s$ 部分，故两次 Cauchy–Schwarz 合计产生因子 $4s$.</p>
-
-<p>设 $x$ 的支撑包含于大小为 $2q$ 的集合 $J$，其中 $q=sk$. 对 $J=J_1\sqcup J_2$、$|J_1|=|J_2|=q$ 的全部有序划分取平均，记为 $\mathbb E_J$. 每对不同指标 $(i,j)$ 落入 $J_1\times J_2$ 的概率为 $q/[2(2q-1)]$，所以
-$$
-\|\Phi x\|_2^2-\|x\|_2^2
-=\frac{2(2q-1)}q\,
-\mathbb E_J\left\langle\sum_{J_1}x_ju_j,\sum_{J_2}x_ju_j\right\rangle.
-\notag
-$$
-由 $\|x_{J_1}\|_2\|x_{J_2}\|_2\le\|x\|_2^2/2$，再用 $\eqref{rip-complex-bilinear}$，即得 $44s\eta\log k$ 的结论. 若 $N\lt2q$，用 $2q$ 个位置中的零系数补足同一平均计算即可.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p><i>引理1的证明.</i> 由 coherence 假设及 $\eqref{rip-absolute-flat}$，
-$$
-\left|\left\langle\sum_{J_1}u_j,\sum_{J_2}u_j\right\rangle\right|
-\le\min\left(\delta k,\frac{|J_1||J_2|}{k}\right)
-\le\sqrt\delta\sqrt{|J_1||J_2|}.
-\notag
-$$
-应用引理3即可.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>加法组合的记号与引用结果</h2>
-
-<p>对加法交换群中的集合，记
-$$
-A+B=\{a+b:a\in A,b\in B\},
-\qquad A-B=\{a-b:a\in A,b\in B\}.
-\notag
-$$
-对 $b\in\mathbb F_p$，记 $bA=\{ba:a\in A\}$. 本文在 $\mathbb F_p$ 上均使用计数测度
-$$
-\|f\|_q=\left(\sum_x|f(x)|^q\right)^{1/q},
-\qquad (f*g)(x)=\sum_y f(y)g(x-y).
-\notag
-$$
-于是
-$$
-E(A,B)=E(A,-B)=\|\mathbf1_A*\mathbf1_B\|_2^2,
-\qquad E(A,A)\le|A|^3.
-\notag
-$$</p>
-
-<p class="thm"><b>引理4</b> (Plünnecke–Ruzsa 估计的一个特例，[1, 引理4])<b>.</b> 对加法交换群中任意有限非空集合 $A$，
-$$
-|A+A|\le\frac{|A-A|^2}{|A|}.
-\label{rip-pr}
-$$</p>
-
-<p>若 $F\subset A\times A$，记限制和集
-$$
-A+_F A=\{a+a':(a,a')\in F\}.
-\notag
-$$
-原文以下列形式使用 Balog–Szemerédi–Gowers 引理.</p>
-
-<p class="thm"><b>引理5</b> ([1, 引理5，引用 Tao–Vu 的引理2.30])<b>.</b> 设 $G$ 为加法交换群，$A\subset G$ 为有限非空集合，$K\ge1$. 若 $E(A,A)\ge|A|^3/K$，则存在 $F\subset A\times A$，使
-$$
-|F|\ge\frac{|A|^2}{2K},\qquad |A+_F A|\le2K|A|.
-\notag
-$$</p>
-
-<p class="thm"><b>引理6</b> (Bourgain–Garaev，[1, 引理6])<b>.</b> 设 $G$ 为加法交换群，$A\subset G$ 为有限非空集合，$L\ge1$，$F\subset A\times A$，且
-$$
-|F|\ge|A|^2/L,\qquad |A+_F A|\le L|A|.
-\notag
-$$
-则存在 $A'\subset A$，满足
-$$
-|A'|\ge\frac{|A|}{10L},\qquad |A'-A'|\le10^4L^9|A|.
-\notag
-$$</p>
-
-<p class="thm"><b>推论1</b> ([1, 推论1])<b>.</b> 若 $E(A,A)\ge|A|^3/K$，则存在 $A'\subset A$，使
-$$
-|A'|\ge\frac{|A|}{20K},\qquad |A'-A'|\le10^7K^9|A|.
-\label{rip-bsg}
-$$</p>
-
-<p>推论1由前两引理取 $L=2K$ 得到. 下面的另一项输入控制一个集合与其不同伸缩之间的平均能量.</p>
-
-<p class="thm"><b>命题3</b> (Bourgain，[1, 命题3，引用其参考文献10的定理C])<b>.</b> 存在绝对常数 $0\lt c_0\lt1$，使得对任意素数 $p$、非空集合 $A\subset\mathbb F_p$、$T\subset\mathbb F_p^*$，若 $|A|\ge|T|$，则
-$$
-\sum_{b\in T}E(A,bA)
-\ll\min\left(\frac p{|A|},|T|\right)^{-c_0}|A|^3|T|.
-\label{rip-bourgain-energy}
-$$
-原文注记5指出，由 Bourgain–Glibichuk 的显式版本可取 $c_0=1/10430$. 隐含常数为绝对常数.</p>
-
-<p class="thm"><b>推论2</b> ([1, 推论2])<b>.</b> 若 $A\subset\mathbb F_p$ 非空，$\lambda\colon\mathbb F_p\to[0,\infty)$ 满足 $\sum_b\lambda(b)=1$，则
+在这些列的 Gram 矩阵中，对角块都是单位矩阵. 记第 $i$ 个块行中对角块左边的部分为 $H_i$. 若将系数向量相应地写成 $z=(z_1,\ldots,z_s)$，则
 $$
 \begin{aligned}
-&\sum_{b\ne0}\lambda(b)\|\mathbf1_A*\mathbf1_{bA}\|_2\\
-&\quad\ll\left(\|\lambda\|_2+|A|^{-1/2}+|A|^{1/2}p^{-1/2}\right)^{c_0}|A|^{3/2}.
+\big|\|\Psi z\|_2^2-\|z\|_2^2\big|
+&=\left|2\operatorname{Re}\sum_i\langle z_i,H_i(z_1,\ldots,z_{i-1})\rangle\right|\\
+&\le 2\left(\sum_i\|H_i\|_{2\to2}^2\right)^{1/2}\|z\|_2^2.
 \end{aligned}
-\label{rip-weighted-energy}
-$$</p>
+\tag{6}
+$$
+这里将 $z$ 在其余各列上的坐标补成了零. 最后一步用了 $\|(z_1,\ldots,z_{i-1})\|_2\le\|z\|_2$ 及 Cauchy–Schwarz 不等式.</p>
 
-<p><i>证明.</i> 对任意非空 $T\subset\mathbb F_p^*$，若 $|T|\le|A|$，直接应用命题3. 若 $|T|>|A|$，则将 $T$ 分成大小介于 $|A|/2$ 与 $|A|$ 之间的块，块数至多为 $2|T|/|A|$. 对各块应用命题3，再求和，得到
+<p>固定 $i$，简记 $a=a_i$，$B=B_i$，$b=|B|$，$H=H_i$. $H$ 至多有 $bK$ 项，每项模长 $1/Q$. 如果用 Hilbert–Schmidt 范数估计，就得到
 $$
-\sum_{b\in T}E(A,bA)
-\ll\min\left(|A|,|T|,\frac p{|A|}\right)^{-c_0}|A|^3|T|.
-\notag
+\|H\|_{2\to2}^2\le\|H\|_{\rm HS}^2\le\frac{bK}p.
+\tag{7}
 $$
-令 $h=c_0/2$，再用 Cauchy–Schwarz，有
+对 $i$ 求和再开方，只得到上界 $K/Q$. 此时我们还没有用到 $H$ 中任何一项的相位. 不妨先算出 $HH^*$，然后再取 Hilbert–Schmidt 范数.</p>
+
+<p>对 $C\subseteq\mathbb F_p$ 记 $S_C(t):=\sum_{c\in C}e_p(tc)$. 对 $j\lt i$，令
 $$
-\sum_{b\in T}\|\mathbf1_A*\mathbf1_{bA}\|_2
-\ll|A|^{3/2}\big[(|A|^{-h}+(|A|/p)^h)|T|+|T|^{1-h}\big].
-\notag
+C_j:=B_j,\quad c_j:=|C_j|,\quad w_j:=\frac{c_j}K,
+\quad \theta_j:=\frac1{2(a-a_j)}.
 $$
-将非零元素排列为 $b_1,\ldots,b_{p-1}$，使 $w_j=\lambda(b_j)$ 递减，补 $w_p=0$. 对前 $j$ 项使用上式，再作 Abel 求和，得到
+注意 $c_j\le b$，$\sum_jw_j\le1$. 由 $(3)$，计算 $HH^*$ 时 $\omega(a_j-a)$ 正好消去，且
 $$
-\sum_{b\ne0}\lambda(b)\|\mathbf1_A*\mathbf1_{bA}\|_2
-\ll|A|^{3/2}\left[|A|^{-h}+(|A|/p)^h+\sum_{j=1}^{p-1}w_jj^{-h}\right].
-\notag
+(x+h-c)^2-(x-c)^2=2xh+h^2-2ch.
 $$
-记 $t=\|\lambda\|_2$、$u=t^{-2}$. 因 $\sum w_j\le1$、$\sum w_j^2\le t^2$，
+对任意 $x,h\in\mathbb F_p$，令
 $$
 \begin{aligned}
-\sum_{j\le u}w_jj^{-h}
-&\le t\left(\sum_{j\le u}j^{-c_0}\right)^{1/2}
-\ll tu^{(1-c_0)/2}=t^{c_0},\\
-\sum_{j>u}w_jj^{-h}&\le u^{-h}=t^{c_0}.
+g_j(x,h)&:=e_p\big(\theta_j(xh+h^2/2)\big)
+\frac{S_{C_j}(-\theta_j h)}{c_j},\\
+F(x,h)&:=\sum_{j\lt i}w_jg_j(x,h).
 \end{aligned}
-\notag
-$$
-代入后即得结论.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<h2>直积集合中的和集估计</h2>
-
-<p>映射
-$$
-\sum_{j=1}^r x_j(2M)^{j-1}\longmapsto(x_1,\ldots,x_r)
-\notag
-$$
-将 $\mathcal B$ 与 $\mathcal C_{M,r}=\{0,\ldots,M-1\}^r$ 对应起来. 两个数字相加至多为 $2M-2$，故没有进位. 又两个 $\mathcal B$ 中的整数之和小于 $p$，故模 $p$ 的加法关系与整数加法关系一致. 该映射保持四项加法关系，因而是 Freiman 同构. 对 $B_1,B_2\subset\mathcal B$，它保持 $|B_1+B_2|$.</p>
-
-<p class="thm"><b>定理5</b> ([1, 定理5])<b>.</b> 设 $M\ge2$，$r$ 为非负整数. 令 $\tau=\tau_M$ 为方程
-$$
-M^{-2\tau}+(1-M^{-1})^\tau=1
-\label{rip-tau}
-$$
-的唯一解. 则 $1/2\lt\tau\lt1$，且对任意 $A,B\subset\mathcal C_{M,r}$，
-$$
-|A+B|\ge(|A||B|)^\tau.
-\label{rip-product-sumset}
+\tag{8}
 $$</p>
 
-<p>原文通过两个数值引理证明定理5. 对正整数 $K,L$，一条 UR-path 是从 $(0,0)$ 到 $(K-1,L-1)$ 的格点路径，每步将一个坐标增加 $1$.</p>
-
-<p class="thm"><b>引理7</b> ([1, 引理7])<b>.</b> 若 $KL\le M^2$，$u_0\ge\cdots\ge u_{K-1}\ge0$，$v_0\ge\cdots\ge v_{L-1}\ge0$，则存在一条 UR-path $((i_n,j_n))_{n=1}^{K+L-1}$，使
+<p>当 $x,x+h\in B$ 时就有 $(HH^*)_{x+h,x}=(K/p)F(x,h)$. 用 $\mathbb E_B$ 表示在 $x,x+h\in B$ 的 $b^2$ 对 $(x,h)$ 上取平均. 由
 $$
-\sum_{n=1}^{K+L-1}(u_{i_n}v_{j_n})^\tau
-\ge\left(\sum_i u_i\right)^\tau\left(\sum_jv_j\right)^\tau.
-\label{rip-path}
+\|H\|_{2\to2}^4\le\|HH^*\|_{\rm HS}^2
+=\left(\frac{bK}p\right)^2\mathbb E_B|F|^2,
+$$
+我们只须证明
+$$
+b\ge p^{1/3}\quad\Longrightarrow\quad
+\mathbb E_B|F|^2\le R^{-2/25}p^{o(1)}.
+\tag{9}
+$$
+事实上，$b\lt p^{1/3}$ 的各组总共至多有 $p^{1/3}|\mathcal A|\le p^{17/48}$ 列. 对这些组用 $(7)$，其余的用 $(9)$，得到
+$$
+\sum_i\|H_i\|_{2\to2}^2
+\le\frac{K^2}p\left(\frac{p^{17/48}}K+R^{-1/25}p^{o(1)}\right).
+$$
+代入 $(6)$ 即得 $(5)$.</p>
+
+<p>再看 $(8)$. 如果只有一个 $j$，前面的指数因子在取模后就消失了，只能靠 $S_{C_j}$ 的抵消. 反过来，如果每个 $C_j$ 都很小，单看一个 $S_{C_j}$ 就不合算了. 但此时每个 $w_j$ 也很小，我们还可以对 $j$ 求和. 这两种情形分别用到 $\mathcal B$ 和 $\mathcal A$ 的性质.</p>
+
+<h2>先对一次项的系数求和</h2>
+
+<p>对有限集 $D\subseteq\mathbb F_p$，记
+$$
+r_D(h):=\#\{(x,y)\in D^2:y-x=h\},\qquad
+E(D):=\sum_h r_D(h)^2.
+$$
+$E(D)$ 称为 $D$ 的 <i>加性能量</i>. 展开四次方，由字符正交性，
+$$
+\sum_{t\in\mathbb F_p}|S_D(t)|^4=pE(D).
+$$
+开头例子中的等差数列有 $E(D)\asymp |D|^3$. 我们需要 $\mathcal B$ 中任意一个足够大的子集都没有这么大的能量.</p>
+
+<p class="thm"><b>引理3</b> (数字集的加性能量)<b>.</b> 若 $D\subseteq\mathcal B$，$|D|\ge Q/R$，则
+$$
+E(D)\ll R^{-11/10}|D|^3.
+\tag{10}
 $$</p>
 
-<p><i>证明.</i> 对 $K+L$ 归纳. 若一个数列全为零，结论直接成立. 其余情形可将两个数列分别归一化为总和 $1$. $K=1$ 或 $L=1$ 时，由 $0\lt\tau\lt1$ 有结论. 归纳步骤分别考虑第一步向右或向上. 若所有路径和的最大值为 $S$，则
-$$
-S\ge(u_0v_0)^\tau+
-\max\big((1-u_0)^\tau,(1-v_0)^\tau\big).
-\notag
-$$
-令 $w=\sqrt{u_0v_0}$. 由 $u_0\ge1/K$、$v_0\ge1/L$，有 $w\ge1/M$. 又 $\min(u_0,v_0)\le w$，故
-$$
-S\ge w^{2\tau}+(1-w)^\tau.
-\notag
-$$
-函数 $f(x)=x^{2\tau}+(1-x)^\tau-1$ 在 $(0,1)$ 上满足 $f'''\lt0$，并在 $0,1/M,1$ 为零. Rolle 定理保证它在这三点以外没有零点. 对充分接近 $1$ 的 $x\lt1$，$f(x)>0$，于是 $f(x)\ge0$ 对 $x\in[1/M,1]$ 成立. 因而 $S\ge1$.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p class="thm"><b>引理8</b> ([1, 引理8])<b>.</b> 对任意非负数 $U_0,\ldots,U_{M-1},V_0,\ldots,V_{M-1}$，
-$$
-\sum_{\mu=0}^{2M-2}\max_{\substack{\kappa+\lambda=\mu\\0\le\kappa,\lambda\le M-1}}
-(U_\kappa V_\lambda)^\tau
-\ge\left(\sum_\kappa U_\kappa\right)^\tau
-\left(\sum_\lambda V_\lambda\right)^\tau.
-\label{rip-numerical}
-$$</p>
-
-<p><i>证明.</i> 分别排序为 $u_i=U_{\pi_i}$、$v_j=V_{\sigma_j}$，其中 $u_i,v_j$ 递减. 取引理7给出的路径，记
-$$
-P_n=\{\pi_{i_1},\ldots,\pi_{i_n}\},\qquad
-Q_n=\{\sigma_{j_1},\ldots,\sigma_{j_n}\}.
-\notag
-$$
-路径的第 $n$ 个顶点满足 $i_n+j_n=n-1$，所以
-$$
-|P_n+Q_n|\ge|P_n|+|Q_n|-1=i_n+j_n+1=n.
-\notag
-$$
-这里使用整数有限集的初等不等式 $|P+Q|\ge|P|+|Q|-1$，可将两个递增数列从最小和到最大和依次相加得到. 集合 $P_n+Q_n$ 随 $n$ 递增，故可依次选出互不相同的 $\mu_n\in P_n+Q_n$. 每个 $\mu_n$ 都有表示 $\kappa+\lambda$，其中
-$$
-U_\kappa\ge u_{i_n},\qquad V_\lambda\ge v_{j_n}.
-\notag
-$$
-对这些互异的 $\mu_n$ 求和，再用引理7，即得结论.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p><i>定理5的证明.</i> 对 $r$ 归纳，$r=0$ 时直接成立. 沿最后一个坐标分层，记 $A_i,B_j\subset\mathcal C_{M,r-1}$ 为相应截面，$D_n$ 为 $D=A+B$ 的第 $n$ 层. 若 $i+j=n$，则 $A_i+B_j\subset D_n$. 由归纳假设及引理8，
+<p>这个引理留到后面证明. 现在设 $c_j\ge Q/R$，则 $b\ge c_j\ge Q/R$. 由 Cauchy–Schwarz 不等式，
 $$
 \begin{aligned}
-|A+B|&=\sum_n|D_n|
-\ge\sum_n\max_{i+j=n}|A_i+B_j|\\
-&\ge\sum_n\max_{i+j=n}(|A_i||B_j|)^\tau
-\ge\left(\sum_i|A_i|\right)^\tau
-\left(\sum_j|B_j|\right)^\tau.
+\mathbb E_B|g_j|^2
+&=\frac1{b^2c_j^2}\sum_h r_B(h)|S_{C_j}(-\theta_jh)|^2\\
+&\le\frac{\sqrt{pE(B)E(C_j)}}{b^2c_j^2}
+\ll\frac Q{\sqrt{bc_j}}R^{-11/10}\le R^{-1/10}.
 \end{aligned}
-\notag
 $$
-这就是 $\eqref{rip-product-sumset}$.</p>
+因 $\sum_jw_j\le1$，由三角不等式，这些 $j$ 对应的和也满足同一个均方估计. 这比 $(9)$ 要求的稍强一些.</p>
 
-<p class="proof-box">$\Box$</p>
+<h2>再对二次项的系数求和</h2>
 
-<p>令 $T=\max\mathcal B$，则 $T-\mathcal B=\mathcal B$. 因此，对 $B\subset\mathcal B$，集合 $T-B$ 仍包含于 $\mathcal B$，且
+<p>只剩 $c_j\lt Q/R$ 的各项. 由于已经排过序，不妨设它们的下标是 $1,\ldots,l$. 写
 $$
-|B-B|=|B+(T-B)|\ge|B|^{2\tau}.
-\label{rip-strong-difference}
-$$
-对本构造所取的 $M$，有
-$$
-2\tau-1\ge\frac{4\beta}{5}.
-\label{rip-tau-lower}
-$$
-补出原文此处的数值计算. 令 $\tau_0=1/2+2\beta/5$、$h=1/M$. 因 $\beta\le1/16$，$M\ge2^{15}$，
-$$
-\begin{gathered}
-h^{2\tau_0}=h\,2^{-(4/5)(1-\beta)}\ge2^{-4/5}h,\\
-1-(1-h)^{\tau_0}\le\frac{\tau_0h}{1-h}
-\le\frac{21h}{40(1-2^{-15})}\lt2^{-4/5}h.
-\end{gathered}
-\notag
-$$
-方程 $\eqref{rip-tau}$ 左端随 $\tau$ 严格递减，故 $\tau>\tau_0$.</p>
-
-<p class="thm"><b>推论3</b> ([1, 推论3])<b>.</b> 若 $B\subset\mathcal B$、$|B|>p^{1/4}$，则
-$$
-|B-B|\ge p^{\beta/5}|B|.
-\notag
-$$
-这由 $\eqref{rip-strong-difference}$、$\eqref{rip-tau-lower}$ 立即得到.</p>
-
-<p class="thm"><b>推论4</b> ([1, 推论4])<b>.</b> 固定 $m$，对充分大的素数 $p=p(m)$，若 $S\subset\mathcal B$、$|S|\ge p^{1/3}$，则
-$$
-E(S,S)\le p^{-\beta/50}|S|^3.
-\label{rip-energy-cor4}
+P_j(x,h):=\sum_{\nu=1}^jw_\nu g_\nu(x,h),\qquad P_0:=0.
 $$</p>
 
-<p><i>证明.</i> 写 $E(S,S)=|S|^3/K$. 若 $K\le p^{\beta/50}$，由推论1得到 $B\subset S$，使
+<p>固定 $h$ 看 $x$，$P_j$ 是一个指数和，频率为 $h\theta_\nu$. 展开 $|P_j|^{2m}$ 后，频率就变成了 $h\xi$，其中
 $$
-|B|\ge\frac{|S|}{20K}\ge\frac1{20}p^{1/3-\beta/50},
-\qquad
-\frac{|B-B|}{|B|}\le2\cdot10^8K^{10}\le2\cdot10^8p^{\beta/5}.
-\notag
+\xi=\theta_{\nu_1}+\cdots+\theta_{\nu_m}
+-\theta_{\nu_{m+1}}-\cdots-\theta_{\nu_{2m}}.
 $$
-另一方面，由 $\eqref{rip-strong-difference}$、$\eqref{rip-tau-lower}$，
-$$
-\frac{|B-B|}{|B|}
-\ge\frac1{20}p^{(1/3-\beta/50)4\beta/5}.
-\notag
-$$
-由于
-$$
-\left(\frac13-\frac\beta{50}\right)\frac{4\beta}{5}-\frac\beta5
-=\frac\beta{15}-\frac{2\beta^2}{125}>0,
-\notag
-$$
-对充分大的 $p$ 矛盾. 所以 $K>p^{\beta/50}$，得到结论. 此处保留 $\eqref{rip-strong-difference}$ 的指数即可吸收推论1中的数值常数.</p>
+当 $h\ne0$ 时，两个频率相同，当且仅当相应的 $\xi$ 相同. 各项的 $w_\nu$ 未必相等，所以我们要问，给定 $\xi$，上面这些表示的总权重有多大？</p>
 
-<p class="proof-box">$\Box$</p>
-
-<h2>引理2的证明</h2>
-
-<p>由 $\eqref{rip-gauss}$，取复共轭后，只需证明
+<p class="thm"><b>引理4</b> (倒数和)<b>.</b> 固定 $a\in\mathcal A$，在 $\mathcal A\setminus\{a\}$ 上给定非负权重 $w(u)$，记 $\theta(u):=1/(2(a-u))$. 令
 $$
-\left|\sum_{\substack{(a_1,b_1)\in\Omega_1,(a_2,b_2)\in\Omega_2\\a_1\ne a_2}}
-\left(\frac{a_1-a_2}{p}\right)
-e_p\left(\frac{(b_1-b_2)^2}{4(a_1-a_2)}\right)\right|
-\le p^{1-\varepsilon_1}.
-\label{rip-phase-target}
-$$
-当 $a_1=a_2$ 时，因 $\Omega_1,\Omega_2$ 不相交，相应的两个 $b$ 不同，列内积为零. 以下所有含 $(a_1-a_2)^{-1}$ 的和均排除 $a_2=a_1$.</p>
-
-<p>记 $\Omega_i(a)=\{b:(a,b)\in\Omega_i\}$. 按纤维大小的二次幂将每一侧分层. 对一对分层块，记对应的 $a$ 集合为 $A_i$，并有
-$$
-M_i/2\le|\Omega_i(a)|\lt M_i\quad(a\in A_i),
-\qquad |A_i|M_i\le2\sqrt p.
-\label{rip-balanced}
-$$
-相应的双重和记为 $S(A_1,A_2)$. 共有 $O((\log p)^2)$ 对分层块.</p>
-
-<p>若任一侧 $|A_i|M_i\lt p^{1/2-\gamma/10}$，则直接计数给出
-$$
-|S(A_1,A_2)|\le2p^{1-\gamma/10}.
-\notag
-$$
-其余情形可对两侧同时假设
-$$
-M_i\ge p^{1/2-\alpha-\gamma/10}.
-\label{rip-large-fibre}
-$$
-特别地，每个非空纤维的大小至少为 $p^{1/3}$.</p>
-
-<h3>二次指数和与能量</h3>
-
-<p class="thm"><b>引理9</b> ([1, 引理9])<b>.</b> 对 $\theta\in\mathbb F_p^*$、$B_1,B_2\subset\mathbb F_p$，
-$$
-\begin{aligned}
-&\left|\sum_{b_1\in B_1,b_2\in B_2}e_p\big(\theta(b_1-b_2)^2\big)\right|\\
-&\quad\le|B_1|^{1/2}|B_2|^{1/2}
-E(B_1,B_1)^{1/8}E(B_2,B_2)^{1/8}p^{1/8}.
-\end{aligned}
-\label{rip-lemma9}
-$$</p>
-
-<p><i>证明.</i> 记左侧的和为 $W$. 先用 Cauchy–Schwarz 不等式，有
-$$
-|W|^2\le |B_1|\sum_{b_2,b_2'\in B_2}
-e_p\big(\theta(b_2^2-(b_2')^2)\big)
-\sum_{b_1\in B_1}e_p\big(-2\theta b_1(b_2-b_2')\big).
-\notag
-$$
-再对 $(b_2,b_2')$ 使用 Cauchy–Schwarz，得到
-$$
-|W|^4\le |B_1|^2|B_2|^2
-\sum_{b_2,b_2'\in B_2}
-\left|\sum_{b_1\in B_1}e_p\big(-2\theta b_1(b_2-b_2')\big)\right|^2.
-\notag
-$$
-展开平方，按两个差值分别求和，即得
-$$
-|W|^4\le|B_1|^2|B_2|^2
-\sum_{x,y}\lambda_x\mu_y e_p(-2\theta xy),
-\notag
-$$
-其中 $\lambda=\mathbf1_{B_1}*\mathbf1_{-B_1}$、$\mu=\mathbf1_{B_2}*\mathbf1_{-B_2}$. 再用 Cauchy–Schwarz 及字符正交性，
-$$
-\left|\sum_{x,y}\lambda_x\mu_y e_p(-2\theta xy)\right|^2
-\le\|\lambda\|_2^2\sum_x\left|\sum_y\mu_y e_p(-2\theta xy)\right|^2
-=p\|\lambda\|_2^2\|\mu\|_2^2.
-\notag
-$$
-由 $\|\lambda\|_2^2=E(B_1,B_1)$、$\|\mu\|_2^2=E(B_2,B_2)$，取八次方根即得结论.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p>将引理9用于两个纤维，结合 $\eqref{rip-hereditary-energy}$，得到
-$$
-|S(A_1,A_2)|
-\le4(|A_1||A_2|)^{1/8}p^{1-\gamma/4}.
-\notag
-$$
-若两个 $|A_i|$ 都小于 $p^{\gamma/2}$，右端至多为 $4p^{1-\gamma/8}$. 否则交换两侧，可设
-$$
-|A_2|\ge p^{\gamma/2}.
-\label{rip-many-a}
-$$
-固定 $a_1\in A_1$，对 $B\subset\mathbb F_p$ 定义
-$$
-T_{a_1}(A_2,B)=
-\sum_{\substack{b_1\in B,\ a_2\in A_2\setminus\{a_1\}\\b_2\in\Omega_2(a_2)}}
-\left(\frac{a_1-a_2}{p}\right)
-e_p\left(\frac{(b_1-b_2)^2}{4(a_1-a_2)}\right).
-\label{rip-T}
-$$</p>
-
-<h3>小差集上的指数和</h3>
-
-<p class="thm"><b>引理10</b> ([1, 引理10])<b>.</b> 在引理2的条件下，设 $\eqref{rip-balanced}$、$\eqref{rip-many-a}$ 成立，$a_1\in A_1$. 若
-$$
-p^{1/2-6\alpha}\le|B|\le p^{1/2},
-\qquad |B-B|\le p^{28\alpha}|B|,
-\label{rip-small-difference}
+\lambda(\xi):=
+\sum_{\substack{u_1,\ldots,u_{2m}\in\mathcal A\setminus\{a\}\\
+\sum_{\nu=1}^m(\theta(u_\nu)-\theta(u_{\nu+m}))=\xi}}
+\prod_{\nu=1}^{2m}w(u_\nu).
 $$
 则
 $$
-|T_{a_1}(A_2,B)|\le|B|p^{1/2-\varepsilon_2},
-\qquad
-\varepsilon_2=\frac{c_0\gamma}{20}-\frac{42\alpha}{m}.
-\label{rip-lemma10}
+\|\lambda\|_\infty=\lambda(0)
+\le p^{o(1)}\left(\sum_u w(u)^2\right)^m.
+\tag{11}
 $$</p>
 
-<p>先依照原文，用引理10完成引理2，再证明引理10.</p>
+<p>引理4的证明也暂且推后. 还有一个问题，即使 $\xi$ 取遍很多不同的值，怎么利用这一点呢？我们先算一个混合四次矩. 对 $C,B\subseteq\mathbb F_p$，记
+$$
+E_t(C,B):=\#\{(c,c',x,x')\in C^2\times B^2:c-c'=t(x-x')\}.
+$$
+对任意 $\theta\ne0$，字符正交性给出
+$$
+\sum_h |S_C(-\theta h)|^2 |S_B(\xi h)|^2
+=pE_{\xi/\theta}(C,B).
+\tag{12}
+$$
+如果只用 $E_t(C,B)\le |C||B|^2$，就白费了引理4. 这里要用到下面的定理.</p>
 
-<h3>从引理10推出引理2</h3>
+<p class="thm"><b>定理5</b> (<a href="https://arxiv.org/pdf/1705.06581#page=28" target="_blank">Murphy–Petridis</a>，定理17的特例)<b>.</b> 设 $p$ 为素数，$D\subseteq\mathbb F_p$，$p^{1/3}\le|D|\le p^{2/3}$. 对任意 $X\subseteq\mathbb F_p^\times$，有
+$$
+\sum_{t\in X} E_t(D,D)\ll |D|^3 |X|^{2/3}.
+$$</p>
 
-<p>固定 $a_1$，在 $\Omega_1(a_1)$ 中取一个按包含关系极大的子集 $B_0$，使 $\eqref{rip-lemma10}$ 的结论成立. 空集满足该估计，所以这样的极大集合存在. 记 $B_1=\Omega_1(a_1)\setminus B_0$. 由引理9，使用 $E(\Omega_2(a_2),\Omega_2(a_2))\le M_2^3$，有
+<p>我们只在 $p^{1/3}\le b\le K$，$C\subseteq\mathbb F_p$，$|C|\le b$ 时使用这个结果. 取 $D=B\cup C$，则 $|D|\le2p^{3/5}\le p^{2/3}$ 对充分大的 $p$ 成立. 由 $E_t(C,B)\le E_t(D,D)$ 及 $E_0(C,B)=|C|b^2\le b^3$，定理5的估计对混合能量仍成立，而且可以包括 $0$. 给定 $\theta\ne0$ 和非负函数 $\lambda$，将估计用于 $\{\xi/\theta:\lambda(\xi)>s\}$，再用 Hölder 不等式，得到
 $$
 \begin{aligned}
-|T_{a_1}(A_2,B_1)|
-&\le |A_2||B_1|^{1/2}E(B_1,B_1)^{1/8}M_2^{7/8}p^{1/8}\\
-&\le2|B_1|^{1/2}E(B_1,B_1)^{1/8}p^{9/16+\alpha/8}.
+\sum_\xi\lambda(\xi)E_{\xi/\theta}(C,B)
+&\ll b^3\int_0^{\|\lambda\|_\infty}
+|\{\xi:\lambda(\xi)>s\}|^{2/3}\,ds\\
+&\ll b^3\|\lambda\|_1^{2/3}\|\lambda\|_\infty^{1/3}.
 \end{aligned}
-\label{rip-residual}
+\tag{13}
 $$
-第二步使用 $|A_2|M_2\le2\sqrt p$ 及 $|A_2|\le p^\alpha$.</p>
+这里及以下的 $\ell^q$ 范数都用计数测度.</p>
 
-<p>这里用能量分界
-$$
-E(B_1,B_1)\le p^{-5\alpha/2}M_1^3.
-\label{rip-cutoff}
-$$
-这一数值选择用于补足原文应用推论1时的集合大小换算，计算见附录. 若 $\eqref{rip-cutoff}$ 不成立，则由 $E(B_1,B_1)\le|B_1|^3$，有
-$$
-|B_1|>p^{-5\alpha/6}M_1,
-\qquad E(B_1,B_1)>p^{-5\alpha/2}|B_1|^3.
-\notag
-$$
-推论1以 $K=p^{5\alpha/2}$ 给出 $B_1'\subset B_1$，满足
-$$
-|B_1'|\ge\frac{M_1}{20p^{10\alpha/3}}\ge p^{1/2-6\alpha},
-\qquad
-|B_1'-B_1'|\le p^{28\alpha}|B_1'|.
-\notag
-$$
-又 $|B_1'|\le|\Omega_1(a_1)|\le\sqrt p$，故可应用引理10. 因 $T$ 对 $B$ 可加，三角不等式说明 $B_0\cup B_1'$ 仍满足 $\eqref{rip-lemma10}$ 的结论，与极大性矛盾.</p>
+<h3>为什么要多留两次方？</h3>
 
-<p>所以 $\eqref{rip-cutoff}$ 必须成立. 代入 $\eqref{rip-residual}$，得
+<p>要把 $(12)$ 用到 $P_l$ 上，我们希望在展开 $|P_l|^{2m}$ 之前，手里还留有一个 $|S_{C_j}(-\theta_j h)|^2$. 为此考虑 $2m+2$ 次矩. 将 $P_l^{m+1}$ 写成
 $$
-|T_{a_1}(A_2,B_1)|\le2M_1^{7/8}p^{9/16-3\alpha/16}.
-\notag
+P_l^{m+1}=\sum_{j=1}^l(P_j^{m+1}-P_{j-1}^{m+1}).
 $$
-加上 $B_0$ 的贡献，再对 $a_1$ 求和，由 $|A_1|M_1\le2\sqrt p$、$|A_1|\le p^\alpha$，得到
+将每个幂差分解，它的模长至多是
 $$
-|S(A_1,A_2)|\le2p^{1-\varepsilon_2}+4p^{1-\alpha/16}.
-\label{rip-block-bound}
+(m+1)w_j|g_j|\max(|P_j|,|P_{j-1}|)^m.
 $$
-由于
+再用 Cauchy–Schwarz 不等式及 $\sum w_j\le1$，就得到
 $$
-\varepsilon_2-\varepsilon_1=\frac\alpha m>0,
-\qquad \varepsilon_1\lt\frac\gamma{20}\le\frac\alpha{20},
-\notag
+|P_l|^{2m+2}\ll_m
+\sum_{j=1}^l w_j |g_j|^2\big(|P_j|^{2m}+|P_{j-1}|^{2m}\big).
+\tag{14}
 $$
-$\eqref{rip-block-bound}$ 以及前面两种情形的界均有严格的指数余量. 对充分大的 $p$，可吸收全部 $O((\log p)^2)$ 个分层块，得到 $\eqref{rip-phase-target}$，从而证明引理2.</p>
+这样做还有一个好处. 与 $|g_j|^2$ 相乘的两个部分和中，每一项的权重都不超过 $w_j$.</p>
+
+<p>固定 $j$ 以及 $P=P_j$ 或 $P_{j-1}$. 简记 $C=C_j$，$c=c_j$，$\theta=\theta_j$，$w=c/K$. 在引理4中，把 $P$ 所含各项的权重赋给相应的 $a_\nu$，其余权重都取零. 由 $(11)$ 和 $\sum_{\nu\le j}w_\nu^2\le w\sum_{\nu\le j}w_\nu\le w$，
+$$
+\|\lambda\|_1\le1,\qquad
+\|\lambda\|_\infty\le p^{o(1)}w^m.
+$$
+我们要估计 $\mathbb E_B(|g_j|^2|P|^{2m})$. 由于 $|g_j|$ 只依赖于 $h$，先去掉 $x+h\in B$ 的限制. 固定 $h$，在 $x\in B$ 上展开 $|P|^{2m}$. 由 $(8)$，除去 $e_p(xh\xi)$ 后，每一项系数的模长至多是相应 $2m$ 个权重的乘积. 故
+$$
+\sum_{x\in B}|P(x,h)|^{2m}
+\le\sum_\xi\lambda(\xi)|S_B(\xi h)|.
+$$</p>
+
+<p>对 $(h,\xi)$ 用一次 Cauchy–Schwarz 不等式，由 $(12)$ 得
+$$
+\begin{aligned}
+b^2\mathbb E_B\big(|g_j|^2|P|^{2m}\big)
+&\le\sum_{h,\xi}\lambda(\xi)
+\frac{|S_C(-\theta h)|^2}{c^2}|S_B(\xi h)|\\
+&\le\left(\frac pc\right)^{1/2}
+\left(\frac p{c^2}\sum_\xi\lambda(\xi)E_{\xi/\theta}(C,B)\right)^{1/2}\\
+&\ll p\left(\frac bc\right)^{3/2}w^{m/6}p^{o(1)}.
+\end{aligned}
+$$
+第二行第一个因子来自 $\sum_h|S_C(-\theta h)|^2=pc$，最后一行用了 $(13)$.</p>
+
+<p>此时就能看出 $m$ 应该取多大了. 由于 $p\le K^2$，$c\le b$，
+$$
+\frac p{b^2}\left(\frac bc\right)^{3/2}w^{m/6}
+=\frac p{K^2}\left(\frac cb\right)^{1/2}w^{m/6-2}
+\le w^{m/6-2}.
+$$
+只要 $m>12$ 就能得到一个正的指数. 我们取的 $m=24$，此时右端就是 $w^2\le R^{-2}$. 代回 $(14)$，得到
+$$
+\mathbb E_B|P_l|^{50}\le R^{-2}p^{o(1)},\qquad
+\mathbb E_B|P_l|^2\le R^{-2/25}p^{o(1)}.
+$$
+合并 $c_j\ge Q/R$ 时的估计，就证明了 $(9)$. 命题2的证明只剩下引理3、4.</p>
+
+<h2>数字集中的差集</h2>
+
+<p>先证引理3. $(4)$ 中只用了一半的数字，代价是列数损失了一个 $p^{1/d}$ 的因子. 我们换来了什么呢？</p>
+
+<p>两个这样的数相加，既不会进位，也不会超过 $p-1$. 于是 $\mathcal B$ 中四个数满足 $x+y=z+w$，当且仅当每一位都满足同样的等式. 所以计算任意子集的加性能量和差集大小时，可以直接在整数格点集
+$$
+\mathcal C_r:=\{0,1,\ldots,M-1\}^r
+$$
+中进行. 例如 $|\mathcal C_r-\mathcal C_r|=(2M-1)^r$，是 $|\mathcal C_r|$ 的 $(2-1/M)^r$ 倍. 换成一个任意形状的子集，还能得到类似的增长吗？</p>
+
+<p class="thm"><b>引理6</b> (<a href="https://arxiv.org/abs/1008.4535" target="_blank">原论文</a>，定理5的差集形式)<b>.</b> 令 $2\tau-1=9/(10d)$. 对任意 $r\ge0$ 及 $A,B\subseteq\mathcal C_r$，有
+$$
+|A-B|\ge(|A||B|)^\tau.
+\tag{15}
+$$</p>
+
+<p><i>证明.</i> 对 $r$ 归纳，$r=0$ 或有空集时显然. 将 $A,B,A-B$ 按最后一个坐标切片，把各自的非空截面的大小从大到小排列为
+$$
+u_1\ge u_2\ge\cdots,\qquad
+v_1\ge v_2\ge\cdots,\qquad
+z_1\ge z_2\ge\cdots.
+$$
+取 $A$ 的前 $i$ 个截面和 $B$ 的前 $j$ 个截面. 它们原来的末坐标两两作差，至少有 $i+j-1$ 个不同的值（将两列整数一列递增、一列递减，从最小差走到最大差即可）. 对每个这样的值，$A-B$ 相应的截面至少包含一对截面的差集. 由归纳假设，
+$$
+z_{i+j-1}\ge(u_i v_j)^\tau.
+$$
+因此只须证明，对两个长度都不超过 $M$ 的递减正数列，
+$$
+\sum_k\max_{i+j-1=k}(u_i v_j)^\tau
+\ge\left(\sum_i u_i\sum_j v_j\right)^\tau.
+\tag{16}
+$$</p>
+
+<p>对两列长度之和再作归纳. 若有一列只有一项，由 $\tau\lt1$ 即得. 将两列分别归一化为和为 $1$，不妨设 $x:=u_1\le v_1$. 单独取出 $k=1$ 这一项，然后从第一列中删去 $u_1$. 删去后左端的第 $k$ 项不超过原来的第 $k+1$ 项，故由归纳假设，原来的左端至少是
+$$
+(u_1v_1)^\tau+(1-u_1)^\tau
+\ge x^{2\tau}+(1-x)^\tau,\qquad 1/M\le x\le1.
+$$</p>
+
+<p>最后验证 $f(x):=x^{2\tau}+(1-x)^\tau-1$ 在这个区间上非负. 令 $h:=1/M=2^{1-d}$. 由 $d\ge49$，
+$$
+h^{2\tau-1}>2^{-9/10}>\frac{\tau}{1-h}
+\ge\frac{1-(1-h)^\tau}h,
+$$
+故 $f(h)>0$. 又 $f(0)=f(1)=0$，$f'(0)=-\tau$，所以 $(0,h)$ 内还有一个零点. 直接求导得 $f'''\lt0$ 于 $(0,1)$，由 Rolle 定理不可能再有第四个零点. 这就证明了 $(16)$，进而得到 $(15)$.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<h3>引理10的证明</h3>
+<p>差集大就能推出加性能量小吗？一般说来不行. 在这里重要的是 $(15)$ 对每个子集都成立. 我们引用下面这个版本的 Balog–Szemerédi–Gowers 定理.</p>
 
-<p>固定 $a_1$，记 $A_2^*=A_2\setminus\{a_1\}$、$q=|A_2^*|$. 由 $\eqref{rip-many-a}$，对充分大的 $p$，$q\ge p^{\gamma/2}/2$. 先对 $(a_2,b_2)$ 使用 Cauchy–Schwarz，Legendre 符号因模长为 $1$ 而消去. 由于这些指标总数不超过 $\sqrt p$，再用 Hölder 不等式，有
+<p class="thm"><b>定理7</b> (Schoen，见 <a href="https://arxiv.org/pdf/2308.10245" target="_blank">Reiher–Schoen</a>，定理1.1)<b>.</b> 设 $D$ 为交换群中的有限非空集合，$E(D)=|D|^3/L$. 则存在 $D'\subseteq D$，使得
 $$
-|T_{a_1}(A_2,B)|^2
-\le\sqrt p\,|B|^{2-2/m}H^{1/m},
-\qquad H=\sum_{b,b_1\in B}|F(b,b_1)|^m,
-\label{rip-holder-moment}
-$$
-其中
-$$
-F(b,b_1)=\sum_{\substack{a_2\in A_2^*\\b_2\in\Omega_2(a_2)}}
-e_p\left(\frac{b_1^2-b^2}{4(a_1-a_2)}
--\frac{b_2(b_1-b)}{2(a_1-a_2)}\right).
-\notag
-$$
-记 $C=B+B$、$D=B-B$. 换元 $x=b_1+b$、$y=b_1-b$，因为 $p$ 为奇素数，该换元单射. 将求和域扩大到 $C\times D$，再展开偶数次矩 $m$. 定义
-$$
-\lambda(\xi)=\#\left\{\begin{gathered}
-(a^{(1)},\ldots,a^{(m)})\in(A_2^*)^m:\\
-\displaystyle\sum_{i=1}^{m/2}\left(\frac1{a_1-a^{(i)}}-
-\frac1{a_1-a^{(i+m/2)}}\right)=\xi
-\end{gathered}\right\}.
-\label{rip-lambda}
-$$
-将展开式中 $b_2$ 求和的系数合并，存在 $|\epsilon_{y,\xi}|\le1$，使
-$$
-H\le M_2^m\left|\sum_{y\in D,\xi\in\mathbb F_p}
-\lambda(\xi)\epsilon_{y,\xi}\sum_{x\in C}e_p(xy\xi/4)\right|.
-\label{rip-moment-expansion}
-$$
-具体地，对固定 $y,\xi$，每个 $a$ 元组的 $b_2$ 元组至多为 $M_2^m$ 个，相应字符均为模长 $1$ 的数. 因而其系数模长至多为 $M_2^m\lambda(\xi)$，得到上述归一化系数.</p>
+|D'|\gg |D|/L,\qquad |D'-D'|\ll L^4|D'|.
+$$</p>
 
-<p>由 $\eqref{rip-reciprocal}$，
+<p><i>引理3的证明.</i> 对 $D\subseteq\mathcal B$ 应用定理7，再将引理6用于 $D'$ 本身，得到
 $$
-\lambda(0)\le(m/2)!q^{m/2},\qquad
-\sum_\xi\lambda(\xi)=q^m,\qquad
-\sum_\xi\lambda(\xi)^2\le m!q^m.
-\label{rip-lambda-bounds}
+L^4\gg\frac{|D'-D'|}{|D'|}
+\ge |D'|^{9/(10d)}
+\gg (|D|/L)^{9/(10d)}.
 $$
-第一式使用 $m/2$ 项版本，可在等式两侧添上同样的 $m/2$ 项，归结到 $\eqref{rip-reciprocal}$. 第三式计数两个 $m$ 元组产生同一个 $\xi$ 的情形，移项后得到两组各 $m$ 个倒数的相等关系. 固定一组，另一组至多有 $m!$ 个排列.</p>
-
-<p>先分离 $\xi=0$，其贡献至多为 $M_2^m\lambda(0)|C||D|$. 对 $\xi\ne0$，定义
+若 $|D|\ge Q/R=R^{5d-1}$，则
 $$
-\zeta(z)=\sum_{\substack{y\in D,\xi\ne0\\y\xi=z}}\lambda(\xi),
-\qquad
-\zeta'(z)=\sum_{\substack{y\in D,\xi\ne0\\y\xi=z}}
-\lambda(\xi)\epsilon_{y,\xi}.
-\notag
+L\gg |D|^{9/(40d+9)}
+\ge R^{(45d-9)/(40d+9)}\ge R^{11/10},
 $$
-由 $|\zeta'|\le\zeta$，Hölder 不等式及字符正交性给出
-$$
-\begin{aligned}
-&\left|\sum_{x\in C,z}\zeta'(z)e_p(xz/4)\right|\\
-&\quad\le|C|^{3/4}\left(\sum_x\left|\sum_z\zeta'(z)e_p(xz/4)\right|^4\right)^{1/4}\\
-&\quad=|C|^{3/4}p^{1/4}\|\zeta'*\zeta'\|_2^{1/2}
-\le|C|^{3/4}p^{1/4}\|\zeta*\zeta\|_2^{1/2}.
-\end{aligned}
-\label{rip-fourth-moment}
-$$
-而
-$$
-\|\zeta*\zeta\|_2
-\le\sum_{\xi,\xi'\ne0}\lambda(\xi)\lambda(\xi')
-\|\mathbf1_D*\mathbf1_{(\xi'/\xi)D}\|_2.
-\label{rip-convolution-dilations}
-$$
-这是将 $\zeta=\sum_{\xi\ne0}\lambda(\xi)\mathbf1_{\xi D}$ 代入卷积后，使用三角不等式，再将卷积变量乘以 $\xi^{-1}$ 得到的.</p>
-
-<p>令 $\lambda_1=\lambda/q^m$，则 $\lambda_1$ 是概率测度，且
-$$
-\|\lambda_1\|_2\le\sqrt{m!}\,q^{-m/2}\ll_m p^{-m\gamma/4}.
-\notag
-$$
-对固定 $\xi'\ne0$，映射 $\xi\mapsto\xi'/\xi$ 是 $\mathbb F_p^*$ 上的置换. 将 $\lambda_1$ 按此映射推前，并将零点质量保持为 $\lambda_1(0)$，其 $\ell^2$ 范数保持不变. 对集合 $D$ 应用推论2，得到
-$$
-\sum_{\xi\ne0}\lambda_1(\xi)
-\|\mathbf1_D*\mathbf1_{(\xi'/\xi)D}\|_2
-\ll\left(\|\lambda_1\|_2+|D|^{-1/2}+|D|^{1/2}p^{-1/2}\right)^{c_0}|D|^{3/2}.
-\notag
-$$
-由 $\eqref{rip-small-difference}$ 及 $\alpha\lt0.01$，有
-$$
-p^{0.44}\le |B|\le|D|\le p^{0.78}.
-\notag
-$$
-又 $m\gamma\le1/3$，所以对充分大的 $p$，
-$$
-\|\lambda_1\|_2+|D|^{-1/2}+|D|^{1/2}p^{-1/2}
-\ll_m p^{-m\gamma/4}+p^{-0.22}+p^{-0.11}
-\le p^{-m\gamma/5}.
-\notag
-$$
-代入 $\eqref{rip-convolution-dilations}$，得到
-$$
-\|\zeta*\zeta\|_2
-\ll q^{2m}p^{-c_0m\gamma/5}|D|^{3/2}.
-\notag
-$$
-将这一估计、$\eqref{rip-lambda-bounds}$、$\eqref{rip-fourth-moment}$ 代回 $\eqref{rip-moment-expansion}$，得
-$$
-\begin{aligned}
-H&\le(m/2)!(M_2q)^m q^{-m/2}|C||D|\\
-&\quad+O\left((M_2q)^m|C|^{3/4}|D|^{3/4}p^{1/4-c_0m\gamma/10}\right).
-\end{aligned}
-\label{rip-moment-two-terms}
-$$
-现在逐项使用假设. 由引理4及 $\eqref{rip-small-difference}$，
-$$
-|C|\le p^{56\alpha}|B|,\qquad
-|D|\le p^{28\alpha}|B|,\qquad
-p^{1/4}\le|B|^{1/2}p^{3\alpha}.
-\notag
-$$
-此外 $M_2q\le2\sqrt p$、$q^{-m/2}\ll_m p^{-m\gamma/4}$. 因而 $\eqref{rip-moment-two-terms}$ 的两项分别满足
-$$
-\begin{aligned}
-H&\ll_m 2^m p^{m/2}|B|^2
-\left(p^{-m\gamma/4+84\alpha}
-+p^{-c_0m\gamma/10+66\alpha}\right)\\
-&\le |B|^2p^{m/2-c_0m\gamma/10+84\alpha}.
-\end{aligned}
-\label{rip-moment-final}
-$$
-最后一步吸收固定常数. 第一项有余量 $m\gamma(1/4-c_0/10)>0$，第二项有余量 $18\alpha>0$. 代回 $\eqref{rip-holder-moment}$，得到
-$$
-|T_{a_1}(A_2,B)|^2
-\le |B|^2p^{1-c_0\gamma/10+84\alpha/m},
-\notag
-$$
-取平方根即为 $\eqref{rip-lemma10}$.</p>
+最后一步用了 $d\ge49$. 这就是 $(10)$.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<h2>附录：两处计算的补充</h2>
+<h2>倒数和</h2>
 
-<h3>集合 $\mathcal A$ 的倒数关系</h3>
+<p><i>引理4的证明.</i> 记
+$$
+\nu(t):=\sum_{\theta(u_1)+\cdots+\theta(u_m)=t}w(u_1)\cdots w(u_m).
+$$
+则 $\lambda(\xi)=\sum_t\nu(t)\nu(t-\xi)\le\lambda(0)$. 因而只要数一数
+$$
+\frac1{a-u_1}+\cdots+\frac1{a-u_m}
+=\frac1{a-u_{m+1}}+\cdots+\frac1{a-u_{2m}}
+\tag{17}
+$$
+有多少个解，每个解带权 $\prod_i w(u_i)$.</p>
 
-<p>验证 $\eqref{rip-reciprocal}$ 时，合并重复项并约去两侧相同项. 若仍有非零关系，则存在互不相同的 $x,x_1,\ldots,x_t\in\{1,\ldots,L\}$ 及非零整数 $\lambda_j$，使
+<h3>第一种取法</h3>
+
+<p>此时 $(17)$ 两边的 $m$ 项必互为排列. 事实上，写 $a=x^2+Ux$，将等式两边相同的项消去，再合并重复项. 若还有剩余，则
 $$
-\begin{gathered}
-1\le t\le2m,\qquad\sum_j|\lambda_j|\le2m,\\
-V=\sum_{j=1}^t\frac{\lambda_j}{(x-x_j)(x+x_j+U)}=0\quad\text{于 }\mathbb F_p.
-\end{gathered}
-\notag
+\sum_{j=1}^t\frac{k_j}{(x-x_j)(U+x+x_j)}=0\quad\text{于 }\mathbb F_p,
 $$
-先将 $V$ 视为有理数. 令
+其中 $x,x_1,\ldots,x_t$ 是 $1$ 到 $L$ 之间互异的整数，$k_j\ne0$，$\sum_j|k_j|\le2m$.</p>
+
+<p>为什么在平方项之外还要加上一个 $Ux$？通分后把分子写成整数
 $$
-D_1=\prod_{j=1}^t(x-x_j),\qquad
-D_2=\prod_{j=1}^t(x+x_j+U),\qquad P=D_1D_2V\in\mathbb Z.
-\notag
+P:=\sum_{j=1}^t k_j\prod_{\nu\ne j}(x-x_\nu)(U+x+x_\nu).
 $$
-模整数 $Q=x+x_1+U$，$P$ 中除第一项以外的各项均为零，而第一项同余于
+模 $U+x+x_1$ 计算，只剩下第一项，
 $$
-V_1=\lambda_1\prod_{j=2}^t(x-x_j)\prod_{j=2}^t(x_j-x_1).
-\notag
+P\equiv k_1\prod_{\nu=2}^t(x-x_\nu)(x_\nu-x_1)
+\pmod{U+x+x_1}.
 $$
-此整数非零. 对 $L\ge2m$，
+右端非零且绝对值至多为 $2mL^{4m-2}\lt U$，故 $P\ne0$. 另一方面，
 $$
-0\lt|V_1|\le2mL^{2t-2}\le2mL^{4m-2}\le U\lt Q.
-\notag
+|P|\le2m(2LU)^{2m-1}\ll_m p^{1-1/(2m)}\lt p,
 $$
-所以 $P\ne0$. 再直接估计清除分母后的整数
+这与 $p\mid P$ 矛盾. 故固定 $(17)$ 左边的 $m$ 项后，右边至多有 $m!$ 种排列，它们的权重乘积相同. 于是
+$$
+\lambda(0)\le m!\left(\sum_u w(u)^2\right)^m.
+$$</p>
+
+<h3>第二种取法</h3>
+
+<p>换成区间以后，上面的结论显然不成立了，譬如 $1/2+1/6=1/3+1/3$. 好在我们只需要估计解的总权重. 下面给出<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf#page=4" target="_blank">会议版引理5</a>的一个带权证明，和<a href="https://senyuyang-math.github.io/blog/2025/12.html" target="_blank">《用熵计数》</a>里引理2的想法相同.</p>
+
+<p>记 $L=\lfloor p^{1/(2m)}\rfloor$. 将 $(17)$ 通分，所得整数分子的绝对值至多为 $2mL^{2m-1}\lt p$. 于是这个等式在 $\mathbb Q$ 中也成立. 令 $n_i:=|a-u_i|$，就有
+$$
+\sum_{i=1}^{2m}\frac{\pm1}{n_i}=0,\qquad 1\le n_i\le L.
+$$
+任取素数 $\ell$，它在这 $2m$ 个分母中出现的最高次数至少要取到两次. 否则乘上所有分母的最小公倍数后，模 $\ell$ 恰好有一项非零.</p>
+
+<p>对每个整除某个分母的素数幂 $\ell^k$（$k\ge1$），令 $I:=\{i:\ell^k\mid n_i\}$. 由上面的观察，$|I|\ge2$. 给每个这样的 $I$ 配一个初值为 $1$ 的整数 $z_I$，每遇到一个对应于 $I$ 的素数幂，就把 $z_I$ 乘上 $\ell$. 于是
+$$
+n_i=\prod_{I\ni i}z_I,\qquad I\subseteq\{1,\ldots,2m\},\quad |I|\ge2.
+$$
+例如，分母 $2,6,3,3$ 对应于 $z_{\{1,2\}}=2$，$z_{\{2,3,4\}}=3$，其余的 $z_I$ 都等于 $1$.</p>
+
+<p>把 $w$ 在区间外及 $a$ 处补零，令 $v(n):=w(a-n)+w(a+n)$（$1\le n\le L$），其余处取零. 现在放宽条件，让所有 $z_I$ 在 $1,\ldots,L$ 之间独立取值，得到
 $$
 \begin{aligned}
-|P|&\le2m\big[L(U+2L)\big]^{t-1}
-\le2m(2LU)^{2m-1}\\
-&\ll_m L^{8m^2-4m}
-\le C_m p^{1-1/(2m)}\lt p
+\lambda(0)
+&\le\sum_{(z_I)}\prod_{i=1}^{2m} v\left(\prod_{I\ni i}z_I\right)\\
+&\le\prod_{i=1}^{2m}
+\left(\sum_{(z_I)_{I\ni i}}v\left(\prod_{I\ni i}z_I\right)^2\right)^{1/2}.
 \end{aligned}
-\notag
+\tag{18}
 $$
-对充分大的 $p$ 成立. 因而 $P$ 模 $p$ 非零. 所有分母因子均为绝对值小于 $p$ 的非零整数，故模 $p$ 可逆，推出 $V\ne0$，矛盾.</p>
+第二步只用了 Cauchy–Schwarz 不等式. 每次对一个 $z_I$ 求和，含有这个变量的因子有 $|I|\ge2$ 个. 对其中两个用 Cauchy–Schwarz，其余的用 $\|\cdot\|_\infty\le\|\cdot\|_2$. 这样每个有关的因子都换成了它关于 $z_I$ 的 $\ell^2$ 范数. 依次做完就得到第二行.</p>
 
-<p>这里将原文清除分母后的最后一个估计写为对整数 $P$ 的估计，以完成模 $p$ 非零的论证. 合并后的项数记为 $t$，其范围为 $t\le2m$.</p>
-
-<h3>推论1与引理10之间的大小换算</h3>
-
-<p>原文在能量分界 $E(B_1,B_1)\le p^{-3\alpha}M_1^3$ 的高能量一侧，应用推论1得到
+<p>对固定的 $i$，把 $n\le L$ 写成 $\prod_{I\ni i}z_I$ 的方法至多有 $p^{o(1)}$ 种，因为因子个数只依赖于 $m$，而 $n$ 的约数个数对任意 $\eta>0$ 都是 $O_\eta(n^\eta)$. 注意到 $\sum_n v(n)^2\le2\sum_u w(u)^2$，代回 $(18)$，得到
 $$
-|B_1'|\ge\frac{|B_1|}{20p^{3\alpha}},
-\qquad |B_1'-B_1'|\le10^7p^{27\alpha}|B_1|.
-\notag
+\lambda(0)\le p^{o(1)}\left(\sum_n v(n)^2\right)^m
+\le p^{o(1)}\left(\sum_u w(u)^2\right)^m.
 $$
-引理10要求右端以 $|B_1'|$ 表示. 上述两式直接换算给出的是
-$$
-|B_1'-B_1'|\le2\cdot10^8p^{30\alpha}|B_1'|.
-\notag
-$$
-正文采用 $\eqref{rip-cutoff}$，即将分界指数取为 $5\alpha/2$. 此时推论1给出
-$$
-\begin{aligned}
-|B_1'-B_1'|
-&\le10^7p^{45\alpha/2}|B_1|\\
-&\le2\cdot10^8p^{25\alpha}|B_1'|
-\le p^{28\alpha}|B_1'|.
-\end{aligned}
-\notag
-$$
-同时，由 $\eqref{rip-large-fibre}$、$\gamma\le\alpha$，
-$$
-|B_1'|\ge\frac1{20}p^{1/2-13\alpha/3-\gamma/10}
-\ge p^{1/2-6\alpha}.
-\notag
-$$
-低能量一侧相应给出正文的 $4p^{1-\alpha/16}$ 项. 它与 $\varepsilon_1\lt\alpha/20$ 一起，足以完成分层求和. 这样保留原文引理2、引理10及定理1中的参数与结论.</p>
+引理4及定理1得证.</p>
 
-<h2>参考文献</h2>
+<p class="proof-box">$\Box$</p>
 
-<p>[1] J. Bourgain, S. J. Dilworth, K. Ford, S. Konyagin, D. Kutzarova, <i>Explicit constructions of RIP matrices and related problems</i>. Duke Mathematical Journal <b>159</b> (2011), no. 1, 145–185. 本文编号沿用预印本 v3. <a href="https://arxiv.org/abs/1008.4535v3" target="_blank">预印本</a>，<a href="https://people.math.sc.edu/dilworth/preprints_files/BDFKK.pdf" target="_blank">作者提供的出版版</a>.</p>
+<p><b>注.</b> 这两种取法的差别，归根结底是 $(17)$ 中允许有多少个非平凡解. 第一种取法使非平凡解一个也没有，代价是只能选出约 $p^{1/(8m^2)}$ 组基. 第二种取法允许有非平凡解，组数增加到了约 $p^{1/(2m)}$. 在 $(13)$ 中，既然 $\|\lambda\|_1\le1$，就只须再控制 $\lambda$ 的最大值，多出的 $p^{o(1)}$ 并无妨碍.</p>
 
-<p>[2] T. Tao, <i>Open question deterministic UUP matrices</i>, 2007. <a href="https://terrytao.wordpress.com/2007/07/02/open-question-deterministic-uup-matrices/" target="_blank">原始问题</a>.</p>
-
-<p>[3] J. Bourgain, <i>Multilinear exponential sums in prime fields under optimal entropy condition on the sources</i>. Geometric and Functional Analysis <b>18</b> (2009), no. 5, 1477–1502. 本文命题3所引结果的来源.</p>
-
-<p>[4] J. Bourgain, M. Z. Garaev, <i>On a variant of sum-product estimates and explicit exponential sum bounds in prime fields</i>. Mathematical Proceedings of the Cambridge Philosophical Society <b>146</b> (2009), no. 1, 1–21. 本文引理6所引结果的来源. <a href="https://doi.org/10.1017/S0305004108001230" target="_blank">出版社记录</a>.</p>
-
-<p>[5] T. Tao, V. Vu, <i>Additive Combinatorics</i>. Cambridge University Press, 2006. 本文引理4、引理5所引结果的来源.</p>
+<p>最后回到开头的平方根问题. 如果把 Gram 矩阵中每个非对角元都换成它的模长，是否就一定不能超过 $\sqrt n$？对本文的矩阵 $\Psi$，从任意两组不同的基中各取 $q=\lfloor Q/10\rfloor$ 列，取模后的交叉块是常数矩阵，算子范数恰为 $q/Q\to1/10$. 但对一般的矩阵，这个问题的答案是否定的. 2026 年 11 月，<a href="https://arxiv.org/abs/2611.14475" target="_blank">Kümmerle–Mixon</a> 给出了一族显式的 $n\times N$ 实矩阵，满足
+$$
+n\to\infty,\qquad n/N\to0,\qquad
+k=n^{2/3-o(1)},\qquad \delta_k\to0.
+$$
+他们的证明只用到 Gram 矩阵各项的模长. 可见把所有非对角元都用同一个 $\mu$ 控制，与逐项取绝对值，是两件不同的事.</p>
 
 </div>
 <script src="../../js/blog/post.js"></script>
 <script src="../../js/math-config.js"></script>
 <script>
-window.MathJax.tex.tags = 'all';
 window.infoinput = function () {
   document.getElementById('blogtitle').textContent = 'Bourgain的魔法：RIP矩阵的显式构造';
   document.getElementById('blogdate').textContent = '草稿';
