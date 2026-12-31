@@ -60,7 +60,7 @@ $$</p>
 
 <p>有意思的是，他们构造的矩阵仍有 $\mu\asymp1/\sqrt n$. 我们就来看看 $(2)$ 的第一步究竟损失了多少.</p>
 
-<p>原论文和<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf" target="_blank">同年会议版</a>从同一族二次指数函数出发，选列的方法略有不同. 本期博客把两种取法放在一起讲. 下面给出一个简化的证明，按二次项系数分块，直接估计 Gram 矩阵每个块行的非对角部分，省去原文从 flat RIP 到 RIP 的归约. 估计高次矩时我们多留一个 Fourier 系数的模平方，因而只须在验证数字集的性质时用一次 Balog–Szemerédi–Gowers 引理. 和 <a href="https://arxiv.org/abs/2108.01794" target="_blank">Ford–Kutzarova–Shakan</a> 一样，我们也会用到 Murphy–Petridis 的伸缩能量估计.</p>
+<p>下面沿用<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf" target="_blank">会议版</a>的区间构造，稍改一下参数. 我们按二次项系数分块，直接估计 Gram 矩阵每个块行的非对角部分，省去原文从 flat RIP 到 RIP 的归约. 估计高次矩时我们多留一个 Fourier 系数的模平方，因而只须在验证数字集的性质时用一次 Balog–Szemerédi–Gowers 引理. 和 <a href="https://arxiv.org/abs/2108.01794" target="_blank">Ford–Kutzarova–Shakan</a> 一样，我们也会用到 Murphy–Petridis 的伸缩能量估计.</p>
 
 <h2>二次 Gauss 和</h2>
 
@@ -95,27 +95,16 @@ $$
 
 <h2>怎样选列？</h2>
 
-<p>我们只取 $(a,b)\in\mathcal A\times\mathcal B$ 的列. 这样，$\mathcal A$ 决定选哪几组基，$\mathcal B$ 决定在每组基中选哪几列. 下文取 $m=24$，这个数的选取和后面的高次矩估计有关.</p>
-
-<p><b>第一种取法</b>（<a href="https://arxiv.org/abs/1008.4535" target="_blank">原论文</a>，§2）. 令
+<p>我们只取 $(a,b)\in\mathcal A\times\mathcal B$ 的列. 先取 $m=24$，让二次项系数 $a$ 取遍区间
 $$
-\begin{gathered}
-d:=16m^2,\quad L:=\lfloor p^{1/(8m^2)}\rfloor,\quad U:=L^{4m-1},\\
-\mathcal A:=\{x^2+Ux:1\le x\le L\}.
-\end{gathered}
-$$
-这里 $x^2+Ux$ 严格递增且最大值小于 $p$，故 $|\mathcal A|=L$.</p>
-
-<p><b>第二种取法</b>（<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf" target="_blank">会议版</a>中的区间构造，参数略作调整）. 令
-$$
-d:=2m+1=49,\qquad
 \mathcal A:=\{1,\ldots,\lfloor p^{1/(2m)}\rfloor\}.
-$$</p>
+$$
+这里 $m$ 的选取与后面的高次矩估计有关.</p>
 
-<p>两种情形下 $\mathcal B$ 的取法相同. 在 $2^d$ 进制下，每一位数只取前一半. 具体地，令
+<p>在每组基里选哪几列呢？把一次项系数 $b$ 写成 $2^d$ 进制，每一位只用前一半的数字. 具体地，令
 $$
 \begin{gathered}
-M:=2^{d-1},\qquad r:=\left\lfloor\frac{\log_2p}{d}\right\rfloor,\\
+d:=2m+1=49,\qquad M:=2^{d-1},\qquad r:=\left\lfloor\frac{\log_2p}{d}\right\rfloor,\\
 \mathcal B:=\left\{\sum_{j=0}^{r-1}x_j(2M)^j:0\le x_j\lt M,\ x_j\in\mathbb Z\right\}.
 \end{gathered}
 \tag{4}
@@ -124,38 +113,24 @@ $$
 $$
 \max\mathcal B=\frac{M-1}{2M-1}\big((2M)^r-1\big)\lt\frac p2.
 $$
-这些数取模 $p$ 后仍互不相同，故
+这些数取模 $p$ 后仍互不相同，故 $|\mathcal B|=M^r\asymp_d p^{1-1/d}$. 要使列数比 $p$ 多出一个幂次，就要有 $1/(2m)>1/d$. 这就是我们取 $d=2m+1$ 的缘故. 此时
 $$
-|\mathcal B|=M^r\asymp_d p^{1-1/d},\qquad
-|\mathcal A||\mathcal B|\asymp_d
-\begin{cases}
-p^{1+1/d},&d=16m^2,\\
-p^{1+1/(2md)},&d=2m+1.
-\end{cases}
+|\mathcal A||\mathcal B|\asymp_d p^{1+1/(2m)-1/d}=p^{1+1/(2md)}.
 $$</p>
 
-<p>以下用 $\Psi$ 表示选出的所有列组成的矩阵. 记
-$$
-R:=p^{1/(10d)}.
-$$
-估计中的常数可依赖于 $d$. 记号 $p^{o(1)}$ 表示对任意固定的 $\eta>0$ 都可用 $C_{d,\eta}p^\eta$ 控制的因子，估计对所选各列一致.</p>
+<p>记选出的这些列组成的矩阵为 $\Psi$，令 $R:=p^{1/(10d)}$. 估计中的常数可依赖于 $d$. 记号 $p^{o(1)}$ 表示对任意固定的 $\eta>0$ 都可用 $C_{d,\eta}p^\eta$ 控制的因子，估计对所选各列一致.</p>
 
-<p class="thm"><b>命题2.</b> 对上述两种取法及任意整数 $Q\le K\le p^{3/5}$，有
+<p class="thm"><b>命题2.</b> 对任意整数 $Q\le K\le p^{3/5}$，有
 $$
 \delta_K(\Psi)\le\frac KQ\,R^{-1/50}p^{o(1)}.
 \tag{5}
 $$</p>
 
-<p>由此可以得到定理1. 事实上，取
-$$
-0\lt\varepsilon\lt\frac1{1000d},\qquad
-K:=\lfloor n^{1/2+\varepsilon}\rfloor.
-$$
-则对充分大的 $n$，有 $Q\le K\le p^{3/5}$. 由于 $R^{-1/50}=p^{-1/(500d)}$，由 $(5)$ 得
+<p>由命题2即可推出定理1. 取 $\varepsilon=1/50000$，$K=\lfloor n^{1/2+\varepsilon}\rfloor$. 对充分大的 $n$，有 $Q\le K\le p^{3/5}$. 将 $R^{-1/50}=p^{-1/(500d)}$ 代入 $(5)$，利用 $2\varepsilon\lt1/(500d)$，得到
 $$
 \delta_K(\Psi)\le n^{\varepsilon-1/(500d)+o(1)}\le n^{-\varepsilon}.
 $$
-两种取法的列数都足够，按 $(a,b)$ 的整数代表的字典序取前 $N$ 列，末尾添上 $n-p$ 行零即可. 特别地，第二种取法可以取 $\varepsilon=1/50000$.</p>
+又 $\varepsilon\lt1/(2md)$，故 $\Psi$ 至少有 $N$ 列. 按 $(a,b)$ 的字典序取前 $N$ 列，再添上 $n-p$ 行零即可.</p>
 
 <h2>Gram 矩阵的分块</h2>
 
@@ -402,7 +377,7 @@ $$
 \ge x^{2\tau}+(1-x)^\tau,\qquad 1/M\le x\le1.
 $$</p>
 
-<p>最后验证 $f(x):=x^{2\tau}+(1-x)^\tau-1$ 在这个区间上非负. 令 $h:=1/M=2^{1-d}$. 由 $d\ge49$，
+<p>最后验证 $f(x):=x^{2\tau}+(1-x)^\tau-1$ 在这个区间上非负. 令 $h:=1/M=2^{1-d}$. 由 $d=49$，
 $$
 h^{2\tau-1}>2^{-9/10}>\frac{\tau}{1-h}
 \ge\frac{1-(1-h)^\tau}h,
@@ -429,7 +404,7 @@ $$
 L\gg |D|^{9/(40d+9)}
 \ge R^{(45d-9)/(40d+9)}\ge R^{11/10},
 $$
-最后一步用了 $d\ge49$. 这就是 $(10)$.</p>
+最后一步用了 $d=49$. 这就是 $(10)$.</p>
 
 <p class="proof-box">$\Box$</p>
 
@@ -447,47 +422,17 @@ $$
 $$
 有多少个解，每个解带权 $\prod_i w(u_i)$.</p>
 
-<h3>第一种取法</h3>
-
-<p>此时 $(17)$ 两边的 $m$ 项必互为排列. 事实上，写 $a=x^2+Ux$，将等式两边相同的项消去，再合并重复项. 若还有剩余，则
-$$
-\sum_{j=1}^t\frac{k_j}{(x-x_j)(U+x+x_j)}=0\quad\text{于 }\mathbb F_p,
-$$
-其中 $x,x_1,\ldots,x_t$ 是 $1$ 到 $L$ 之间互异的整数，$k_j\ne0$，$\sum_j|k_j|\le2m$.</p>
-
-<p>为什么在平方项之外还要加上一个 $Ux$？通分后把分子写成整数
-$$
-P:=\sum_{j=1}^t k_j\prod_{\nu\ne j}(x-x_\nu)(U+x+x_\nu).
-$$
-模 $U+x+x_1$ 计算，只剩下第一项，
-$$
-P\equiv k_1\prod_{\nu=2}^t(x-x_\nu)(x_\nu-x_1)
-\pmod{U+x+x_1}.
-$$
-右端非零且绝对值至多为 $2mL^{4m-2}\lt U$，故 $P\ne0$. 另一方面，
-$$
-|P|\le2m(2LU)^{2m-1}\ll_m p^{1-1/(2m)}\lt p,
-$$
-这与 $p\mid P$ 矛盾. 故固定 $(17)$ 左边的 $m$ 项后，右边至多有 $m!$ 种排列，它们的权重乘积相同. 于是
-$$
-\lambda(0)\le m!\left(\sum_u w(u)^2\right)^m.
-$$</p>
-
-<h3>第二种取法</h3>
-
-<p>换成区间以后，上面的结论显然不成立了，譬如 $1/2+1/6=1/3+1/3$. 好在我们只需要估计解的总权重. 下面给出<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf#page=4" target="_blank">会议版引理5</a>的一个带权证明，和<a href="https://senyuyang-math.github.io/blog/2025/12.html" target="_blank">《用熵计数》</a>里引理2的想法相同.</p>
-
-<p>记 $L=\lfloor p^{1/(2m)}\rfloor$. 将 $(17)$ 通分，所得整数分子的绝对值至多为 $2mL^{2m-1}\lt p$. 于是这个等式在 $\mathbb Q$ 中也成立. 令 $n_i:=|a-u_i|$，就有
+<p>这里就看出把 $\mathcal A$ 取成短区间的用处了. 记 $L=\lfloor p^{1/(2m)}\rfloor$. 将 $(17)$ 通分，所得整数分子的绝对值至多为 $2mL^{2m-1}\lt p$. 于是这个等式在 $\mathbb Q$ 中也成立. 令 $n_i:=|a-u_i|$，就有
 $$
 \sum_{i=1}^{2m}\frac{\pm1}{n_i}=0,\qquad 1\le n_i\le L.
 $$
-任取素数 $\ell$，它在这 $2m$ 个分母中出现的最高次数至少要取到两次. 否则乘上所有分母的最小公倍数后，模 $\ell$ 恰好有一项非零.</p>
+分母未必成对出现，譬如 $1/2+1/6=1/3+1/3$. 但若素数幂 $\ell^k$ 整除一个分母，它就至少整除两个分母. 事实上，若 $\ell^k$ 只整除 $n_i$，将等式乘上所有分母的最小公倍数，模 $\ell$ 就只有第 $i$ 项非零.</p>
 
-<p>对每个整除某个分母的素数幂 $\ell^k$（$k\ge1$），令 $I:=\{i:\ell^k\mid n_i\}$. 由上面的观察，$|I|\ge2$. 给每个这样的 $I$ 配一个初值为 $1$ 的整数 $z_I$，每遇到一个对应于 $I$ 的素数幂，就把 $z_I$ 乘上 $\ell$. 于是
+<p>怎样利用这个观察来计数呢？下面给出<a href="https://www.ford126.web.illinois.edu/wwwpapers/rip_stoc4.pdf#page=3" target="_blank">会议版引理5</a>的一个带权证明，想法和<a href="https://senyuyang-math.github.io/blog/2025/12.html" target="_blank">《用熵计数》</a>里的引理2相同. 对出现在分母中的每个素数幂 $\ell^k$（$k\ge1$），记 $I=\{j:\ell^k\mid n_j\}$. 把对应于同一个 $I$ 的 $\ell$ 乘起来，每个幂次算一次，所得的积记为 $z_I$（空积为 $1$）. 于是
 $$
 n_i=\prod_{I\ni i}z_I,\qquad I\subseteq\{1,\ldots,2m\},\quad |I|\ge2.
 $$
-例如，分母 $2,6,3,3$ 对应于 $z_{\{1,2\}}=2$，$z_{\{2,3,4\}}=3$，其余的 $z_I$ 都等于 $1$.</p>
+例如，刚才的 $2,6,3,3$ 给出 $z_{\{1,2\}}=2$，$z_{\{2,3,4\}}=3$，其余的 $z_I$ 都是 $1$.</p>
 
 <p>把 $w$ 在区间外及 $a$ 处补零，令 $v(n):=w(a-n)+w(a+n)$（$1\le n\le L$），其余处取零. 现在放宽条件，让所有 $z_I$ 在 $1,\ldots,L$ 之间独立取值，得到
 $$
@@ -509,8 +454,6 @@ $$
 引理4及定理1得证.</p>
 
 <p class="proof-box">$\Box$</p>
-
-<p><b>注.</b> 这两种取法的差别，归根结底是 $(17)$ 中允许有多少个非平凡解. 第一种取法使非平凡解一个也没有，代价是只能选出约 $p^{1/(8m^2)}$ 组基. 第二种取法允许有非平凡解，组数增加到了约 $p^{1/(2m)}$. 在 $(13)$ 中，既然 $\|\lambda\|_1\le1$，就只须再控制 $\lambda$ 的最大值，多出的 $p^{o(1)}$ 并无妨碍.</p>
 
 <p>最后回到开头的平方根问题. 如果把 Gram 矩阵中每个非对角元都换成它的模长，是否就一定不能超过 $\sqrt n$？对本文的矩阵 $\Psi$，从任意两组不同的基中各取 $q=\lfloor Q/10\rfloor$ 列，取模后的交叉块是常数矩阵，算子范数恰为 $q/Q\to1/10$. 但对一般的矩阵，这个问题的答案是否定的. 2026 年 11 月，<a href="https://arxiv.org/abs/2611.14475" target="_blank">Kümmerle–Mixon</a> 给出了一族显式的 $n\times N$ 实矩阵，满足
 $$
