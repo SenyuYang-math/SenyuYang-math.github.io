@@ -1,4 +1,4 @@
-﻿<html>
+<html>
 <head>
 <title id="pagetitle">Blog is loading...</title>
 </head>
@@ -6,475 +6,293 @@
 <body id="body">
 <div id="container" class="container">
 
-<p>给定 $n$ 张纸条，甲在上面写下互不相同的正实数，随机打乱顺序，乙依次翻看. 每次看到一个数，乙可以选取它并结束游戏，也可以继续. 已经放弃的数不能再选，直到最后仍未停止时必须选取最后一个数. 乙的目标是选中全部 $n$ 个数的最大值.</p>
+<p>甲在 $n$ 张纸条上各写一个正实数，要求这些数两两不同. 将纸条洗匀，乙逐张翻看. 每翻开一张，乙可以选定它并结束游戏，也可以放弃它，接着往下翻. 放弃的纸条不能再选. 如果一直翻到最后一张，乙就只能选它. 乙的目标是选到最大的数.</p>
 
-<p>如果乙只使用已经出现的数的相对名次，这是经典的秘书问题. 其最优策略是先放弃约 $n/e$ 个数，再选取第一个超过此前全部观测值的数，成功率趋于 $1/e$. Googol 游戏允许乙利用观测到的具体数值，因此还需要考虑这些数值能否提高成功率. Gnedin 在1994年的论文 [1] 中构造了一个概率分布，使经典秘书策略在这一更大的策略类中仍然最优.</p>
+<p>如果每次只告诉乙新翻出的数在已翻出的数中排第几，这就是经典的秘书问题. 例如 $n=3$ 时，乙可以放弃第一张，若第二个数比第一个大就选它，否则选第三张. 在 $6$ 种排列中数一数，恰有 $3$ 种能赢. 稍后我们会看到，$1/2$ 已经是最优胜率.</p>
 
-<h2>从秘书问题到极小极大问题</h2>
+<p>现在让乙看到纸条上的数. 若已知甲写的是 $1,2,10^{100}$，乙只需等到 $10^{100}$ 出现就一定能赢. 我们反过来问，甲能否随机地写下三个不同的正实数，使得即便把选数的分布事先告诉乙，乙的胜率也不超过 $1/2$？</p>
 
-<p>固定整数 $n\ge3$. 记
+<p>这就是 Martin Gardner 在 1960 年介绍的 Googol 游戏 (googol 即 $10^{100}$) [1, §1]. 这期博客介绍 Gnedin [1] 的解答. 对每个 $n\ge3$，甲都能选取一个分布，使得乙知道具体数值以后，最优胜率和只知道相对名次时一样. $n=2$ 时反倒做不到这一点.</p>
+
+<h2>选到最后一个纪录</h2>
+
+<p>记依次翻出的数为 $X_1,\ldots,X_n$. 若 $X_i$ 是前 $i$ 个数中最大的，就称 $X_i$ 是一个<i>纪录</i>. 记
 $$
-\mathcal F_i=\sigma(X_1,\ldots,X_i),\qquad
-M_i=\max_{1\le j\le i}X_j,\qquad M=M_n.
+M_i:=\max_{1\le j\le i}X_j,\qquad M:=M_n,\qquad
+A_i:=\{X_i=M_i\}.
 \notag
 $$
-当 $X_i=M_i$ 时，称第 $i$ 次观测为一个纪录. 乙的策略是取值于 $\{1,\ldots,n\}$、适应于 $(\mathcal F_i)$ 的停止时刻 $\tau$. 我们也允许乙使用独立的随机化.</p>
+乙要选的恰好是最后一个纪录. 对 $1\le r\le n$，考虑如下策略. 放弃前 $r-1$ 张，选取此后出现的第一个纪录，若没有就选最后一张. 记相应的停时为 $\tau_r$.</p>
 
-<p>甲可以随机选数，再随机排列. 等价地，甲选择一个交换分布 $\pi$，即 $(X_1,\ldots,X_n)$ 的分布在坐标置换下不变，且坐标几乎处处为互不相同的正实数. 记这些分布组成的集合为 $\mathcal P_n$，并定义
+<p>假设第 $i$ 张是一个纪录. 现在就选它，还是等下一个纪录？记第 $i$ 张以后出现的纪录个数为
 $$
-R(\pi,\tau)=\mathbb P_\pi(X_\tau=M).
-\label{eq:payoff}
+N_i:=\sum_{j=i+1}^n\mathbf 1_{A_j},\qquad 0\le i\le n.
+\notag
 $$
-乙希望增大 $R$，甲希望减小 $R$. 对交换分布，全部数值的名次排列在 $n!$ 个排列上均匀分布. 因此只使用相对名次的秘书策略，对每个 $\pi\in\mathcal P_n$ 都有相同的成功率.</p>
+前者获胜当且仅当 $N_i=0$，后者获胜当且仅当 $N_i=1$. 当然，乙还可以放弃下一个纪录. 为什么只比较这两种选法就够了？</p>
 
-<p class="thm"><b>命题1</b> (经典秘书问题，见 [2, §2])<b>.</b> 存在唯一整数 $d\in\{2,\ldots,n-1\}$，使
+<p class="thm"><b>引理1</b> (最后一个纪录)<b>.</b> 设 $(\mathcal F_i)_{i=1}^n$ 为乙逐次翻看纸条所得的滤过，且 $A_i\in\mathcal F_i$. 记
 $$
-\sum_{k=d}^{n-1}\frac1k\lt1\lt
-\sum_{k=d-1}^{n-1}\frac1k.
+D_i:=\mathbb P(N_i=1\mid\mathcal F_i)
+     -\mathbb P(N_i=0\mid\mathcal F_i).
+\notag
+$$
+若存在整数 $1\le d\le n$，使得在 $A_i$ 上几乎处处有
+$$
+D_i\ge0\quad(i\lt d),\qquad D_i\le0\quad(d\le i\lt n),
+\label{eq:sign}
+$$
+则在所有取值于 $\{1,\ldots,n\}$ 的 $(\mathcal F_i)$-停时中，$\tau_d$ 最优.</p>
+
+<p><i>证明.</i> 从第 $i$ 张起恰有一个纪录时，$\tau_i$ 才能选到最大值. 记
+$$
+B_i:=\mathbf 1_{\{X_{\tau_i}=M\}}=\mathbf 1_{\{N_{i-1}=1\}}.
+\notag
+$$
+把开始选取的时刻从 $i$ 推迟到 $i+1$，只有当第 $i$ 张是纪录时才有区别，故
+$$
+B_{i+1}-B_i
+=\mathbf 1_{A_i}\bigl(\mathbf 1_{\{N_i=1\}}-\mathbf 1_{\{N_i=0\}}\bigr).
+\notag
+$$
+任取停时 $\tau$. 若乙在 $\tau$ 时获胜，则 $X_\tau$ 必为最后一个纪录，因而 $B_\tau=1$. 于是
+$$
+\begin{aligned}
+\mathbb P(X_\tau=M)
+&amp;\le\mathbb E B_\tau\\
+&amp;=\mathbb E B_1+\sum_{i=1}^{n-1}
+\mathbb E\bigl[\mathbf 1_{\{\tau&gt;i\}}(B_{i+1}-B_i)\bigr]\\
+&amp;=\mathbb E B_1+\sum_{i=1}^{n-1}
+\mathbb E\bigl[\mathbf 1_{\{\tau&gt;i\}}\mathbf 1_{A_i}D_i\bigr].
+\end{aligned}
+\notag
+$$
+注意 $B_i$ 一般不由前 $i$ 张纸条决定，但在最后一步取条件期望时，只需用到 $\{\tau&gt;i\}$ 和 $A_i$ 属于 $\mathcal F_i$. 由 $\eqref{eq:sign}$，将上式中的 $\mathbf 1_{\{\tau&gt;i\}}$ 换成 $\mathbf 1_{\{d&gt;i\}}$，每一项都不会减小. 此时右端恰为 $\mathbb E B_d=\mathbb P(X_{\tau_d}=M)$.</p>
+
+<p class="proof-box">$\Box$</p>
+
+<p>以下也允许乙随机地作决定. 固定乙所用的独立随机数，就得到一个通常的停时，故只需对后者证明上界.</p>
+
+<h2>秘书问题</h2>
+
+<p>我们先用引理1解秘书问题. 设 $L_i$ 是 $X_i$ 在前 $i$ 个数中从小到大排的名次，此时 $\mathcal F_i=\sigma(L_1,\ldots,L_i)$. 依次将下标 $i$ 插到已排好的下标序列的第 $L_i$ 个位置，就能恢复所有数的大小次序. 因此 $n!$ 个等可能的排列与
+$$
+(L_1,\ldots,L_n)\in\prod_{i=1}^n\{1,\ldots,i\}
+\notag
+$$
+一一对应. 从而 $L_1,\ldots,L_n$ 相互独立，且 $L_i$ 在 $\{1,\ldots,i\}$ 上均匀分布.</p>
+
+<p>特别地，$A_j=\{L_j=j\}$ 的概率为 $1/j$. 于是对 $1\le i\lt n$，
+$$
+\begin{aligned}
+\mathbb P(N_i=0\mid\mathcal F_i)
+&amp;=\prod_{j=i+1}^n\left(1-\frac1j\right)=\frac in,\\
+\frac{\mathbb P(N_i=1\mid\mathcal F_i)}
+     {\mathbb P(N_i=0\mid\mathcal F_i)}
+&amp;=\sum_{j=i+1}^n\frac{1/j}{1-1/j}
+=\sum_{k=i}^{n-1}\frac1k=:h_i.
+\end{aligned}
+\label{eq:rank-odds}
+$$
+第二式中，若以后唯一的纪录出现在第 $j$ 张，就只需将第一式乘积中的 $1-1/j$ 换成 $1/j$.</p>
+
+<p class="thm"><b>命题2</b> (秘书问题，见 [2, §2])<b>.</b> 设 $n\ge3$. 存在唯一的 $d\in\{2,\ldots,n-1\}$ 满足
+$$
+h_d\lt1\lt h_{d-1}.
 \label{eq:cutoff}
 $$
-在只依赖相对名次的停止规则中，最优规则为
+只看相对名次时，最优策略为 $\tau_d$，获胜的概率为
 $$
-\tau_d=
-\min\bigl(\{i\in\{d,\ldots,n\}:X_i=M_i\}\cup\{n\}\bigr).
-\label{eq:rule}
+\varphi_n:=\frac{d-1}{n}\sum_{k=d-1}^{n-1}\frac1k.
+\label{eq:value}
 $$
-对每个 $\pi\in\mathcal P_n$，它的成功率为
+当 $n\to\infty$ 时，$d/n,\varphi_n\to 1/e$.</p>
+
+<p><i>证明.</i> 由于 $h_1&gt;1&gt;h_{n-1}$ 且 $h_i$ 严格递减，要确定 $d$，只需排除 $h_i=1$ 的情形. 当 $i\le n-2$ 时，在分母 $i,\ldots,n-1$ 中取一个含因子 $2$ 最多的数，设它是 $2^a$ 的奇数倍. 则 $a\ge1$，且这样的数只有一个，因为两个 $2^a$ 的奇数倍之间必有一个 $2^{a+1}$ 的倍数. 将 $h_i$ 的各项以最小公倍数通分，恰有一个分子是奇数，而公分母为偶数. 故 $h_i$ 不是整数.</p>
+
+<p>由 $\eqref{eq:rank-odds}$ 得 $D_i=(i/n)(h_i-1)$，引理1即给出 $\tau_d$ 的最优性. 再取 $i=d-1$，便有
 $$
-\varphi_n=R(\pi,\tau_d)
-=\frac{d-1}{n}\sum_{k=d-1}^{n-1}\frac1k,
-\qquad \varphi_n\longrightarrow e^{-1}.
-\label{eq:secretary-value}
+\mathbb P(X_{\tau_d}=M)=\mathbb P(N_{d-1}=1)
+=\frac{d-1}{n}h_{d-1}.
+\notag
+$$
+为求极限，注意到 $h_{d-1}=h_d+1/(d-1)$. 由 $\eqref{eq:cutoff}$ 及积分比较，
+$$
+1-\frac1{d-1}\lt h_d\lt1,\qquad
+\log\frac nd\le h_d\le\log\frac nd+\frac1d.
+\notag
+$$
+故 $d&gt;n/e$，进而 $h_d,h_{d-1}\to1$，$\log(n/d)\to1$. 结论随之成立.</p>
+
+<p class="proof-box">$\Box$</p>
+
+<h2>知道数值以后</h2>
+
+<p>以下仍设 $n\ge3$. 现在乙看到的是 $X_1,\ldots,X_i$，即 $\mathcal F_i=\sigma(X_1,\ldots,X_i)$. 甲随机选数再将纸条洗匀，所得的分布 $\pi$ 在坐标置换下不变，称为<i>交换分布</i>. 反之，按一个交换分布抽样后再将纸条洗匀，分布不变. 因此甲的策略恰好是 $(0,\infty)^n$ 上各坐标几乎必然两两不同的交换分布. 记
+$$
+R(\pi,\tau):=\mathbb P_\pi(X_\tau=M).
+\notag
+$$
+无论甲怎样选数，名次的排列总是均匀的，故由 $\eqref{eq:value}$ 有 $R(\pi,\tau_d)=\varphi_n$.</p>
+
+<p>反过来，Ferguson [2, §8] 证明了对每个 $\eta&gt;0$，甲可以选取 $\pi$ 使得 $\sup_\tau R(\pi,\tau)\le\varphi_n+\eta$. 这就确定了游戏的值. 那么，能否取 $\eta=0$？Samuels [3] 在对 Ferguson 一文的评论中提出了这个问题. Silverman 和 Nádas 解决了 $n=3$ 的情形，Gnedin 给出了以下一般的构造 [1, §1].</p>
+
+<p class="thm"><b>定理3</b> (Gnedin [1])<b>.</b> 设 $n\ge3$，$\varepsilon&gt;0$. 取随机变量 $U$，其密度为
+$$
+f_\varepsilon(u):=\frac{\varepsilon}{2}e^{-\varepsilon|u|},
+\qquad u\in\mathbb R.
+\label{eq:laplace}
+$$
+甲在一张纸条上写下 $M=e^U$，给定 $M$ 后，在 $(0,M)$ 上独立均匀地抽取其余 $n-1$ 个数，再将纸条洗匀. 记所得分布为 $\pi_\varepsilon$. 则对充分小的 $\varepsilon&gt;0$ (只依赖于 $n$)，有
+$$
+\sup_\tau R(\pi_\varepsilon,\tau)
+=R(\pi_\varepsilon,\tau_d)=\varphi_n.
+\label{eq:gnedin}
 $$</p>
 
-<p><i>证明.</i> 在均匀随机排列中，第 $i$ 个数在前 $i$ 个数中的名次，相互独立地均匀分布于 $\{1,\ldots,i\}$. 这可以由排列与逐次相对名次序列之间的一一对应得到. 因而第 $i$ 次观测为纪录的概率为 $1/i$. 给定此前的相对名次，若它是纪录，选取它的成功概率为 $i/n$.</p>
+<p>为什么要这样选取最大值？我们先不指定 $U=\log M$ 的分布，只假设它在 $\mathbb R$ 上有正的连续密度 $f$，看看 $\eqref{eq:rank-odds}$ 中的比值变成了什么.</p>
 
-<p>令 $v_i$ 表示已放弃前 $i$ 次观测后，仅使用相对名次能够取得的最优成功率，并约定放弃全部观测的收益为 $v_n=0$. 其值与已经出现的相对名次无关，且满足
+<p>首先，$M$ 的密度为 $f(\log m)/m$. 给定 $M=m$，最大值等可能地出现在每个位置，其余 $n-1$ 个数在 $(0,m)^{n-1}$ 上的联合密度为 $m^{-(n-1)}$. 从而在 $(0,\infty)^n$ 上，$X_1,\ldots,X_n$ 的联合密度为
 $$
-v_n=0,\qquad
-v_{i-1}=v_i+\frac1i\left(\frac in-v_i\right)_+,
-\qquad 1\le i\le n.
-\label{eq:rank-recursion}
-$$
-在 $i\lt n$ 的非纪录位置继续总可以取得最优收益，最后一次为非纪录时的收益为 $0$. 是纪录时，比较 $i/n$ 与 $v_i$. 由 $v_{i-1}\ge v_i$，继续的收益随 $i$ 递减，停止的收益 $i/n$ 随 $i$ 递增. 因此最优规则具有 $\eqref{eq:rule}$ 的形式.</p>
-
-<p>对 $r\ge2$，规则 $\tau_r$ 在最大值位于第 $j\ge r$ 个位置时成功，当且仅当前 $j-1$ 个数的最大值位于前 $r-1$ 个位置. 故
-$$
-\begin{aligned}
-q_r:=R(\pi,\tau_r)
-&amp;=\frac1n\sum_{j=r}^n\frac{r-1}{j-1},
-\qquad q_1=\frac1n,\\
-q_{r+1}-q_r
-&amp;=\frac1n\left(\sum_{k=r}^{n-1}\frac1k-1\right).
-\end{aligned}
-\label{eq:threshold-difference}
-$$
-最后一式对 $1\le r\le n-1$ 均成立，决定了最优阈值.</p>
-
-<p>这里需要排除连续若干项调和级数之和等于 $1$ 的情形. 单项 $1/k$ 在 $k\ge2$ 时小于 $1$. 对至少两个连续正整数，分母中含有最高次 $2$ 的幂的那个整数唯一. 否则，两个具有相同最高 $2$-进指数的整数之间还会出现一个具有更高指数的整数. 以全部分母的最小公倍数通分，唯一对应最高指数的分子为奇数，其余分子均为偶数，而公分母为偶数. 所以和式不是整数. 又因 $n\ge3$，有
-$$
-\sum_{k=1}^{n-1}\frac1k&gt;1,
-\qquad \frac1{n-1}\lt1.
-\notag
-$$
-于是 $\eqref{eq:cutoff}$ 中的 $d$ 存在且唯一，$\eqref{eq:secretary-value}$ 的有限和公式也随之得到. 比较调和和与积分，得
-$$
-\sum_{k=d}^{n-1}\frac1k
-=\log\frac nd+O(d^{-1}).
-\notag
-$$
-由 $\eqref{eq:cutoff}$ 先有 $d\to\infty$，再得 $d/n\to e^{-1}$，从而 $\varphi_n\to e^{-1}$.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p>命题1给出乙对任何选数方式都能保证的成功率. 要使甲也取得最优策略，需要找到一个确定的分布 $\pi_*$，满足
-$$
-R(\pi_*,\tau)\le\varphi_n
-\qquad\text{对每个使用完整数值信息的停止规则 }\tau.
-\label{eq:least-favourable}
-$$
-即使事先把 $\pi_*$ 告诉乙，这个上界仍须成立.</p>
-
-<p>这个问题源于 Gardner 在1960年2月介绍的 Googol 游戏. Samuels (1981) 在允许实数、均匀分布区间端点未知的模型中证明了相对名次策略的极小极大性. Berezovskiy 与 Gnedin (1984) 以及 Ferguson (1989) 对正数情形得到相应结果. Ferguson 进一步证明，对任意 $\eta&gt;0$，甲可以选择一个交换分布，使乙的最优成功率不超过 $\varphi_n+\eta$. 因而游戏的值已确定为 $\varphi_n$，能否取到这个值仍有待证明. [1, §1] [2, §§6–8]</p>
-
-<p>Samuels 在1989年的评论 [3] 中明确提出了这一可达性问题. $n=2$ 的否定答案与 Cover 的工作有关，Silverman 与 Nádas 在1992年解决了 $n=3$ 的情形. Gnedin 的构造对每个 $n&gt;2$ 都给出满足 $\eqref{eq:least-favourable}$ 的分布. [1, §1]</p>
-
-<h2>Gnedin 的定理</h2>
-
-<p class="thm"><b>定理2</b> (Gnedin [1, 定理])<b>.</b> 对每个整数 $n\ge3$，存在仅依赖于 $n$ 的常数 $\varepsilon_n&gt;0$，使得当 $0\lt\varepsilon\lt\varepsilon_n$ 时，$(0,\infty)^n$ 上的概率密度
-$$
-\begin{aligned}
-p_\varepsilon(x_1,\ldots,x_n)
-&amp;=g_\varepsilon\!\left(\max_{1\le j\le n}x_j\right),\\
-g_\varepsilon(x)&amp;=\frac{\varepsilon}{2n}
-\begin{cases}
-x^{-n+\varepsilon},&amp;0\lt x\le1,\\
-x^{-n-\varepsilon},&amp;x&gt;1,
-\end{cases}
-\end{aligned}
+p(x_1,\ldots,x_n)=\frac{f(\log m)}{nm^n},\qquad
+m:=\max_{1\le j\le n}x_j.
 \label{eq:density}
-$$
-满足
-$$
-\sup_\tau\mathbb P_\varepsilon(X_\tau=M)
-=\mathbb P_\varepsilon(X_{\tau_d}=M)
-=\varphi_n.
-\label{eq:gnedin}
-$$
-这里 $d$ 由 $\eqref{eq:cutoff}$ 定义，上确界取遍适应于完整观测历史 $(\mathcal F_i)$ 的停止时刻，以及它们的独立随机化.</p>
+$$</p>
 
-<p>证明先考虑一般的 $p(x_1,\ldots,x_n)=g(M)$. 这种密度的边缘分布保留相同的形式，下一次纪录的条件分布也只依赖当前纪录值与时刻. 由此可以把 $\tau_d$ 的最优性写成两个关于 $g$ 的积分不等式，再检验 $\eqref{eq:density}$.</p>
+<p>固定 $1\le i\lt n$ 及前 $i$ 个数 $x_1,\ldots,x_i$，设 $x_i=\max_{j\le i}x_j=:x$，$u:=\log x$. 我们要比较的是在这段历史下，以后恰有一个纪录和没有纪录的条件概率. 两者的分母相同，故只需分别在这两个事件上对 $\eqref{eq:density}$ 的后 $n-i$ 个变量积分.</p>
 
-<h2>由最大值决定的密度</h2>
-
-<p>设 $g:(0,\infty)\to(0,\infty)$ 连续，且
+<p>若以后没有纪录，则余下的数均小于 $x$，积分为
 $$
-n\int_0^\infty g(x)x^{n-1}\,dx=1.
-\label{eq:normalization}
-$$
-对立方体 $(0,x)^n$ 的体积 $x^n$ 求导，得到
-$$
-\int_{(0,\infty)^n}g\!\left(\max_jx_j\right)
-\,dx_1\cdots dx_n
-=n\int_0^\infty g(x)x^{n-1}\,dx.
+x^{n-i}\frac{f(u)}{nx^n}=\frac{f(u)}{nx^i}.
 \notag
 $$
-所以 $p=g(M)$ 是交换概率密度，且最大值 $M$ 的密度为 $ng(x)x^{n-1}$.</p>
-
-<p>定义 $g_n=g$，并对 $1\le i\lt n$ 定义
+若以后唯一的纪录出现在第 $j$ 张 ($i\lt j\le n$)，设其值为 $y&gt;x$，则第 $i$ 张与第 $j$ 张之间的数都小于 $x$，第 $j$ 张以后的数都小于 $y$. 令 $y=xe^t$，相应的积分为
 $$
-g_i(x)=g(x)x^{n-i}
-+(n-i)\int_x^\infty g(y)y^{n-i-1}\,dy.
-\label{eq:marginal-g}
-$$
-则前 $i$ 个观测的联合密度为
-$$
-p_i(x_1,\ldots,x_i)=g_i\!\left(\max_{1\le j\le i}x_j\right).
-\label{eq:marginal}
-$$
-事实上，固定前 $i$ 个数的最大值为 $x$，把余下 $n-i$ 个坐标分成最大值不超过 $x$ 与超过 $x$ 的两部分. 第一部分的体积为 $x^{n-i}$，第二部分的最大值体积元为 $(n-i)y^{n-i-1}dy$，分别给出 $\eqref{eq:marginal-g}$ 中的两项.</p>
-
-<p>在纪录时刻 $i$ 观察到 $X_i=x=M_i$ 后，立即选取它的条件成功概率为 $w_i(x)$，其中
-$$
-w_i(x)=\frac{g(x)x^{n-i}}{g_i(x)}.
-\label{eq:stop-reward}
-$$
-分子来自未来全部坐标位于 $(0,x)$ 的积分，分母是当前历史的密度. 若当前观测不是纪录，立即选取的成功概率为 $0$.</p>
-
-<p>令
-$$
-W_i=\mathbb P(X_i=M\mid\mathcal F_i).
+\int_x^\infty x^{j-i-1}y^{n-j}\frac{f(\log y)}{ny^n}\,dy
+=\frac1{nx^i}\int_0^\infty e^{-(j-1)t}f(u+t)\,dt.
 \notag
 $$
-对任意停止时刻 $\tau$，条件期望公式给出
-$$
-\mathbb P(X_\tau=M)
-=\sum_{i=1}^n\mathbb E\bigl[\mathbf1_{\{\tau=i\}}W_i\bigr]
-=\mathbb E W_\tau.
-\label{eq:reward-reduction}
-$$
-在 $i\lt n$ 时停在非纪录上没有收益，把这种决策改成继续不会降低成功率. 因此可以把决策限制在纪录时刻. 若此后没有纪录，就在第 $n$ 次观测结束游戏，收益为 $0$.</p>
-
-<h2>纪录值与纪录时刻的转移</h2>
-
-<p>设第 $i$ 次观测为纪录，纪录值为 $x$. 令 $J$ 为下一次纪录的时刻，若以后没有纪录，记为吸收状态 $\partial$，并约定其收益为 $0$.</p>
-
-<p class="thm"><b>引理3</b> (Gnedin [1, 引理])<b>.</b> 给定第 $i$ 次观测为纪录及全部历史 $\mathcal F_i$，对 $i\lt j\le n$、$y&gt;x$，下一次纪录的转移核为
-$$
-K_{ij}(x,dy)
-=\frac{g_j(y)}{g_i(x)}x^{j-i-1}\,dy,
-\label{eq:record-kernel}
-$$
-此后没有纪录的概率为
-$$
-K_i(x,\{\partial\})
-=\frac{g(x)x^{n-i}}{g_i(x)}=w_i(x).
-\label{eq:absorption}
-$$
-这些条件分布与历史中的其他观测值无关.</p>
-
-<p><i>证明.</i> 固定一个以纪录值 $x$ 结束的历史 $(x_1,\ldots,x_{i-1},x)$. 下一次纪录出现在 $j$，值落在 $dy$ 中，要求
-$$
-x_{i+1},\ldots,x_{j-1}\in(0,x),\qquad y&gt;x.
-\notag
-$$
-在这一区域内，前 $j$ 个坐标的联合密度为 $g_j(y)$. 对中间 $j-i-1$ 个坐标积分，再除以前 $i$ 个坐标的密度 $g_i(x)$，得到
-$$
-\frac1{g_i(x)}
-\int_{(0,x)^{j-i-1}}g_j(y)
-\,dx_{i+1}\cdots dx_{j-1}\,dy
-=\frac{g_j(y)}{g_i(x)}x^{j-i-1}\,dy.
-\notag
-$$
-对所有未来坐标均小于 $x$ 的事件作同样积分，即得 $\eqref{eq:absorption}$. 这些事件互斥，且覆盖全部未来情形，所以转移概率之和为 $1$.</p>
-
-<p class="proof-box">$\Box$</p>
-
-<p>若依次记纪录时刻为 $T_1=1,T_2,\ldots$，则
-$$
-Z_k=(X_{T_k},T_k)
-\notag
-$$
-在尚有纪录时构成 Markov 链，纪录结束后进入 $\partial$. 引理3给出的 Markov 性相对于全部观测历史成立，因此在纪录之间看到的其他数值也已包含在条件化之中.</p>
-
-<p>从纪录 $(x,i)$ 出发，若放弃当前纪录，选取下一次纪录，条件成功概率为
+将后一式除以前一式，再对 $j$ 求和，得到在 $A_i$ 上
 $$
 \begin{aligned}
-(\mathcal Tw)_i(x)
-&amp;=\sum_{j=i+1}^n\int_x^\infty
-K_{ij}(x,dy)\,w_j(y)\\
-&amp;=\frac1{g_i(x)}\sum_{j=i+1}^n
-x^{j-i-1}\int_x^\infty g(y)y^{n-j}\,dy.
+\frac{\mathbb P(N_i=1\mid\mathcal F_i)}
+     {\mathbb P(N_i=0\mid\mathcal F_i)}
+&amp;=Q_i(\log X_i),\\
+Q_i(u)&amp;:=\sum_{k=i}^{n-1}\int_0^\infty
+ e^{-kt}\frac{f(u+t)}{f(u)}\,dt.
 \end{aligned}
-\label{eq:one-step}
-$$
-这里 $\mathcal T$ 是纪录链的一步转移算子，空和取 $0$. 将 $\eqref{eq:one-step}$ 除以 $\eqref{eq:stop-reward}$，定义
-$$
-\begin{aligned}
-R_i(x)&amp;:=\frac{(\mathcal Tw)_i(x)}{w_i(x)}\\
-&amp;=\frac1{g(x)x^n}\sum_{j=i+1}^n
-x^{j-1}\int_x^\infty g(y)y^{n-j}\,dy,
-\qquad R_n(x)=0.
-\end{aligned}
-\label{eq:ratio}
-$$
-对每个固定的 $x&gt;0$，求和项为正，故
-$$
-R_1(x)&gt;R_2(x)&gt;\cdots&gt;R_n(x)=0.
-\label{eq:time-monotonicity}
-$$
-于是，若两个相邻时刻 $d-1,d$ 满足适当的不等式，全部时刻的最优决策就能由倒推确定.</p>
+\label{eq:odds}
+$$</p>
 
-<h2>阈值策略的最优性判据</h2>
-
-<p class="thm"><b>命题4</b> (见 [1, §3, (5)–(7)])<b>.</b> 设正连续函数 $g$ 满足 $\eqref{eq:normalization}$，$2\le d\le n-1$. 则 $\tau_d$ 在全部使用数值信息的停止规则中最优，当且仅当
+<p class="thm"><b>命题4</b> (参见 [1, §3])<b>.</b> 设 $2\le d\le n-1$，$f$ 是 $\mathbb R$ 上正的连续概率密度. 对 $\eqref{eq:density}$ 给出的分布，$\tau_d$ 在所有关于 $(\mathcal F_i)$ 的停时中最优，当且仅当
 $$
-R_d(x)\le1\le R_{d-1}(x)
-\qquad\text{对每个 }x&gt;0.
+Q_d(u)\le1\le Q_{d-1}(u),\qquad u\in\mathbb R.
 \label{eq:criterion}
 $$</p>
 
-<p><i>证明.</i> 先证明充分性. 令 $V_i(x)$ 为在纪录状态 $(x,i)$ 尚未作出决策时，能够取得的最优条件成功概率. 引理3与有限步倒推给出
-$$
-\begin{aligned}
-V_n(x)&amp;=w_n(x)=1,\\
-V_i(x)&amp;=\max\left\{w_i(x),
-\sum_{j=i+1}^n\int_x^\infty K_{ij}(x,dy)V_j(y)\right\},
-\quad i\lt n.
-\end{aligned}
-\label{eq:bellman}
-$$
-这也直接证明了最优规则的存在性. 对于随机化决策，两个动作的收益按随机化概率取平均，同样不超过右侧的最大值.</p>
+<p><i>证明.</i> 固定 $u$，$Q_i(u)$ 随 $i$ 严格递减. 故 $\eqref{eq:criterion}$ 蕴含 $\eqref{eq:sign}$，由引理1即得充分性.</p>
 
-<p>由 $\eqref{eq:time-monotonicity}$、$\eqref{eq:criterion}$，当 $i\ge d$ 时，$(\mathcal Tw)_i\le w_i$. 从 $i=n$ 向前归纳，若未来纪录状态均满足 $V_j=w_j$，则 $\eqref{eq:bellman}$ 中继续的收益恰为 $(\mathcal Tw)_i$，所以 $V_i=w_i$. 因而所有 $i\ge d$ 的纪录状态都可以最优地立即停止.</p>
+<p>反过来，按 $\tau_d$ 行事，前 $d-1$ 张必定放弃，第 $d$ 张若是纪录则选取它. 若此时 $Q_d(\log X_d)&gt;1$，改选下一个纪录更好. 同样，若第 $d-1$ 张是纪录，$\tau_d$ 选取下一个纪录. 若此时 $Q_{d-1}(\log X_{d-1})\lt1$，立即选取第 $d-1$ 张更好.</p>
 
-<p>当 $i\lt d$ 时，$(\mathcal Tw)_i\ge w_i$，而 $V_j\ge w_j$ 对每个未来状态成立. 因此
+<p>注意到
 $$
-\sum_{j=i+1}^n\int_x^\infty K_{ij}(x,dy)V_j(y)
-\ge(\mathcal Tw)_i(x)\ge w_i(x).
+\int_0^\infty e^{-kt}f(u+t)\,dt
+=e^{ku}\int_u^\infty e^{-kv}f(v)\,dv
 \notag
 $$
-所以在 $i\lt d$ 的纪录状态选择继续也是最优的. 结合这两部分，得到 $\tau_d$ 的最优性，包括收益相等时的决策.</p>
-
-<p>再证明必要性. 在策略 $\tau_d$ 下，到达时刻 $d$ 以前尚未停止. 若第 $d$ 次观测为纪录 $x$，策略选取当前纪录，收益为 $w_d(x)$. 另一个可行策略是放弃它并选取下一次纪录，收益为 $(\mathcal Tw)_d(x)$. 因此最优性要求 $R_d(x)\le1$.</p>
-
-<p>同理，若第 $d-1$ 次观测为纪录 $x$，策略 $\tau_d$ 恰好选取下一次纪录，条件收益为 $(\mathcal Tw)_{d-1}(x)$. 改成立即选取当前纪录的收益为 $w_{d-1}(x)$，所以最优性要求 $R_{d-1}(x)\ge1$.</p>
-
-<p>以上比较首先给出关于纪录值分布几乎处处的不等式. 对任意 $i$，纪录值的非归一化密度为
-$$
-\mathbb P(X_i\in dx,\ X_i=M_i)
-=x^{i-1}g_i(x)\,dx&gt;0.
-\label{eq:record-value-density}
-$$
-并且 $R_i$ 连续. 若任一不等式在某个 $x$ 处失败，就在一个开区间上严格失败. 只在纪录值落入该区间时改变上述决策，将严格提高总成功率，产生矛盾. 故 $\eqref{eq:criterion}$ 对全部 $x&gt;0$ 成立.</p>
+关于 $u$ 连续，故 $Q_i$ 连续. 又 $\eqref{eq:density}$ 处处为正，因而第 $i$ 张是纪录且 $\log X_i$ 落在任一给定开区间内的概率均为正. 若 $\eqref{eq:criterion}$ 在某点不成立，只在相应的一个小区间上作上述改动就能严格提高胜率，矛盾.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<p>原文通过比较“现在停止”与“下一次纪录停止”来确定停止区域. 命题4的倒推说明了这种比较在这里为何足够. 一旦时刻达到 $d$，以后的每个纪录也都应当立即选取. 在时刻 $d$ 之前，仅选取下一次纪录的收益已经不低于立即选取的收益.</p>
+<h2>最大值的分布</h2>
 
-<h2>从尺度不变的表达式构造概率密度</h2>
+<p>现在来证明定理3，仍取满足 $\eqref{eq:cutoff}$ 的 $d$.</p>
 
-<p>由 $\eqref{eq:ratio}$，若形式上取
+<p><i>证明.</i> 对照 $\eqref{eq:rank-odds}$ 和 $\eqref{eq:odds}$，若能取 $f\equiv1$，就有
 $$
-g_0(x)=cx^{-n},\qquad c&gt;0,
+Q_i(u)=\sum_{k=i}^{n-1}\int_0^\infty e^{-kt}\,dt=h_i,
 \notag
 $$
-则对 $j\ge2$，
-$$
-\int_x^\infty g_0(y)y^{n-j}\,dy
-=\frac c{j-1}x^{1-j},
-\qquad
-R_i(x)=\sum_{k=i}^{n-1}\frac1k
-\quad(i\ge1).
-\label{eq:formal-power}
-$$
-此时 $\eqref{eq:criterion}$ 正好成为 $\eqref{eq:cutoff}$，且与纪录值 $x$ 无关. 但归一化积分为
-$$
-n\int_0^\infty g_0(x)x^{n-1}\,dx
-=nc\int_0^\infty\frac{dx}{x}=\infty.
-\notag
-$$
-在对数坐标 $u=\log x$ 中，$dx/x=du$. 因而可以先考虑在对数尺度上恒定的密度，再使它在两端缓慢衰减. 取
-$$
-g_\varepsilon(x)=c_\varepsilon x^{-n}e^{-\varepsilon|\log x|},
-\qquad c_\varepsilon=\frac{\varepsilon}{2n},
-\label{eq:log-form}
-$$
-就得到 $\eqref{eq:density}$，并且
-$$
-\begin{aligned}
-n\int_0^\infty g_\varepsilon(x)x^{n-1}\,dx
-&amp;=\frac\varepsilon2\left(
-\int_0^1x^{\varepsilon-1}\,dx
-+\int_1^\infty x^{-\varepsilon-1}\,dx\right)\\
-&amp;=1.
-\end{aligned}
-\label{eq:normalized-power}
-$$
-相应的最大值满足
-$$
-\mathbb P(\log M\in du)
-=\frac\varepsilon2e^{-\varepsilon|u|}\,du.
-\label{eq:log-maximum}
-$$
-接下来需要验证，对数尺度上的这一衰减能够保留 $\eqref{eq:criterion}$ 的两个方向，且参数的选取对全部 $x&gt;0$ 一致有效.</p>
+恰好回到秘书问题. 当然，实轴上没有均匀的概率分布. 不过 $\eqref{eq:cutoff}$ 中两个不等号都是严格的，因而只要 $Q_d,Q_{d-1}$ 分别一致地接近 $h_d,h_{d-1}$ 就够了.</p>
 
-<h2>对全部纪录值一致的估计</h2>
-
-<p>以下取 $0\lt\varepsilon\lt1/2$，并令 $g=g_\varepsilon$. 对 $k\in\{1,\ldots,n-1\}$，定义 $\eqref{eq:ratio}$ 中的单项
+<p>要让 $f(u+t)/f(u)$ 对每个固定的 $t$ 一致地接近 $1$，只需让 $\log f$ 的 Lipschitz 常数充分小. 这就给出了 $\eqref{eq:laplace}$ 的选法. 由 $\bigl||u+t|-|u|\bigr|\le t$，对任意 $u\in\mathbb R$ 及 $t\ge0$，有
 $$
-A_{k,\varepsilon}(x)
-=\frac{x^k}{g_\varepsilon(x)x^n}
-\int_x^\infty g_\varepsilon(y)y^{n-k-1}\,dy.
-\label{eq:single-term}
+e^{-\varepsilon t}\le
+\frac{f_\varepsilon(u+t)}{f_\varepsilon(u)}
+\le e^{\varepsilon t}.
+\label{eq:bounds}
 $$
-于是 $R_i(x)=\sum_{k=i}^{n-1}A_{k,\varepsilon}(x)$.</p>
-
-<p>当 $x\ge1$ 时，积分直接给出
+代入 $\eqref{eq:odds}$，分别对 $Q_d$ 用上界、对 $Q_{d-1}$ 用下界. 由命题4，只需 $0\lt\varepsilon\lt d$ 满足
 $$
-\begin{aligned}
-\int_x^\infty g_\varepsilon(y)y^{n-k-1}\,dy
-&amp;=\frac{c_\varepsilon}{k+\varepsilon}x^{-k-\varepsilon},\\
-A_{k,\varepsilon}(x)&amp;=\frac1{k+\varepsilon}.
-\end{aligned}
-\label{eq:large-x}
-$$
-当 $0\lt x\le1$ 时，积分须在 $1$ 处分开，得到
-$$
-\begin{aligned}
-\int_x^\infty g_\varepsilon(y)y^{n-k-1}\,dy
-&amp;=c_\varepsilon\left(
-\frac{x^{-k+\varepsilon}-1}{k-\varepsilon}
-+\frac1{k+\varepsilon}\right),\\
-A_{k,\varepsilon}(x)
-&amp;=\frac1{k-\varepsilon}
--\frac{2\varepsilon x^{k-\varepsilon}}
-{(k-\varepsilon)(k+\varepsilon)}.
-\end{aligned}
-\label{eq:small-x}
-$$
-因为 $0\lt x^{k-\varepsilon}\le1$，并且
-$$
-\frac1{k-\varepsilon}
--\frac{2\varepsilon}{(k-\varepsilon)(k+\varepsilon)}
-=\frac1{k+\varepsilon},
-\notag
-$$
-两种情形合起来给出对全部 $x&gt;0$ 一致成立的估计
-$$
-\begin{gathered}
-\frac1{k+\varepsilon}\le A_{k,\varepsilon}(x)
-\le\frac1{k-\varepsilon},\\
-\sum_{k=i}^{n-1}\frac1{k+\varepsilon}
-\le R_i(x)\le
-\sum_{k=i}^{n-1}\frac1{k-\varepsilon}.
-\end{gathered}
-\label{eq:uniform-sandwich}
-$$
-因此只需使
-$$
-\sum_{k=d}^{n-1}\frac1{k-\varepsilon}\lt1,
-\qquad
-\sum_{k=d-1}^{n-1}\frac1{k+\varepsilon}&gt;1.
-\label{eq:perturbed-harmonic}
-$$
-两个有限和在 $\varepsilon=0$ 处分别严格小于与大于 $1$，所以这样的正参数存在.</p>
-
-<p>也可以给出具体的充分范围. 记
-$$
-\begin{aligned}
-\delta_n&amp;=\min\left\{
-1-\sum_{k=d}^{n-1}\frac1k,
-\ \sum_{k=d-1}^{n-1}\frac1k-1
-\right\}&gt;0,\\
-\varepsilon_n&amp;=\min\left\{\frac12,\frac{\delta_n}{4}\right\}.
-\end{aligned}
-\label{eq:epsilon-range}
-$$
-对 $k\ge1$、$0\lt\varepsilon\lt1/2$，有
-$$
-0\le\frac1{k-\varepsilon}-\frac1k
-\le\frac{2\varepsilon}{k^2},
-\qquad
-0\le\frac1k-\frac1{k+\varepsilon}
-\le\frac\varepsilon{k^2}.
-\notag
-$$
-利用 $\sum_{k=1}^\infty k^{-2}\lt2$，当 $0\lt\varepsilon\lt\varepsilon_n$ 时，
-$$
-\begin{aligned}
 \sum_{k=d}^{n-1}\frac1{k-\varepsilon}
-&amp;\le\sum_{k=d}^{n-1}\frac1k+4\varepsilon\lt1,\\
-\sum_{k=d-1}^{n-1}\frac1{k+\varepsilon}
-&amp;\ge\sum_{k=d-1}^{n-1}\frac1k-2\varepsilon&gt;1.
-\end{aligned}
-\notag
+\le1\le
+\sum_{k=d-1}^{n-1}\frac1{k+\varepsilon}.
+\label{eq:range}
 $$
-结合 $\eqref{eq:uniform-sandwich}$，得到
-$$
-R_d(x)\lt1\lt R_{d-1}(x)
-\qquad\text{对全部 }x&gt;0.
-\label{eq:strict-criterion}
-$$
-由命题4，$\tau_d$ 对密度 $p_\varepsilon$ 最优. 该密度交换且无并列值，命题1又给出其成功率为 $\varphi_n$，所以定理2得证.</p>
+令 $\varepsilon\to0$，由 $\eqref{eq:cutoff}$ 知充分小的 $\varepsilon&gt;0$ 均满足要求.</p>
 
 <p class="proof-box">$\Box$</p>
 
-<h2>最优策略的可达性</h2>
-
-<p>记 $\pi_\varepsilon$ 为定理2构造的分布. 对任意 $\pi\in\mathcal P_n$ 及任意停止规则 $\tau$，已有
+<p>对于 $\eqref{eq:laplace}$，上面的估计还能给出 $\eqref{eq:gnedin}$ 成立的准确范围. 当 $u\ge0$ 时，$\eqref{eq:bounds}$ 的左端取等，因而 $\eqref{eq:range}$ 的右侧不等式是必要的. 当 $u\lt0$ 时，在 $0\le t\le-u$ 上右端取等. 若 $\tau_d$ 最优，则由命题4，
 $$
-R(\pi_\varepsilon,\tau)
-\le R(\pi_\varepsilon,\tau_d)
-=\varphi_n
-=R(\pi,\tau_d).
-\label{eq:saddle}
-$$
-因此
-$$
-\sup_\tau\inf_{\pi\in\mathcal P_n}R(\pi,\tau)
-=\inf_{\pi\in\mathcal P_n}\sup_\tau R(\pi,\tau)
-=\varphi_n,
-\label{eq:minimax}
-$$
-并且两位玩家的最优策略分别由 $\tau_d$ 与 $\pi_\varepsilon$ 取到. 从 $\varphi_n+\eta$ 的上界到 $\varphi_n$ 的可达性，依靠的是 $\eqref{eq:cutoff}$ 两侧严格的调和和间隙. 它们允许把 $cx^{-n}$ 改成可积密度，同时保留全部纪录值上的最优决策.</p>
-
-<p>$n=2$ 的例外也可以直接说明. 取与观测独立、在 $(0,\infty)$ 上有处处正密度的阈值 $T$，分布函数为 $F$. 当 $X_1&gt;T$ 时选取 $X_1$，否则选取 $X_2$. 给定两个数 $a\lt b$，对它们的两种等概率顺序平均，成功率为
-$$
-\frac12+\frac12\bigl(F(b)-F(a)\bigr)&gt;\frac12.
+1\ge Q_d(u)\ge
+\sum_{k=d}^{n-1}\int_0^{-u}e^{-(k-\varepsilon)t}\,dt.
 \notag
 $$
-对任意无并列值的交换分布再取平均，仍严格大于 $1/2$，而相对名次策略的最优成功率只有 $1/2$. 这说明 $n&gt;2$ 的限制在定理中必不可少.</p>
+令 $u\to-\infty$，可见必须有 $\varepsilon\lt d$，且 $\eqref{eq:range}$ 的左侧不等式也成立. 所以 $0\lt\varepsilon\lt d$ 及 $\eqref{eq:range}$ 给出了充要条件.</p>
 
-<p><b>关于证明的说明.</b> 密度构造、纪录链转移及停止比较来自 [1, §§2–3]. 本文补写了经典阈值的推导、调和和不等于整数的论证、纪录链上的有限步最优性证明，以及原文留给读者的必要性证明. 命题4采用正连续 $g$，以便将几乎处处的必要条件提升为逐点条件. 决策收益相等时，两种动作均可最优，因此判据使用非严格不等式. 定理2的构造满足严格不等式 $\eqref{eq:strict-criterion}$. 对数坐标下的动机解释、统一估计 $\eqref{eq:uniform-sandwich}$ 及明确参数范围 $\eqref{eq:epsilon-range}$ 是本文对原文计算的展开. 最后一段用随机阈值补写了 $n=2$ 的例外.</p>
+<p>例如，开头的三张纸条对应 $n=3,d=2$，此时只需解
+$$
+\frac1{2-\varepsilon}\le1\le
+\frac1{1+\varepsilon}+\frac1{2+\varepsilon}.
+\notag
+$$
+得到 $0\lt\varepsilon\le(\sqrt5-1)/2$. 取右端点时，只要 $X_1\ge1$，就有 $Q_1(\log X_1)=1$，即立即选它和选下一个纪录的条件胜率相同. 这也是命题4中要允许等号的缘故.</p>
+
+<p>回到一般的 $n\ge3$，取满足 $\eqref{eq:range}$ 的 $0\lt\varepsilon\lt d$. 由命题2和定理3的证明，对任意交换分布 $\pi$ 及任意停时 $\tau$，都有
+$$
+R(\pi_\varepsilon,\tau)\le R(\pi_\varepsilon,\tau_d)
+=\varphi_n=R(\pi,\tau_d).
+\notag
+$$
+换言之，
+$$
+\sup_\tau\inf_\pi R(\pi,\tau)
+=\inf_\pi\sup_\tau R(\pi,\tau)=\varphi_n,
+\notag
+$$
+且甲、乙分别有最优策略 $\pi_\varepsilon,\tau_d$.</p>
+
+<h2>两张纸条</h2>
+
+<p>最后来看 $n=2$ 的情形. 此时 $h_1=1$，上面用到的严格不等式失效了.</p>
+
+<p>此时乙的策略可用一个可测函数 $p:(0,\infty)\to[0,1]$ 表示. 看到第一个数为 $x$ 时，以概率 $p(x)$ 选它，否则选第二张. 若甲写下 $a\lt b$，对两种次序取平均，乙的胜率为
+$$
+\frac{1-p(a)+p(b)}2
+=\frac12+\frac{p(b)-p(a)}2.
+\notag
+$$
+只要 $p$ 严格递增，例如 $p(x)=x/(1+x)$，这个概率就严格大于 $1/2$. 对甲的任意选数分布再取平均，严格不等号仍然成立.</p>
+
+<p>那么乙能否保证胜率至少为 $1/2+\eta$，其中 $\eta&gt;0$ 与甲的选法无关？让甲从 $(1,2),(2,3),\ldots,(m,m+1)$ 中等概率地选一对，再随机排列. 对任意 $p$，乙的胜率为
+$$
+\frac12+\frac1{2m}\sum_{j=1}^m\bigl(p(j+1)-p(j)\bigr)
+=\frac12+\frac{p(m+1)-p(1)}{2m}
+\le\frac12+\frac1{2m}.
+\notag
+$$
+令 $m\to\infty$，可见游戏的值为 $1/2$，但甲没有最优策略.</p>
+
+<p><b>注.</b> Gnedin [1, §§2–3] 考虑由最大值决定的联合密度，利用纪录值与纪录时刻构成的 Markov 链比较当前纪录和下一个纪录. 本文改用引理1的求和等式，直接对两种事件积分，补出命题4的必要性，并在对数坐标下求出 $\varepsilon$ 的准确范围.</p>
 
 <h2>参考文献</h2>
 
-<p>[1] A. V. Gnedin, <i>A Solution to the Game of Googol</i>. The Annals of Probability <b>22</b> (1994), no. 3, 1588–1595. <a href="https://doi.org/10.1214/aop/1176988613" target="_blank">论文链接</a>.</p>
+<p>[1] A. V. Gnedin, <a href="https://doi.org/10.1214/aop/1176988613" target="_blank"><i>A Solution to the Game of Googol</i></a>. The Annals of Probability <b>22</b> (1994), no. 3, 1588–1595.</p>
 
-<p>[2] T. S. Ferguson, <i>Who Solved the Secretary Problem?</i> Statistical Science <b>4</b> (1989), no. 3, 282–289. <a href="https://doi.org/10.1214/ss/1177012493" target="_blank">论文链接</a>.</p>
+<p>[2] T. S. Ferguson, <a href="https://doi.org/10.1214/ss/1177012493" target="_blank"><i>Who Solved the Secretary Problem?</i></a>. Statistical Science <b>4</b> (1989), no. 3, 282–289.</p>
 
-<p>[3] S. M. Samuels, <i>Comment: Who Will Solve the Secretary Problem?</i> Statistical Science <b>4</b> (1989), no. 3, 289–291. <a href="https://www2.math.upenn.edu/~kazdan/210/LectureNotes/secretary/Sec.pdf" target="_blank">原刊及评论</a>.</p>
+<p>[3] S. M. Samuels, <a href="https://doi.org/10.1214/ss/1177012494" target="_blank"><i>Comment: Who Will Solve the Secretary Problem?</i></a>. Statistical Science <b>4</b> (1989), no. 3, 289–291.</p>
 
 </div>
 
@@ -487,6 +305,7 @@ window.infoinput = function () {
   document.getElementById('blogdate').textContent = '草稿';
   document.getElementById('pagetitle').textContent = "Googol 游戏的极小极大策略";
 };
+if (document.getElementById('blogtitle')) window.infoinput();
 </script>
 </body>
 </html>
