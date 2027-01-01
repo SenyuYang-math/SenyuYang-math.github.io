@@ -37,7 +37,7 @@ $$
 =\frac{T}{2\pi}\|u\|_{L^4([0,2\pi]\times\mathbb T^2)}^4.
 \label{average}
 $$
-时间平移 $s$ 相当于将初值换成 $e^{is\Delta}\phi$，其 $L^2$ 范数不变. 若 $S=S_N$ 时 $[0,T]$ 上的算子范数不超过 $A$，则 $TK_N^4\le2\pi A^4$，由 $\eqref{period-bounds}$ 得 $T\lesssim_A1/\ln N$.</p>
+时间平移 $s$ 相当于将初值换成 $e^{is\Delta}\phi$，其 $L^2$ 范数不变. 若 $S=S_N$ 时 $[0,T]$ 上的算子范数不超过 $A$，则 $TK_N^4\le2\pi A^4$，由 $(1)$ 得 $T\lesssim_A1/\ln N$.</p>
 
 <p>对充分大的 $n$，取满足 $(2N+1)^2\le n$ 的最大整数 $N$. 此时 $\ln N\asymp\log n$，故至多含 $n$ 个频率的一致估计要求 $T\lesssim_A1/\log n$ (见 Herr–Kwak 的注1.3).</p>
 
@@ -51,7 +51,7 @@ I_S:=\left[0,\frac1{\log\#S}\right].
 \label{main}
 $$</p>
 
-<p>将 $\eqref{main}$ 用于 $\eqref{average}$ 左端，得 Herr–Kwak 的定理1.1
+<p>将 $(3)$ 用于 $(2)$ 左端，得 Herr–Kwak 的定理1.1
 $$
 \|e^{it\Delta}P_S\phi\|_{L^4([0,2\pi]\times\mathbb T^2)}
 \lesssim(\log\#S)^{1/4}\|\phi\|_2.
@@ -72,7 +72,7 @@ $$
 $$
 $v=0$ 项为 $T\|a\|_2^4$. 对 $v\ne0$，令 $d(v):=\gcd(|v_1|,|v_2|)$. 由于 $\xi\cdot v$ 是 $d(v)$ 的整数倍，被积函数以 $\pi/d(v)$ 为周期. 展开平方并在一个周期上取平均，由正交性只留下 $\xi\cdot v=\eta\cdot v$ 的项.</p>
 
-<p>用 $\lceil Td(v)/\pi\rceil$ 个周期覆盖 $I$，总长度至多为 $T+\pi/d(v)$. 设 $f\ge |a|$ 且支集有限. 对留下的各项取绝对值，按垂直于 $v$ 的直线 $\ell$ 分组，由 $\eqref{space}$ 得
+<p>用 $\lceil Td(v)/\pi\rceil$ 个周期覆盖 $I$，总长度至多为 $T+\pi/d(v)$. 设 $f\ge |a|$ 且支集有限. 对留下的各项取绝对值，按垂直于 $v$ 的直线 $\ell$ 分组，由 $(4)$ 得
 $$
 \begin{aligned}
 \|u\|_{L^4(I\times\mathbb T^2)}^4
@@ -106,13 +106,13 @@ $$
 $$
 最后两步分别由 $\#A_j\le2^j$ 和 $\lambda_j^2\le2\sum_{2^{j-1}\lt r\le2^j}(a_r^*)^2$ ($j\ge1$) 得到.</p>
 
-<p class="thm"><b>命题2</b> (带权矩形计数)<b>.</b> 设 $A_0,\ldots,A_m\subset\mathbb Z^2$ 两两不交，$\#A_j\le2^j$，$\lambda_j\ge0$. 按 $\eqref{rank-l2}$ 定义 $f$. 对 $0\lt T\le1$，有
+<p class="thm"><b>命题2</b> (带权矩形计数)<b>.</b> 设 $A_0,\ldots,A_m\subset\mathbb Z^2$ 两两不交，$\#A_j\le2^j$，$\lambda_j\ge0$. 按 $(7)$ 定义 $f$. 对 $0\lt T\le1$，有
 $$
 B_T(f)\lesssim(1+mT)\|\lambda\|_2^4.
 \label{prop}
 $$</p>
 
-<p>取 $T=1/\log n$，则 $mT\le1/\ln2$. 结合 $\eqref{positive}$、$\eqref{rank-l2}$ 与 $\eqref{prop}$ 即得定理1.</p>
+<p>取 $T=1/\log n$，则 $mT\le1/\ln2$. 结合 $(5)$、$(7)$ 与 $(8)$ 即得定理1.</p>
 
 <h2>命题2的证明</h2>
 
@@ -137,7 +137,7 @@ $$
 \notag
 $$</p>
 
-<p>对非退化矩形 $\eqref{rect}$，记 $w_T(Q):=T+1/d(v)$，$f(Q):=\prod_{p\in Q}f(p)$. 在 $c_2^2,c_3^2$ 的展开式中，矩形有两个相邻的 rich 顶点. 在 $c_4^2$ 的展开式中，四个顶点均为普通十字.</p>
+<p>对非退化矩形 $(6)$，记 $w_T(Q):=T+1/d(v)$，$f(Q):=\prod_{p\in Q}f(p)$. 在 $c_2^2,c_3^2$ 的展开式中，矩形有两个相邻的 rich 顶点. 在 $c_4^2$ 的展开式中，四个顶点均为普通十字.</p>
 
 <h2>点线关联与 rich 十字</h2>
 
@@ -154,7 +154,7 @@ M:=I(A_{\le j},\mathcal L_j(K))
 \lesssim 2^j+\frac{2^{2j}}{K^2}.
 \label{incidence}
 $$
-当 $K$ 有界时，数各直线上的有序点对得 $M\le(\#A_{\le j})^2$. 当 $K$ 充分大时，将 $L\le M/K$ 代入定理3，吸收 $O(M/K)$ 项即得. 点和过该点的一条直线确定一个十字，故 $\eqref{incidence}$ 也控制中心在 $A_j$ 且 $r\ge K$ 的十字数.</p>
+当 $K$ 有界时，数各直线上的有序点对得 $M\le(\#A_{\le j})^2$. 当 $K$ 充分大时，将 $L\le M/K$ 代入定理3，吸收 $O(M/K)$ 项即得. 点和过该点的一条直线确定一个十字，故 $(9)$ 也控制中心在 $A_j$ 且 $r\ge K$ 的十字数.</p>
 
 <p>记 $D(p)$ 为以 $p\in\bigcup_j A_j$ 为中心的 rich 十字数. 取 $K=H_j$，得
 $$
@@ -164,7 +164,7 @@ $$
 \label{rich-weight}
 $$</p>
 
-<p>第二、三组中，每条对角线都有一个指定的 rich 端点 $p$. 将对角点 $q$ 投影到 $p$ 处十字的两条直线上，即得另两点. 故固定 $p,q$ 后至多有 $2D(p)$ 种有序选法. 按对角线配对，由 Cauchy–Schwarz 不等式、$w_T\le2$ 及 $\eqref{rich-weight}$，对每组有
+<p>第二、三组中，每条对角线都有一个指定的 rich 端点 $p$. 将对角点 $q$ 投影到 $p$ 处十字的两条直线上，即得另两点. 故固定 $p,q$ 后至多有 $2D(p)$ 种有序选法. 按对角线配对，由 Cauchy–Schwarz 不等式、$w_T\le2$ 及 $(10)$，对每组有
 $$
 \sum_Q w_T(Q)f(Q)\lesssim\sum_{p,q}D(p)f(p)^2f(q)^2
 \lesssim\|\lambda\|_2^4.
@@ -178,7 +178,7 @@ $$
 p_i\in A_{j_i},\qquad j_1\le j_2\le j_3\le j_4,\qquad N_i:=2^{j_i}.
 \notag
 $$
-固定 $\mathbf j=(j_1,j_2,j_3,j_4)$ 及四点在 $\eqref{rect}$ 中的位置，后者至多有 $4!$ 种选法. 记 $r_i$ 为 $p_i$ 处的重数，$W_T(\mathbf j)$ 为这批矩形的权重之和. 我们将证明
+固定 $\mathbf j=(j_1,j_2,j_3,j_4)$ 及四点在 $(6)$ 中的位置，后者至多有 $4!$ 种选法. 记 $r_i$ 为 $p_i$ 处的重数，$W_T(\mathbf j)$ 为这批矩形的权重之和. 我们将证明
 $$
 W_T(\mathbf j)\lesssim(1+mT)(N_1N_2N_3)^{2/3}.
 \label{three}
@@ -186,7 +186,7 @@ $$</p>
 
 <p>前三点决定 $p_4$. 选定起点 $p_i$ 及其十字后，另两点 $p_k,p_l$ 可沿两条互相垂直的边依次选出. 若其中有 $p_i$ 的对角点，就先选邻点，再过邻点作垂线选对角点.</p>
 
-<p>先固定三个重数. 由 $\eqref{incidence}$，起点及其十字有 $O(N_i^2/r_i^2)$ 种选法. 另两点在指定直线上分别至多有 $r_k,r_l$ 种选法. 注意到
+<p>先固定三个重数. 由 $(9)$，起点及其十字有 $O(N_i^2/r_i^2)$ 种选法. 另两点在指定直线上分别至多有 $r_k,r_l$ 种选法. 注意到
 $$
 \frac{N_i^2}{r_i^2}r_kr_l
 =(N_1N_2N_3)^{2/3}
@@ -203,7 +203,7 @@ $$
 $$
 因 $r_1/t_1\ge2$ 且 $r_i/t_i\lt 2\sqrt{N_1}(N_1/N_i)^{1/6}$，故 $1\le b\lt1+j_1/2$.</p>
 
-<p>固定 $b$ 和达到最大值的 $i$. 在 $\eqref{incidence}$ 中取 $K=2^bt_i\le r_i\lt2\sqrt{N_i}$，则起点及其十字有 $O(N_i^2/K^2)$ 种选法. 两条邻边与十字两轴的对应方式至多有两种.</p>
+<p>固定 $b$ 和达到最大值的 $i$. 在 $(9)$ 中取 $K=2^bt_i\le r_i\lt2\sqrt{N_i}$，则起点及其十字有 $O(N_i^2/K^2)$ 种选法. 两条邻边与十字两轴的对应方式至多有两种.</p>
 
 <p>若指定直线上有候选点 $p_k$，则该线上 $A_{\le j_k}$ 中的点数至多为 $r_k\lt2^{b+1}t_k$. 对 $p_l$ 同理. 故矩形数不超过下式的常数倍
 $$
@@ -220,11 +220,11 @@ $$
 \lesssim 2^{-b/2}(2^bt_k).
 \notag
 $$
-最后一步用了 $t_k\ge1$. 若先选带权边，下一步的选法数仍有一致上界. 因此在 $\eqref{scale}$ 的每一层，只需将上述计数上界乘以 $T+2^{-b/2}$. 共有 $O(m)$ 层，而 $\sum_{b\ge1}2^{-b/2}$ 收敛，故 $\eqref{three}$ 成立.</p>
+最后一步用了 $t_k\ge1$. 若先选带权边，下一步的选法数仍有一致上界. 因此在 $(12)$ 的每一层，只需将上述计数上界乘以 $T+2^{-b/2}$. 共有 $O(m)$ 层，而 $\sum_{b\ge1}2^{-b/2}$ 收敛，故 $(11)$ 成立.</p>
 
 <h2>对组号求和</h2>
 
-<p>将 $\eqref{three}$ 乘以 $f(Q)=\prod_{i=1}^4(N_i^{-1/2}\lambda_{j_i})$. 计数时省去组号最大的顶点 $p_4$，便得到以下衰减
+<p>将 $(11)$ 乘以 $f(Q)=\prod_{i=1}^4(N_i^{-1/2}\lambda_{j_i})$. 计数时省去组号最大的顶点 $p_4$，便得到以下衰减
 $$
 \frac{(N_1N_2N_3)^{2/3}}{(N_1N_2N_3N_4)^{1/2}}
 =2^{-(h_1+h_2+h_3)/6},\qquad h_i:=j_4-j_i\ge0.
@@ -236,7 +236,7 @@ $$
 \le\|\lambda\|_4^4\le\|\lambda\|_2^4.
 \notag
 $$
-再对三个差值求和，所得几何级数收敛. 第四组的总贡献为 $O((1+mT)\|\lambda\|_2^4)$. 合并四组即得 $\eqref{prop}$，定理1随之得证.</p>
+再对三个差值求和，所得几何级数收敛. 第四组的总贡献为 $O((1+mT)\|\lambda\|_2^4)$. 合并四组即得 $(8)$，定理1随之得证.</p>
 
 <p class="proof-box">$\Box$</p>
 
