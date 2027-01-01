@@ -6,7 +6,7 @@
 <div id="container" class="container">
 <p>设 $\phi$ 是二维环面上至多有 $n$ 个非零 Fourier 系数的三角多项式，$\|\phi\|_2=1$. 在一个周期内，Schrödinger 方程的解 $e^{it\Delta}\phi$ 的时空 $L^4$ 范数可随 $n$ 增大而趋于无穷. <i>若要对 $n$ 和 $\phi$ 一致地控制这个范数，时间区间能取多长？</i></p>
 
-<p>Herr 和 Kwak [1] 证明，最优时间尺度为 $1/\log n$，无需限制频率的大小或间距.</p>
+<p><a href="https://arxiv.org/abs/2309.14275" target="_blank">Herr 和 Kwak</a> 证明，最优时间尺度为 $1/\log n$，无需限制频率的大小或间距.</p>
 
 <h2>从一个时间周期到短时间区间</h2>
 
@@ -28,7 +28,7 @@ $$
 \qquad(N\ge3).
 \label{period-bounds}
 $$
-取 $\widehat\phi=\mathbf1_{S_N}$ 可得下界 [1, 式 (1.1)]. 1993 年，Bourgain [2] 用约数函数估计圆上的格点数，得到上界. 2015 年，Bourgain 和 Demeter [3] 由 $\ell^2$ 解耦定理得到适用于有理和无理环面的 Strichartz 估计，在二维 $L^4$ 端点给出 $K_N\lesssim_\varepsilon N^\varepsilon$.</p>
+取 $\widehat\phi=\mathbf1_{S_N}$ 可得下界，见 Herr–Kwak 的式 (1.1). 1993 年，<a href="https://math.mit.edu/classes/18.158/bourgain-restriction.pdf" target="_blank">Bourgain</a> 用约数函数估计圆上的格点数，得到上界. 2015 年，<a href="https://annals.math.princeton.edu/2015/182-1/p09" target="_blank">Bourgain 和 Demeter</a> 由 $\ell^2$ 解耦定理得到适用于有理和无理环面的 Strichartz 估计，在二维 $L^4$ 端点给出 $K_N\lesssim_\varepsilon N^\varepsilon$.</p>
 
 <p><i>全周期的下界如何限制区间长度？</i>令 $u:=e^{it\Delta}P_S\phi$. 对区间起点 $s$ 取平均，由周期性得
 $$
@@ -39,11 +39,11 @@ $$
 $$
 时间平移 $s$ 相当于将初值换成 $e^{is\Delta}\phi$，其 $L^2$ 范数不变. 若 $S=S_N$ 时 $[0,T]$ 上的算子范数不超过 $A$，则 $TK_N^4\le2\pi A^4$，由 $\eqref{period-bounds}$ 得 $T\lesssim_A1/\ln N$.</p>
 
-<p>对充分大的 $n$，取满足 $(2N+1)^2\le n$ 的最大整数 $N$. 此时 $\ln N\asymp\log n$，故至多含 $n$ 个频率的一致估计要求 $T\lesssim_A1/\log n$ [1, 注1.3].</p>
+<p>对充分大的 $n$，取满足 $(2N+1)^2\le n$ 的最大整数 $N$. 此时 $\ln N\asymp\log n$，故至多含 $n$ 个频率的一致估计要求 $T\lesssim_A1/\log n$ (见 Herr–Kwak 的注1.3).</p>
 
 <p>Herr 和 Kwak 于 2023 年证明这一时间尺度可以达到，次年发表了如下定理.</p>
 
-<p class="thm"><b>定理1</b> (Herr–Kwak [1, 定理1.2])<b>.</b> 对任意非空有限集 $S\subset\mathbb Z^2$ 和 $\phi\in L^2(\mathbb T^2)$，有
+<p class="thm"><b>定理1</b> (<a href="https://doi.org/10.1017/fmp.2024.11" target="_blank">Herr–Kwak</a>, 定理1.2)<b>.</b> 对任意非空有限集 $S\subset\mathbb Z^2$ 和 $\phi\in L^2(\mathbb T^2)$，有
 $$
 \|e^{it\Delta}P_S\phi\|_{L^4(I_S\times\mathbb T^2)}
 \lesssim\|\phi\|_2,\qquad
@@ -51,7 +51,7 @@ I_S:=\left[0,\frac1{\log\#S}\right].
 \label{main}
 $$</p>
 
-<p>将 $\eqref{main}$ 用于 $\eqref{average}$ 左端，得 [1, 定理1.1]
+<p>将 $\eqref{main}$ 用于 $\eqref{average}$ 左端，得 Herr–Kwak 的定理1.1
 $$
 \|e^{it\Delta}P_S\phi\|_{L^4([0,2\pi]\times\mathbb T^2)}
 \lesssim(\log\#S)^{1/4}\|\phi\|_2.
@@ -59,7 +59,7 @@ $$
 $$
 特别地，当 $N\ge3$ 时，$K_N\asymp(\ln N)^{1/4}$.</p>
 
-<p>定理1的证明归结为带权矩形计数，思路源于 Herr 和 Kwak [1, §§2–3]，另见 Yung [5, §6]. 三个顶点就能确定矩形. 关键是选好起点，使三个顶点的重数只需一次二进分解.</p>
+<p>定理1的证明归结为带权矩形计数，思路源于 Herr 和 Kwak 的论文 §§2–3，另见 <a href="https://webhomes.maths.ed.ac.uk/~toh/Files/2025disp/Herr_Kwak_note.pdf" target="_blank">Yung 的讲义</a> §6. 三个顶点就能确定矩形. 关键是选好起点，使三个顶点的重数只需一次二进分解.</p>
 
 <h2>从空间 Fourier 展开到带权矩形</h2>
 
@@ -141,7 +141,7 @@ $$</p>
 
 <h2>点线关联与 rich 十字</h2>
 
-<p class="thm"><b>定理3</b> (Szemerédi–Trotter [4])<b>.</b> 设 $P$ 为平面上 $n$ 个点的集合，$\mathcal L$ 为 $L$ 条不同直线的集合. 则
+<p class="thm"><b>定理3</b> (<a href="https://doi.org/10.1007/BF02579194" target="_blank">Szemerédi–Trotter</a>)<b>.</b> 设 $P$ 为平面上 $n$ 个点的集合，$\mathcal L$ 为 $L$ 条不同直线的集合. 则
 $$
 I(P,\mathcal L):=\sum_{\ell\in\mathcal L}\#(P\cap\ell)
 \lesssim n^{2/3}L^{2/3}+n+L.
